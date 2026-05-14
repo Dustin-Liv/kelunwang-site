@@ -220,13 +220,27 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Blueprinty is a small software company focused on a very specific workflow: helping engineering firms prepare blueprints for patent applications to the U.S. Patent Office. The marketing question is direct and tempting: can Blueprinty say that firms using its software get more patents approved?</p>
+<p>Blueprinty is a small software company focused on a very specific workflow: helping engineering firms prepare blueprints for patent applications to the U.S. Patent Office. The marketing question is direct and tempting: can Blueprinty credibly say that firms using its software get more patents approved?</p>
 <p>The cleanest way to answer that question would be to observe the same firms before and after adopting Blueprinty, or even better, to randomly assign comparable firms to use or not use the software. That is not the dataset we have. Instead, Blueprinty collected cross-sectional data on 1500 mature engineering firms. For each firm we observe the number of patents awarded over the last five years, the firm’s region, its age since incorporation, and whether it is a Blueprinty customer.</p>
 <p>That makes the claim non-trivial. Blueprinty customers were not selected at random. If customers have more patents, the difference might reflect the software, but it might also reflect that customers tend to be older, concentrated in certain regions, better funded, or more patent-oriented in ways we cannot fully observe. The job of the model is to compare customers and non-customers while accounting for the differences we can measure.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="The Question I Want The Model To Answer">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The Question I Want The Model To Answer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The raw comparison is useful, but it is not enough for a marketing claim. The better question is:</p>
+<p><strong>Among firms with similar age and regional profiles, are Blueprinty customers expected to receive more patents?</strong></p>
+</div>
+</div>
 </section>
 <section id="exploring-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-the-data">Exploring the Data</h2>
-<p>Blueprinty customers average 4.13 patents over the five-year window, while non-customers average 3.47. The raw gap is therefore about 0.66 patents.</p>
+<p>The first look is promising for Blueprinty. Customers average 4.13 patents over the five-year window, while non-customers average 3.47. The raw gap is therefore about 0.66 patents, or a 19.0% higher average patent count for customers.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -239,30 +253,30 @@ window.Quarto = {
 <p>The distributions overlap heavily, which is important: this is not a case where every customer outperforms every non-customer. Still, the customer distribution is shifted to the right. Customers appear more frequently in the middle and upper patent-count bins, suggesting a positive association before any adjustment.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xjstchozjm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xjstchozjm table {
+<div id="ouxbnskdjs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ouxbnskdjs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xjstchozjm thead, #xjstchozjm tbody, #xjstchozjm tfoot, #xjstchozjm tr, #xjstchozjm td, #xjstchozjm th {
+#ouxbnskdjs thead, #ouxbnskdjs tbody, #ouxbnskdjs tfoot, #ouxbnskdjs tr, #ouxbnskdjs td, #ouxbnskdjs th {
   border-style: none;
 }
 
-#xjstchozjm p {
+#ouxbnskdjs p {
   margin: 0;
   padding: 0;
 }
 
-#xjstchozjm .gt_table {
+#ouxbnskdjs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
   margin-left: auto;
   margin-right: auto;
   color: #333333;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: normal;
   font-style: normal;
   background-color: #FFFFFF;
@@ -281,12 +295,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_caption {
+#ouxbnskdjs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xjstchozjm .gt_title {
+#ouxbnskdjs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -298,7 +312,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#xjstchozjm .gt_subtitle {
+#ouxbnskdjs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -310,7 +324,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#xjstchozjm .gt_heading {
+#ouxbnskdjs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -322,13 +336,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_bottom_border {
+#ouxbnskdjs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_col_headings {
+#ouxbnskdjs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -343,7 +357,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_col_heading {
+#ouxbnskdjs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -363,7 +377,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#xjstchozjm .gt_column_spanner_outer {
+#ouxbnskdjs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -375,15 +389,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#xjstchozjm .gt_column_spanner_outer:first-child {
+#ouxbnskdjs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xjstchozjm .gt_column_spanner_outer:last-child {
+#ouxbnskdjs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xjstchozjm .gt_column_spanner {
+#ouxbnskdjs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -395,11 +409,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#xjstchozjm .gt_spanner_row {
+#ouxbnskdjs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xjstchozjm .gt_group_heading {
+#ouxbnskdjs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -425,7 +439,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#xjstchozjm .gt_empty_group_heading {
+#ouxbnskdjs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -440,17 +454,17 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#xjstchozjm .gt_from_md > :first-child {
+#ouxbnskdjs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xjstchozjm .gt_from_md > :last-child {
+#ouxbnskdjs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xjstchozjm .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
+#ouxbnskdjs .gt_row {
+  padding-top: 6px;
+  padding-bottom: 6px;
   padding-left: 5px;
   padding-right: 5px;
   margin: 10px;
@@ -467,7 +481,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#xjstchozjm .gt_stub {
+#ouxbnskdjs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -480,7 +494,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#xjstchozjm .gt_stub_row_group {
+#ouxbnskdjs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -494,15 +508,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#xjstchozjm .gt_row_group_first td {
+#ouxbnskdjs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xjstchozjm .gt_row_group_first th {
+#ouxbnskdjs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xjstchozjm .gt_summary_row {
+#ouxbnskdjs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -512,16 +526,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#xjstchozjm .gt_first_summary_row {
+#ouxbnskdjs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_first_summary_row.thick {
+#ouxbnskdjs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xjstchozjm .gt_last_summary_row {
+#ouxbnskdjs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -531,7 +545,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_grand_summary_row {
+#ouxbnskdjs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -541,7 +555,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#xjstchozjm .gt_first_grand_summary_row {
+#ouxbnskdjs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -551,7 +565,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_last_grand_summary_row_top {
+#ouxbnskdjs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -561,11 +575,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_striped {
+#ouxbnskdjs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xjstchozjm .gt_table_body {
+#ouxbnskdjs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -574,7 +588,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_footnotes {
+#ouxbnskdjs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -588,7 +602,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_footnote {
+#ouxbnskdjs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -597,7 +611,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#xjstchozjm .gt_sourcenotes {
+#ouxbnskdjs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -611,7 +625,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#xjstchozjm .gt_sourcenote {
+#ouxbnskdjs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -619,72 +633,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#xjstchozjm .gt_left {
+#ouxbnskdjs .gt_left {
   text-align: left;
 }
 
-#xjstchozjm .gt_center {
+#ouxbnskdjs .gt_center {
   text-align: center;
 }
 
-#xjstchozjm .gt_right {
+#ouxbnskdjs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xjstchozjm .gt_font_normal {
+#ouxbnskdjs .gt_font_normal {
   font-weight: normal;
 }
 
-#xjstchozjm .gt_font_bold {
+#ouxbnskdjs .gt_font_bold {
   font-weight: bold;
 }
 
-#xjstchozjm .gt_font_italic {
+#ouxbnskdjs .gt_font_italic {
   font-style: italic;
 }
 
-#xjstchozjm .gt_super {
+#ouxbnskdjs .gt_super {
   font-size: 65%;
 }
 
-#xjstchozjm .gt_footnote_marks {
+#ouxbnskdjs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xjstchozjm .gt_asterisk {
+#ouxbnskdjs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xjstchozjm .gt_indent_1 {
+#ouxbnskdjs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xjstchozjm .gt_indent_2 {
+#ouxbnskdjs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xjstchozjm .gt_indent_3 {
+#ouxbnskdjs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xjstchozjm .gt_indent_4 {
+#ouxbnskdjs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xjstchozjm .gt_indent_5 {
+#ouxbnskdjs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xjstchozjm .katex-display {
+#ouxbnskdjs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xjstchozjm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ouxbnskdjs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -692,9 +706,12 @@ window.Quarto = {
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="4" class="gt_heading gt_title gt_font_normal gt_bottom_border">Patent Counts by Customer Status</td>
+<td colspan="4" class="gt_heading gt_title gt_font_normal">Patent Counts by Customer Status</td>
 </tr>
-<tr class="gt_col_headings even">
+<tr class="gt_heading even">
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">The unadjusted comparison favors Blueprinty, but it is not yet a causal estimate.</td>
+</tr>
+<tr class="gt_col_headings header">
 <th id="customer_status" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Group</th>
 <th id="firms" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Firms</th>
 <th id="mean_patents" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Mean patents</th>
@@ -720,7 +737,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Customer status is also related to region. Blueprinty’s customer base is especially concentrated in the Northeast in this sample. If patenting opportunities, industry mix, legal support, or regional innovation ecosystems differ by region, then a raw customer/non-customer comparison would partially mix the software question with a geography question.</p>
+<p>The problem is that customer status is also related to region. Blueprinty’s customer base is especially concentrated in the Northeast: 68% of customers are in the Northeast, compared with 27% of non-customers. If patenting opportunities, industry mix, legal support, or regional innovation ecosystems differ by region, then a raw customer/non-customer comparison partially mixes the software question with a geography question.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -744,6 +761,7 @@ window.Quarto = {
 <section id="a-simple-poisson-model-via-maximum-likelihood" class="level2">
 <h2 class="anchored" data-anchor-id="a-simple-poisson-model-via-maximum-likelihood">A Simple Poisson Model via Maximum Likelihood</h2>
 <p>Patent counts are non-negative integers, so a Normal model is not the most natural starting point. A Normal distribution can put probability on negative patent counts and treats the outcome as continuous. The Poisson distribution is designed for count data, making it a useful first model for the number of patents awarded to a firm.</p>
+<p>The maximum likelihood idea is simple in words: try possible values of the unknown rate, calculate how plausible the observed data would be under each one, and keep the value that makes the data most plausible. For a count model, that unknown rate is (), the expected number of patents.</p>
 <p>For a single firm, suppose:</p>
 <p><span class="math display">\[
 Y \sim \text{Poisson}(\lambda)
@@ -786,7 +804,7 @@ L(\lambda | Y_1,\dots,Y_n)
 </div>
 </div>
 </div>
-<p>Visually, the maximum occurs around 3.68 patents. The numerical optimizer gives ( =) 3.68, which matches the sample mean of 3.68.</p>
+<p>Visually, the curve peaks around 3.68 patents. That peak is the MLE. Values much lower or much higher than the observed average make the full set of patent counts less plausible. The numerical optimizer gives ( =) 3.68, which matches the sample mean of 3.68.</p>
 <p>This also follows directly from the derivative. Starting from:</p>
 <p><span class="math display">\[
 \ell(\lambda)=\sum_{i=1}^{n}\left[-\lambda+Y_i\log(\lambda)-\log(Y_i!)\right]
@@ -801,7 +819,7 @@ L(\lambda | Y_1,\dots,Y_n)
 <p><span class="math display">\[
 \hat{\lambda}_{MLE}=\frac{1}{n}\sum_{i=1}^{n}Y_i=\bar{Y}
 \]</span></p>
-<p>That result feels right: in a Poisson model, () is the expected count, so the best one-parameter estimate is the observed average count.</p>
+<p>That result feels right: in a Poisson model, () is the expected count, so the best one-parameter estimate is the observed average count. The regression version below uses the same logic, but instead of estimating one shared (), it estimates a different expected count for each firm.</p>
 </section>
 <section id="poisson-regression" class="level2">
 <h2 class="anchored" data-anchor-id="poisson-regression">Poisson Regression</h2>
@@ -853,34 +871,65 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> blueprinty</span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>glm_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(glm_fit)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>glm_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(glm_fit)))</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>coef_plot_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">term =</span> <span class="fu">names</span>(beta_hat),</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimate =</span> beta_hat,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">se =</span> optim_se</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">recode</span>(</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>      term,</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>      <span class="st">"age"</span> <span class="ot">=</span> <span class="st">"Age"</span>,</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>      <span class="st">"I(age^2)"</span> <span class="ot">=</span> <span class="st">"Age squared"</span>,</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>      <span class="st">"regionNortheast"</span> <span class="ot">=</span> <span class="st">"Northeast"</span>,</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>      <span class="st">"regionNorthwest"</span> <span class="ot">=</span> <span class="st">"Northwest"</span>,</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>      <span class="st">"regionSouth"</span> <span class="ot">=</span> <span class="st">"South"</span>,</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>      <span class="st">"regionSouthwest"</span> <span class="ot">=</span> <span class="st">"Southwest"</span>,</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>      <span class="st">"iscustomer"</span> <span class="ot">=</span> <span class="st">"Blueprinty customer"</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">rate_ratio =</span> <span class="fu">exp</span>(estimate),</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">factor</span>(term, <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Age"</span>,</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Age squared"</span>,</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Northeast"</span>,</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Northwest"</span>,</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>      <span class="st">"South"</span>,</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Southwest"</span>,</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Blueprinty customer"</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    )))</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zmnkzelitd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zmnkzelitd table {
+<div id="twwrdpmdaz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#twwrdpmdaz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zmnkzelitd thead, #zmnkzelitd tbody, #zmnkzelitd tfoot, #zmnkzelitd tr, #zmnkzelitd td, #zmnkzelitd th {
+#twwrdpmdaz thead, #twwrdpmdaz tbody, #twwrdpmdaz tfoot, #twwrdpmdaz tr, #twwrdpmdaz td, #twwrdpmdaz th {
   border-style: none;
 }
 
-#zmnkzelitd p {
+#twwrdpmdaz p {
   margin: 0;
   padding: 0;
 }
 
-#zmnkzelitd .gt_table {
+#twwrdpmdaz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
   margin-left: auto;
   margin-right: auto;
   color: #333333;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: normal;
   font-style: normal;
   background-color: #FFFFFF;
@@ -899,12 +948,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_caption {
+#twwrdpmdaz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zmnkzelitd .gt_title {
+#twwrdpmdaz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -916,7 +965,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#zmnkzelitd .gt_subtitle {
+#twwrdpmdaz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -928,7 +977,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#zmnkzelitd .gt_heading {
+#twwrdpmdaz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -940,13 +989,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_bottom_border {
+#twwrdpmdaz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_col_headings {
+#twwrdpmdaz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -961,7 +1010,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_col_heading {
+#twwrdpmdaz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -981,7 +1030,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#zmnkzelitd .gt_column_spanner_outer {
+#twwrdpmdaz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -993,15 +1042,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#zmnkzelitd .gt_column_spanner_outer:first-child {
+#twwrdpmdaz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zmnkzelitd .gt_column_spanner_outer:last-child {
+#twwrdpmdaz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zmnkzelitd .gt_column_spanner {
+#twwrdpmdaz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1013,11 +1062,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#zmnkzelitd .gt_spanner_row {
+#twwrdpmdaz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zmnkzelitd .gt_group_heading {
+#twwrdpmdaz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1043,7 +1092,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#zmnkzelitd .gt_empty_group_heading {
+#twwrdpmdaz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1058,17 +1107,17 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#zmnkzelitd .gt_from_md > :first-child {
+#twwrdpmdaz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zmnkzelitd .gt_from_md > :last-child {
+#twwrdpmdaz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zmnkzelitd .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
+#twwrdpmdaz .gt_row {
+  padding-top: 6px;
+  padding-bottom: 6px;
   padding-left: 5px;
   padding-right: 5px;
   margin: 10px;
@@ -1085,7 +1134,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#zmnkzelitd .gt_stub {
+#twwrdpmdaz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1098,7 +1147,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zmnkzelitd .gt_stub_row_group {
+#twwrdpmdaz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1112,15 +1161,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#zmnkzelitd .gt_row_group_first td {
+#twwrdpmdaz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zmnkzelitd .gt_row_group_first th {
+#twwrdpmdaz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zmnkzelitd .gt_summary_row {
+#twwrdpmdaz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1130,16 +1179,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zmnkzelitd .gt_first_summary_row {
+#twwrdpmdaz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_first_summary_row.thick {
+#twwrdpmdaz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zmnkzelitd .gt_last_summary_row {
+#twwrdpmdaz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1149,7 +1198,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_grand_summary_row {
+#twwrdpmdaz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1159,7 +1208,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zmnkzelitd .gt_first_grand_summary_row {
+#twwrdpmdaz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1169,7 +1218,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_last_grand_summary_row_top {
+#twwrdpmdaz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1179,11 +1228,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_striped {
+#twwrdpmdaz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zmnkzelitd .gt_table_body {
+#twwrdpmdaz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1192,7 +1241,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_footnotes {
+#twwrdpmdaz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1206,7 +1255,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_footnote {
+#twwrdpmdaz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1215,7 +1264,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zmnkzelitd .gt_sourcenotes {
+#twwrdpmdaz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1229,7 +1278,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zmnkzelitd .gt_sourcenote {
+#twwrdpmdaz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1237,72 +1286,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zmnkzelitd .gt_left {
+#twwrdpmdaz .gt_left {
   text-align: left;
 }
 
-#zmnkzelitd .gt_center {
+#twwrdpmdaz .gt_center {
   text-align: center;
 }
 
-#zmnkzelitd .gt_right {
+#twwrdpmdaz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zmnkzelitd .gt_font_normal {
+#twwrdpmdaz .gt_font_normal {
   font-weight: normal;
 }
 
-#zmnkzelitd .gt_font_bold {
+#twwrdpmdaz .gt_font_bold {
   font-weight: bold;
 }
 
-#zmnkzelitd .gt_font_italic {
+#twwrdpmdaz .gt_font_italic {
   font-style: italic;
 }
 
-#zmnkzelitd .gt_super {
+#twwrdpmdaz .gt_super {
   font-size: 65%;
 }
 
-#zmnkzelitd .gt_footnote_marks {
+#twwrdpmdaz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zmnkzelitd .gt_asterisk {
+#twwrdpmdaz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zmnkzelitd .gt_indent_1 {
+#twwrdpmdaz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zmnkzelitd .gt_indent_2 {
+#twwrdpmdaz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zmnkzelitd .gt_indent_3 {
+#twwrdpmdaz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zmnkzelitd .gt_indent_4 {
+#twwrdpmdaz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zmnkzelitd .gt_indent_5 {
+#twwrdpmdaz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zmnkzelitd .katex-display {
+#twwrdpmdaz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zmnkzelitd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#twwrdpmdaz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1310,9 +1359,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border">Poisson Regression Estimates</td>
+<td colspan="5" class="gt_heading gt_title gt_font_normal">Poisson Regression Estimates</td>
 </tr>
-<tr class="gt_col_headings even">
+<tr class="gt_heading even">
+<td colspan="5" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">The hand-coded MLE and glm() estimates land on the same answer.</td>
+</tr>
+<tr class="gt_col_headings header">
 <th id="term" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Term</th>
 <th id="MLE-coefficient" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">MLE coefficient</th>
 <th id="MLE-std.-error" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">MLE std. error</th>
@@ -1386,6 +1438,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The hand-coded MLE and <code>glm()</code> estimates match closely. The small differences are numerical rather than substantive. I asked <code>optim()</code> for the Hessian, and for the standard errors I evaluated the Poisson log-likelihood Hessian at the MLE directly; that is more stable here because the age and age-squared columns live on very different scales.</p>
 <p>The customer coefficient is positive: 0.208. In a Poisson regression, coefficients are on the log expected-count scale. Exponentiating the customer coefficient gives 1.231, meaning the model predicts roughly 23.1% more patents for Blueprinty customers than otherwise similar non-customers, holding age and region fixed.</p>
 <p>The age pattern is also sensible. The coefficient on age is positive and the coefficient on age squared is negative, which implies expected patent counts rise with age at first but eventually flatten or decline. Region effects are modest in this specification, but including them matters because customer status is not regionally balanced.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/rate-ratio-plot-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The plot shows the regression in the scale a business reader can interpret. The vertical line at 1 means “no multiplicative change.” The Blueprinty customer estimate sits clearly to the right of that line, while the regional coefficients are much closer to 1.</p>
 </section>
 <section id="the-effect-of-blueprintys-software" class="level2">
 <h2 class="anchored" data-anchor-id="the-effect-of-blueprintys-software">The Effect of Blueprinty’s Software</h2>
@@ -1397,30 +1459,30 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The difference between the predicted counts, (_1 - _0), estimates how many additional patents the model associates with Blueprinty customer status for each firm, holding the observed age and region profile fixed.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="pyfgbkoqgv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pyfgbkoqgv table {
+<div id="aietqpuxfo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#aietqpuxfo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pyfgbkoqgv thead, #pyfgbkoqgv tbody, #pyfgbkoqgv tfoot, #pyfgbkoqgv tr, #pyfgbkoqgv td, #pyfgbkoqgv th {
+#aietqpuxfo thead, #aietqpuxfo tbody, #aietqpuxfo tfoot, #aietqpuxfo tr, #aietqpuxfo td, #aietqpuxfo th {
   border-style: none;
 }
 
-#pyfgbkoqgv p {
+#aietqpuxfo p {
   margin: 0;
   padding: 0;
 }
 
-#pyfgbkoqgv .gt_table {
+#aietqpuxfo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
   margin-left: auto;
   margin-right: auto;
   color: #333333;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: normal;
   font-style: normal;
   background-color: #FFFFFF;
@@ -1439,12 +1501,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_caption {
+#aietqpuxfo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pyfgbkoqgv .gt_title {
+#aietqpuxfo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1456,7 +1518,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#pyfgbkoqgv .gt_subtitle {
+#aietqpuxfo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1468,7 +1530,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#pyfgbkoqgv .gt_heading {
+#aietqpuxfo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1480,13 +1542,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_bottom_border {
+#aietqpuxfo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_col_headings {
+#aietqpuxfo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1501,7 +1563,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_col_heading {
+#aietqpuxfo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1521,7 +1583,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#pyfgbkoqgv .gt_column_spanner_outer {
+#aietqpuxfo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1533,15 +1595,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#pyfgbkoqgv .gt_column_spanner_outer:first-child {
+#aietqpuxfo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pyfgbkoqgv .gt_column_spanner_outer:last-child {
+#aietqpuxfo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pyfgbkoqgv .gt_column_spanner {
+#aietqpuxfo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1553,11 +1615,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#pyfgbkoqgv .gt_spanner_row {
+#aietqpuxfo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pyfgbkoqgv .gt_group_heading {
+#aietqpuxfo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1583,7 +1645,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#pyfgbkoqgv .gt_empty_group_heading {
+#aietqpuxfo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1598,17 +1660,17 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#pyfgbkoqgv .gt_from_md > :first-child {
+#aietqpuxfo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pyfgbkoqgv .gt_from_md > :last-child {
+#aietqpuxfo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pyfgbkoqgv .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
+#aietqpuxfo .gt_row {
+  padding-top: 6px;
+  padding-bottom: 6px;
   padding-left: 5px;
   padding-right: 5px;
   margin: 10px;
@@ -1625,7 +1687,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#pyfgbkoqgv .gt_stub {
+#aietqpuxfo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1638,7 +1700,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#pyfgbkoqgv .gt_stub_row_group {
+#aietqpuxfo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1652,15 +1714,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#pyfgbkoqgv .gt_row_group_first td {
+#aietqpuxfo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pyfgbkoqgv .gt_row_group_first th {
+#aietqpuxfo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pyfgbkoqgv .gt_summary_row {
+#aietqpuxfo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1670,16 +1732,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#pyfgbkoqgv .gt_first_summary_row {
+#aietqpuxfo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_first_summary_row.thick {
+#aietqpuxfo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pyfgbkoqgv .gt_last_summary_row {
+#aietqpuxfo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1689,7 +1751,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_grand_summary_row {
+#aietqpuxfo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1699,7 +1761,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#pyfgbkoqgv .gt_first_grand_summary_row {
+#aietqpuxfo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1709,7 +1771,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_last_grand_summary_row_top {
+#aietqpuxfo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1719,11 +1781,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_striped {
+#aietqpuxfo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pyfgbkoqgv .gt_table_body {
+#aietqpuxfo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1732,7 +1794,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_footnotes {
+#aietqpuxfo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1746,7 +1808,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_footnote {
+#aietqpuxfo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1755,7 +1817,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#pyfgbkoqgv .gt_sourcenotes {
+#aietqpuxfo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1769,7 +1831,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#pyfgbkoqgv .gt_sourcenote {
+#aietqpuxfo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1777,72 +1839,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#pyfgbkoqgv .gt_left {
+#aietqpuxfo .gt_left {
   text-align: left;
 }
 
-#pyfgbkoqgv .gt_center {
+#aietqpuxfo .gt_center {
   text-align: center;
 }
 
-#pyfgbkoqgv .gt_right {
+#aietqpuxfo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pyfgbkoqgv .gt_font_normal {
+#aietqpuxfo .gt_font_normal {
   font-weight: normal;
 }
 
-#pyfgbkoqgv .gt_font_bold {
+#aietqpuxfo .gt_font_bold {
   font-weight: bold;
 }
 
-#pyfgbkoqgv .gt_font_italic {
+#aietqpuxfo .gt_font_italic {
   font-style: italic;
 }
 
-#pyfgbkoqgv .gt_super {
+#aietqpuxfo .gt_super {
   font-size: 65%;
 }
 
-#pyfgbkoqgv .gt_footnote_marks {
+#aietqpuxfo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pyfgbkoqgv .gt_asterisk {
+#aietqpuxfo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pyfgbkoqgv .gt_indent_1 {
+#aietqpuxfo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pyfgbkoqgv .gt_indent_2 {
+#aietqpuxfo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pyfgbkoqgv .gt_indent_3 {
+#aietqpuxfo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pyfgbkoqgv .gt_indent_4 {
+#aietqpuxfo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pyfgbkoqgv .gt_indent_5 {
+#aietqpuxfo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pyfgbkoqgv .katex-display {
+#aietqpuxfo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pyfgbkoqgv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#aietqpuxfo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1850,9 +1912,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="2" class="gt_heading gt_title gt_font_normal gt_bottom_border">Counterfactual Prediction Summary</td>
+<td colspan="2" class="gt_heading gt_title gt_font_normal">Counterfactual Prediction Summary</td>
 </tr>
-<tr class="gt_col_headings even">
+<tr class="gt_heading even">
+<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Same firms, same ages, same regions; only customer status changes.</td>
+</tr>
+<tr class="gt_col_headings header">
 <th id="Scenario" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Scenario</th>
 <th id="Expected-patents" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Expected patents</th>
 </tr>
@@ -1886,6 +1951,491 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 </div>
 <p>The model estimates that Blueprinty customer status is associated with an average increase of about 0.79 patents over five years, holding each firm’s age and region fixed. That is a meaningful business result: it supports the marketing team’s claim that Blueprinty users are more successful in receiving patent awards.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="ewbfaswyoy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ewbfaswyoy table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ewbfaswyoy thead, #ewbfaswyoy tbody, #ewbfaswyoy tfoot, #ewbfaswyoy tr, #ewbfaswyoy td, #ewbfaswyoy th {
+  border-style: none;
+}
+
+#ewbfaswyoy p {
+  margin: 0;
+  padding: 0;
+}
+
+#ewbfaswyoy .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ewbfaswyoy .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ewbfaswyoy .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ewbfaswyoy .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ewbfaswyoy .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ewbfaswyoy .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ewbfaswyoy .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ewbfaswyoy .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ewbfaswyoy .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ewbfaswyoy .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ewbfaswyoy .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ewbfaswyoy .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ewbfaswyoy .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ewbfaswyoy .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ewbfaswyoy .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ewbfaswyoy .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ewbfaswyoy .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ewbfaswyoy .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ewbfaswyoy .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ewbfaswyoy .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ewbfaswyoy .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ewbfaswyoy .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ewbfaswyoy .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ewbfaswyoy .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ewbfaswyoy .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ewbfaswyoy .gt_left {
+  text-align: left;
+}
+
+#ewbfaswyoy .gt_center {
+  text-align: center;
+}
+
+#ewbfaswyoy .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ewbfaswyoy .gt_font_normal {
+  font-weight: normal;
+}
+
+#ewbfaswyoy .gt_font_bold {
+  font-weight: bold;
+}
+
+#ewbfaswyoy .gt_font_italic {
+  font-style: italic;
+}
+
+#ewbfaswyoy .gt_super {
+  font-size: 65%;
+}
+
+#ewbfaswyoy .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ewbfaswyoy .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ewbfaswyoy .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ewbfaswyoy .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ewbfaswyoy .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ewbfaswyoy .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ewbfaswyoy .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ewbfaswyoy .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ewbfaswyoy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="2" class="gt_heading gt_title gt_font_normal gt_bottom_border">What Blueprinty Can Say</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Question" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Question</th>
+<th id="Answer" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Answer</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Question">What is the raw customer advantage?</td>
+<td class="gt_row gt_left" headers="Answer">Customers average 0.66 more patents over five years.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Question">What is the adjusted multiplicative lift?</td>
+<td class="gt_row gt_left" headers="Answer">Customers are predicted to have 23.1% more patents than comparable non-customers.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Question">What is the adjusted patent-count lift?</td>
+<td class="gt_row gt_left" headers="Answer">The average counterfactual difference is 0.79 patents over five years.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Question">Can we call this definitive causal proof?</td>
+<td class="gt_row gt_left" headers="Answer">No. The result is consistent with Blueprinty's claim, but the data are observational.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 <p>The careful wording is important. This analysis is evidence consistent with Blueprinty’s claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.</p>
 
 

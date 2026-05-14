@@ -87,19 +87,33 @@ overall_patent_mean <- mean(blueprinty$patents)
 customer_patent_gap <-
   patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"] -
   patent_means$mean_patents[patent_means$customer_status == "Non-customer"]
+
+customer_rate_ratio <-
+  patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"] /
+  patent_means$mean_patents[patent_means$customer_status == "Non-customer"]
+
+northeast_share <- blueprinty |>
+  group_by(customer_status) |>
+  summarise(share = mean(region == "Northeast"), .groups = "drop")
 ```
 
 ## Introduction
 
-Blueprinty is a small software company focused on a very specific workflow: helping engineering firms prepare blueprints for patent applications to the U.S. Patent Office. The marketing question is direct and tempting: can Blueprinty say that firms using its software get more patents approved?
+Blueprinty is a small software company focused on a very specific workflow: helping engineering firms prepare blueprints for patent applications to the U.S. Patent Office. The marketing question is direct and tempting: can Blueprinty credibly say that firms using its software get more patents approved?
 
 The cleanest way to answer that question would be to observe the same firms before and after adopting Blueprinty, or even better, to randomly assign comparable firms to use or not use the software. That is not the dataset we have. Instead, Blueprinty collected cross-sectional data on `r nrow(blueprinty)` mature engineering firms. For each firm we observe the number of patents awarded over the last five years, the firm's region, its age since incorporation, and whether it is a Blueprinty customer.
 
 That makes the claim non-trivial. Blueprinty customers were not selected at random. If customers have more patents, the difference might reflect the software, but it might also reflect that customers tend to be older, concentrated in certain regions, better funded, or more patent-oriented in ways we cannot fully observe. The job of the model is to compare customers and non-customers while accounting for the differences we can measure.
 
+::: {.callout-tip title="The Question I Want The Model To Answer"}
+The raw comparison is useful, but it is not enough for a marketing claim. The better question is:
+
+**Among firms with similar age and regional profiles, are Blueprinty customers expected to receive more patents?**
+:::
+
 ## Exploring the Data
 
-Blueprinty customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"])` patents over the five-year window, while non-customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Non-customer"])`. The raw gap is therefore about `r fmt_num(customer_patent_gap)` patents.
+The first look is promising for Blueprinty. Customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"])` patents over the five-year window, while non-customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Non-customer"])`. The raw gap is therefore about `r fmt_num(customer_patent_gap)` patents, or a `r percent(customer_rate_ratio - 1, accuracy = 0.1)` higher average patent count for customers.
 
 ```{r}
 #| label: patent-histogram
@@ -137,10 +151,14 @@ patent_means |>
     mean_patents = "Mean patents",
     median_patents = "Median patents"
   ) |>
-  tab_header(title = "Patent Counts by Customer Status")
+  tab_header(
+    title = "Patent Counts by Customer Status",
+    subtitle = "The unadjusted comparison favors Blueprinty, but it is not yet a causal estimate."
+  ) |>
+  tab_options(table.font.size = px(14), data_row.padding = px(6))
 ```
 
-Customer status is also related to region. Blueprinty's customer base is especially concentrated in the Northeast in this sample. If patenting opportunities, industry mix, legal support, or regional innovation ecosystems differ by region, then a raw customer/non-customer comparison would partially mix the software question with a geography question.
+The problem is that customer status is also related to region. Blueprinty's customer base is especially concentrated in the Northeast: `r percent(northeast_share$share[northeast_share$customer_status == "Blueprinty customer"], accuracy = 1)` of customers are in the Northeast, compared with `r percent(northeast_share$share[northeast_share$customer_status == "Non-customer"], accuracy = 1)` of non-customers. If patenting opportunities, industry mix, legal support, or regional innovation ecosystems differ by region, then a raw customer/non-customer comparison partially mixes the software question with a geography question.
 
 ```{r}
 #| label: region-bars
@@ -186,6 +204,8 @@ ggplot(blueprinty, aes(x = age, fill = customer_status)) +
 ## A Simple Poisson Model via Maximum Likelihood
 
 Patent counts are non-negative integers, so a Normal model is not the most natural starting point. A Normal distribution can put probability on negative patent counts and treats the outcome as continuous. The Poisson distribution is designed for count data, making it a useful first model for the number of patents awarded to a firm.
+
+The maximum likelihood idea is simple in words: try possible values of the unknown rate, calculate how plausible the observed data would be under each one, and keep the value that makes the data most plausible. For a count model, that unknown rate is \(\lambda\), the expected number of patents.
 
 For a single firm, suppose:
 
@@ -276,7 +296,7 @@ ggplot(lambda_loglik, aes(x = lambda, y = loglik)) +
   )
 ```
 
-Visually, the maximum occurs around `r fmt_num(overall_patent_mean)` patents. The numerical optimizer gives \(\hat{\lambda} =\) `r fmt_num(lambda_mle_numeric)`, which matches the sample mean of `r fmt_num(overall_patent_mean)`.
+Visually, the curve peaks around `r fmt_num(overall_patent_mean)` patents. That peak is the MLE. Values much lower or much higher than the observed average make the full set of patent counts less plausible. The numerical optimizer gives \(\hat{\lambda} =\) `r fmt_num(lambda_mle_numeric)`, which matches the sample mean of `r fmt_num(overall_patent_mean)`.
 
 This also follows directly from the derivative. Starting from:
 
@@ -298,7 +318,7 @@ $$
 \hat{\lambda}_{MLE}=\frac{1}{n}\sum_{i=1}^{n}Y_i=\bar{Y}
 $$
 
-That result feels right: in a Poisson model, \(\lambda\) is the expected count, so the best one-parameter estimate is the observed average count.
+That result feels right: in a Poisson model, \(\lambda\) is the expected count, so the best one-parameter estimate is the observed average count. The regression version below uses the same logic, but instead of estimating one shared \(\lambda\), it estimates a different expected count for each firm.
 
 ## Poisson Regression
 
@@ -356,6 +376,37 @@ glm_fit <- glm(
 )
 
 glm_se <- sqrt(diag(vcov(glm_fit)))
+
+coef_plot_data <- tibble(
+  term = names(beta_hat),
+  estimate = beta_hat,
+  se = optim_se
+) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    term = recode(
+      term,
+      "age" = "Age",
+      "I(age^2)" = "Age squared",
+      "regionNortheast" = "Northeast",
+      "regionNorthwest" = "Northwest",
+      "regionSouth" = "South",
+      "regionSouthwest" = "Southwest",
+      "iscustomer" = "Blueprinty customer"
+    ),
+    rate_ratio = exp(estimate),
+    lower = exp(estimate - 1.96 * se),
+    upper = exp(estimate + 1.96 * se),
+    term = factor(term, levels = rev(c(
+      "Age",
+      "Age squared",
+      "Northeast",
+      "Northwest",
+      "South",
+      "Southwest",
+      "Blueprinty customer"
+    )))
+  )
 ```
 
 ```{r}
@@ -384,8 +435,12 @@ coef_table <- tibble(
 
 coef_table |>
   gt() |>
-  tab_header(title = "Poisson Regression Estimates") |>
-  cols_label(term = "Term")
+  tab_header(
+    title = "Poisson Regression Estimates",
+    subtitle = "The hand-coded MLE and glm() estimates land on the same answer."
+  ) |>
+  cols_label(term = "Term") |>
+  tab_options(table.font.size = px(14), data_row.padding = px(6))
 ```
 
 The hand-coded MLE and `glm()` estimates match closely. The small differences are numerical rather than substantive. I asked `optim()` for the Hessian, and for the standard errors I evaluated the Poisson log-likelihood Hessian at the MLE directly; that is more stable here because the age and age-squared columns live on very different scales.
@@ -393,6 +448,28 @@ The hand-coded MLE and `glm()` estimates match closely. The small differences ar
 The customer coefficient is positive: `r fmt_num(beta_hat["iscustomer"], 3)`. In a Poisson regression, coefficients are on the log expected-count scale. Exponentiating the customer coefficient gives `r fmt_num(exp(beta_hat["iscustomer"]), 3)`, meaning the model predicts roughly `r percent(exp(beta_hat["iscustomer"]) - 1, accuracy = 0.1)` more patents for Blueprinty customers than otherwise similar non-customers, holding age and region fixed.
 
 The age pattern is also sensible. The coefficient on age is positive and the coefficient on age squared is negative, which implies expected patent counts rise with age at first but eventually flatten or decline. Region effects are modest in this specification, but including them matters because customer status is not regionally balanced.
+
+```{r}
+#| label: rate-ratio-plot
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+ggplot(coef_plot_data, aes(x = rate_ratio, y = term)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "#64748b") +
+  geom_errorbarh(aes(xmin = lower, xmax = upper), height = 0.18, colour = "#64748b") +
+  geom_point(aes(colour = term == "Blueprinty customer"), size = 3.2) +
+  scale_colour_manual(values = c("TRUE" = "#2563eb", "FALSE" = "#475569")) +
+  scale_x_continuous(labels = number_format(accuracy = 0.01)) +
+  labs(
+    title = "The customer effect is the clearest positive signal",
+    subtitle = "Values above 1 imply a higher expected patent count; intervals show approximate 95% confidence ranges.",
+    x = "Incidence rate ratio",
+    y = NULL
+  ) +
+  guides(colour = "none")
+```
+
+The plot shows the regression in the scale a business reader can interpret. The vertical line at 1 means "no multiplicative change." The Blueprinty customer estimate sits clearly to the right of that line, while the regional coefficients are much closer to 1.
 
 ## The Effect of Blueprinty's Software
 
@@ -424,7 +501,11 @@ effect_summary <- tibble(
 
 effect_summary |>
   gt() |>
-  tab_header(title = "Counterfactual Prediction Summary")
+  tab_header(
+    title = "Counterfactual Prediction Summary",
+    subtitle = "Same firms, same ages, same regions; only customer status changes."
+  ) |>
+  tab_options(table.font.size = px(14), data_row.padding = px(6))
 ```
 
 ```{r}
@@ -455,5 +536,29 @@ tibble(effect = firm_effects) |>
 ```
 
 The model estimates that Blueprinty customer status is associated with an average increase of about `r fmt_num(average_effect)` patents over five years, holding each firm's age and region fixed. That is a meaningful business result: it supports the marketing team's claim that Blueprinty users are more successful in receiving patent awards.
+
+```{r}
+#| label: management-summary
+#| echo: false
+management_summary <- tibble(
+  Question = c(
+    "What is the raw customer advantage?",
+    "What is the adjusted multiplicative lift?",
+    "What is the adjusted patent-count lift?",
+    "Can we call this definitive causal proof?"
+  ),
+  Answer = c(
+    paste0("Customers average ", fmt_num(customer_patent_gap), " more patents over five years."),
+    paste0("Customers are predicted to have ", percent(exp(beta_hat["iscustomer"]) - 1, accuracy = 0.1), " more patents than comparable non-customers."),
+    paste0("The average counterfactual difference is ", fmt_num(average_effect), " patents over five years."),
+    "No. The result is consistent with Blueprinty's claim, but the data are observational."
+  )
+)
+
+management_summary |>
+  gt() |>
+  tab_header(title = "What Blueprinty Can Say") |>
+  tab_options(table.font.size = px(14), data_row.padding = px(8))
+```
 
 The careful wording is important. This analysis is evidence consistent with Blueprinty's claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.
