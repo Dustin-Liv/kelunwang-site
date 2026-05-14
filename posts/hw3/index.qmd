@@ -1,0 +1,459 @@
+---
+title: "Poisson Regression and Maximum Likelihood Estimation"
+subtitle: "A case study of Blueprinty's software and patent awards"
+author: "Kelun Wang"
+date: "2026-05-13"
+description: "Estimating whether Blueprinty's patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression."
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(gt)
+library(knitr)
+library(scales)
+library(tidyr)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(
+      plot.title.position = "plot",
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(colour = "#d9e1ec", linewidth = 0.35),
+      plot.title = element_text(face = "bold", size = 15, colour = "#1f2a44"),
+      plot.subtitle = element_text(colour = "#475569"),
+      axis.title = element_text(face = "bold"),
+      axis.text.x = element_text(colour = "#334155"),
+      axis.text.y = element_text(colour = "#334155"),
+      strip.text = element_text(face = "bold", colour = "#1f2a44"),
+      legend.position = "bottom",
+      legend.title = element_blank()
+    )
+)
+
+fmt_num <- function(x, digits = 2) {
+  formatC(x, digits = digits, format = "f")
+}
+
+find_data_path <- function() {
+  candidates <- c(
+    "blueprinty.csv",
+    "posts/hw3/blueprinty.csv",
+    "../HW3/blueprinty.csv",
+    "../../HW3/blueprinty.csv",
+    "../../../HW3/blueprinty.csv"
+  )
+
+  hit <- candidates[file.exists(candidates)][1]
+
+  if (is.na(hit)) {
+    stop("Could not find blueprinty.csv.")
+  }
+
+  normalizePath(hit)
+}
+
+blueprinty <- read.csv(find_data_path()) |>
+  mutate(
+    iscustomer = as.integer(iscustomer),
+    customer_status = if_else(iscustomer == 1, "Blueprinty customer", "Non-customer"),
+    region = factor(region)
+  )
+
+patent_means <- blueprinty |>
+  group_by(customer_status) |>
+  summarise(
+    firms = n(),
+    mean_patents = mean(patents),
+    median_patents = median(patents),
+    .groups = "drop"
+  )
+
+age_summary <- blueprinty |>
+  group_by(customer_status) |>
+  summarise(
+    mean_age = mean(age),
+    median_age = median(age),
+    .groups = "drop"
+  )
+
+overall_patent_mean <- mean(blueprinty$patents)
+customer_patent_gap <-
+  patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"] -
+  patent_means$mean_patents[patent_means$customer_status == "Non-customer"]
+```
+
+## Introduction
+
+Blueprinty is a small software company focused on a very specific workflow: helping engineering firms prepare blueprints for patent applications to the U.S. Patent Office. The marketing question is direct and tempting: can Blueprinty say that firms using its software get more patents approved?
+
+The cleanest way to answer that question would be to observe the same firms before and after adopting Blueprinty, or even better, to randomly assign comparable firms to use or not use the software. That is not the dataset we have. Instead, Blueprinty collected cross-sectional data on `r nrow(blueprinty)` mature engineering firms. For each firm we observe the number of patents awarded over the last five years, the firm's region, its age since incorporation, and whether it is a Blueprinty customer.
+
+That makes the claim non-trivial. Blueprinty customers were not selected at random. If customers have more patents, the difference might reflect the software, but it might also reflect that customers tend to be older, concentrated in certain regions, better funded, or more patent-oriented in ways we cannot fully observe. The job of the model is to compare customers and non-customers while accounting for the differences we can measure.
+
+## Exploring the Data
+
+Blueprinty customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Blueprinty customer"])` patents over the five-year window, while non-customers average `r fmt_num(patent_means$mean_patents[patent_means$customer_status == "Non-customer"])`. The raw gap is therefore about `r fmt_num(customer_patent_gap)` patents.
+
+```{r}
+#| label: patent-histogram
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.8
+ggplot(blueprinty, aes(x = patents, fill = customer_status)) +
+  geom_histogram(binwidth = 1, boundary = -0.5, colour = "white", linewidth = 0.25) +
+  facet_wrap(~customer_status, nrow = 1) +
+  scale_x_continuous(breaks = pretty_breaks()) +
+  scale_y_continuous(labels = comma) +
+  scale_fill_manual(values = c("Blueprinty customer" = "#2563eb", "Non-customer" = "#94a3b8")) +
+  labs(
+    title = "Blueprinty customers have a right-shifted patent distribution",
+    subtitle = "Both groups are count outcomes, but customers are more common in the higher-patent bins.",
+    x = "Patents awarded in the last five years",
+    y = "Number of firms"
+  )
+```
+
+The distributions overlap heavily, which is important: this is not a case where every customer outperforms every non-customer. Still, the customer distribution is shifted to the right. Customers appear more frequently in the middle and upper patent-count bins, suggesting a positive association before any adjustment.
+
+```{r}
+#| label: means-table
+#| echo: false
+patent_means |>
+  mutate(
+    mean_patents = round(mean_patents, 2),
+    median_patents = round(median_patents, 2)
+  ) |>
+  gt() |>
+  cols_label(
+    customer_status = "Group",
+    firms = "Firms",
+    mean_patents = "Mean patents",
+    median_patents = "Median patents"
+  ) |>
+  tab_header(title = "Patent Counts by Customer Status")
+```
+
+Customer status is also related to region. Blueprinty's customer base is especially concentrated in the Northeast in this sample. If patenting opportunities, industry mix, legal support, or regional innovation ecosystems differ by region, then a raw customer/non-customer comparison would partially mix the software question with a geography question.
+
+```{r}
+#| label: region-bars
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+blueprinty |>
+  count(customer_status, region) |>
+  group_by(customer_status) |>
+  mutate(share = n / sum(n)) |>
+  ungroup() |>
+  ggplot(aes(x = region, y = share, fill = customer_status)) +
+  geom_col(position = position_dodge(width = 0.72), width = 0.62) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  scale_fill_manual(values = c("Blueprinty customer" = "#2563eb", "Non-customer" = "#94a3b8")) +
+  labs(
+    title = "Customer status is not evenly distributed across regions",
+    subtitle = "Regional imbalance is a potential confounder, so region belongs in the regression.",
+    x = "Region",
+    y = "Share within customer-status group"
+  )
+```
+
+Age is more balanced than region, but it still matters analytically. Customers average `r fmt_num(age_summary$mean_age[age_summary$customer_status == "Blueprinty customer"])` years old and non-customers average `r fmt_num(age_summary$mean_age[age_summary$customer_status == "Non-customer"])` years old. Since older firms may have more established R&D processes, deeper patent portfolios, or more legal experience, age should also be held fixed when estimating the customer association.
+
+```{r}
+#| label: age-histogram
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.8
+ggplot(blueprinty, aes(x = age, fill = customer_status)) +
+  geom_histogram(binwidth = 2.5, colour = "white", linewidth = 0.25) +
+  facet_wrap(~customer_status, nrow = 1) +
+  scale_fill_manual(values = c("Blueprinty customer" = "#2563eb", "Non-customer" = "#94a3b8")) +
+  labs(
+    title = "Firm age is broadly similar, but still worth controlling for",
+    subtitle = "Patent output may rise and fall over a firm's life cycle rather than moving in a straight line.",
+    x = "Firm age in years",
+    y = "Number of firms"
+  )
+```
+
+## A Simple Poisson Model via Maximum Likelihood
+
+Patent counts are non-negative integers, so a Normal model is not the most natural starting point. A Normal distribution can put probability on negative patent counts and treats the outcome as continuous. The Poisson distribution is designed for count data, making it a useful first model for the number of patents awarded to a firm.
+
+For a single firm, suppose:
+
+$$
+Y \sim \text{Poisson}(\lambda)
+$$
+
+Then the probability of observing a patent count \(Y\) is:
+
+$$
+f(Y|\lambda) = \frac{e^{-\lambda}\lambda^Y}{Y!}
+$$
+
+If the observations are independent and identically distributed, the joint likelihood for \(n\) firms is the product of the individual probabilities:
+
+$$
+L(\lambda | Y_1,\dots,Y_n)
+= \prod_{i=1}^{n} \frac{e^{-\lambda}\lambda^{Y_i}}{Y_i!}
+$$
+
+Taking logs turns the product into a sum:
+
+$$
+\ell(\lambda)
+= \sum_{i=1}^{n} \log\left(\frac{e^{-\lambda}\lambda^{Y_i}}{Y_i!}\right)
+$$
+
+Using log rules, this simplifies to:
+
+$$
+\ell(\lambda)
+= \sum_{i=1}^{n} \left[-\lambda + Y_i\log(\lambda) - \log(Y_i!)\right]
+$$
+
+The maximum likelihood estimate is the value of \(\lambda\) that makes the observed patent counts most likely.
+
+```{r}
+#| label: scalar-loglik
+poisson_loglikelihood <- function(lambda, Y) {
+  if (lambda <= 0) {
+    return(-Inf)
+  }
+
+  sum(Y * log(lambda) - lambda - lgamma(Y + 1))
+}
+```
+
+```{r}
+#| label: scalar-mle
+#| echo: false
+lambda_grid <- seq(0.25, 8, length.out = 300)
+lambda_loglik <- tibble(
+  lambda = lambda_grid,
+  loglik = sapply(lambda_grid, poisson_loglikelihood, Y = blueprinty$patents)
+)
+
+scalar_optim <- optim(
+  par = mean(blueprinty$patents) * 0.8,
+  fn = function(lambda) -poisson_loglikelihood(lambda, blueprinty$patents),
+  method = "BFGS"
+)
+
+lambda_mle_numeric <- scalar_optim$par
+```
+
+```{r}
+#| label: scalar-loglik-plot
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4.8
+ggplot(lambda_loglik, aes(x = lambda, y = loglik)) +
+  geom_line(colour = "#2563eb", linewidth = 1.1) +
+  geom_vline(xintercept = overall_patent_mean, linetype = "dashed", colour = "#dc2626") +
+  annotate(
+    "label",
+    x = overall_patent_mean + 1.05,
+    y = max(lambda_loglik$loglik) - 20,
+    label = paste0("MLE = sample mean = ", fmt_num(overall_patent_mean)),
+    label.size = 0,
+    fill = "white",
+    colour = "#1f2a44"
+  ) +
+  labs(
+    title = "The simple Poisson likelihood peaks at the sample mean",
+    subtitle = "The best single patent-rate parameter is the value that maximizes the log-likelihood curve.",
+    x = expression(lambda),
+    y = "Log-likelihood"
+  )
+```
+
+Visually, the maximum occurs around `r fmt_num(overall_patent_mean)` patents. The numerical optimizer gives \(\hat{\lambda} =\) `r fmt_num(lambda_mle_numeric)`, which matches the sample mean of `r fmt_num(overall_patent_mean)`.
+
+This also follows directly from the derivative. Starting from:
+
+$$
+\ell(\lambda)=\sum_{i=1}^{n}\left[-\lambda+Y_i\log(\lambda)-\log(Y_i!)\right]
+$$
+
+Differentiate with respect to \(\lambda\):
+
+$$
+\frac{\partial \ell}{\partial \lambda}
+=\sum_{i=1}^{n}\left[-1+\frac{Y_i}{\lambda}\right]
+= -n+\frac{\sum_{i=1}^{n}Y_i}{\lambda}
+$$
+
+Setting this equal to zero gives:
+
+$$
+\hat{\lambda}_{MLE}=\frac{1}{n}\sum_{i=1}^{n}Y_i=\bar{Y}
+$$
+
+That result feels right: in a Poisson model, \(\lambda\) is the expected count, so the best one-parameter estimate is the observed average count.
+
+## Poisson Regression
+
+The simple model assumes every firm has the same patent rate. That is too restrictive for Blueprinty's business question. Firms differ by age, region, and customer status, so I next estimate a Poisson regression:
+
+$$
+Y_i \sim \text{Poisson}(\lambda_i)
+\qquad \text{where} \qquad
+\lambda_i = \exp(X_i'\beta)
+$$
+
+The exponential link is essential because \(\lambda_i\) must be positive, while a linear index \(X_i'\beta\) can be any real number. The model lets expected patent counts vary across firms while keeping the prediction on the correct count-data scale.
+
+The covariate matrix includes an intercept, firm age, age squared, region indicators, and the customer indicator. Age squared allows patent productivity to follow a curved life-cycle pattern rather than forcing a straight-line age effect. One region is automatically dropped by `model.matrix()` because including every region plus an intercept would create perfect collinearity.
+
+```{r}
+#| label: poisson-regression-loglik
+poisson_regression_loglikelihood <- function(beta, Y, X) {
+  eta <- as.vector(X %*% beta)
+  lambda <- exp(eta)
+
+  sum(Y * eta - lambda - lgamma(Y + 1))
+}
+
+Y <- blueprinty$patents
+X <- model.matrix(~ age + I(age^2) + region + iscustomer, data = blueprinty)
+
+negative_loglikelihood <- function(beta) {
+  -poisson_regression_loglikelihood(beta, Y, X)
+}
+
+optim_fit <- optim(
+  par = rep(0, ncol(X)),
+  fn = negative_loglikelihood,
+  method = "BFGS",
+  hessian = TRUE,
+  control = list(
+    maxit = 50000,
+    reltol = 1e-12,
+    parscale = c(1, 0.1, 0.001, rep(1, ncol(X) - 3))
+  )
+)
+
+beta_hat <- optim_fit$par
+names(beta_hat) <- colnames(X)
+
+lambda_hat <- as.vector(exp(X %*% beta_hat))
+loglik_hessian <- -t(X) %*% (X * lambda_hat)
+optim_se <- sqrt(diag(-solve(loglik_hessian)))
+
+glm_fit <- glm(
+  patents ~ age + I(age^2) + region + iscustomer,
+  family = poisson,
+  data = blueprinty
+)
+
+glm_se <- sqrt(diag(vcov(glm_fit)))
+```
+
+```{r}
+#| label: poisson-table
+#| echo: false
+coef_table <- tibble(
+  term = names(beta_hat),
+  `MLE coefficient` = beta_hat,
+  `MLE std. error` = optim_se,
+  `GLM coefficient` = coef(glm_fit),
+  `GLM std. error` = glm_se
+) |>
+  mutate(
+    term = recode(
+      term,
+      "(Intercept)" = "Intercept",
+      "I(age^2)" = "Age squared",
+      "regionNortheast" = "Region: Northeast",
+      "regionNorthwest" = "Region: Northwest",
+      "regionSouth" = "Region: South",
+      "regionSouthwest" = "Region: Southwest",
+      "iscustomer" = "Blueprinty customer"
+    ),
+    across(where(is.numeric), ~ round(.x, 4))
+  )
+
+coef_table |>
+  gt() |>
+  tab_header(title = "Poisson Regression Estimates") |>
+  cols_label(term = "Term")
+```
+
+The hand-coded MLE and `glm()` estimates match closely. The small differences are numerical rather than substantive. I asked `optim()` for the Hessian, and for the standard errors I evaluated the Poisson log-likelihood Hessian at the MLE directly; that is more stable here because the age and age-squared columns live on very different scales.
+
+The customer coefficient is positive: `r fmt_num(beta_hat["iscustomer"], 3)`. In a Poisson regression, coefficients are on the log expected-count scale. Exponentiating the customer coefficient gives `r fmt_num(exp(beta_hat["iscustomer"]), 3)`, meaning the model predicts roughly `r percent(exp(beta_hat["iscustomer"]) - 1, accuracy = 0.1)` more patents for Blueprinty customers than otherwise similar non-customers, holding age and region fixed.
+
+The age pattern is also sensible. The coefficient on age is positive and the coefficient on age squared is negative, which implies expected patent counts rise with age at first but eventually flatten or decline. Region effects are modest in this specification, but including them matters because customer status is not regionally balanced.
+
+## The Effect of Blueprinty's Software
+
+Because the Poisson regression is multiplicative, the customer coefficient is not directly an "additional patents" number. To make the result more business-readable, I use two counterfactual prediction datasets:
+
+- \(X_0\): each firm's actual age and region, but with `iscustomer` set to 0.
+- \(X_1\): each firm's actual age and region, but with `iscustomer` set to 1.
+
+The difference between the predicted counts, \(\hat{y}_1 - \hat{y}_0\), estimates how many additional patents the model associates with Blueprinty customer status for each firm, holding the observed age and region profile fixed.
+
+```{r}
+#| label: counterfactual-effect
+#| echo: false
+X0 <- X
+X1 <- X
+X0[, "iscustomer"] <- 0
+X1[, "iscustomer"] <- 1
+
+y_hat_0 <- as.vector(exp(X0 %*% beta_hat))
+y_hat_1 <- as.vector(exp(X1 %*% beta_hat))
+firm_effects <- y_hat_1 - y_hat_0
+average_effect <- mean(firm_effects)
+
+effect_summary <- tibble(
+  Scenario = c("All firms treated as non-customers", "All firms treated as Blueprinty customers", "Average model-implied difference"),
+  `Expected patents` = c(mean(y_hat_0), mean(y_hat_1), average_effect)
+) |>
+  mutate(`Expected patents` = round(`Expected patents`, 3))
+
+effect_summary |>
+  gt() |>
+  tab_header(title = "Counterfactual Prediction Summary")
+```
+
+```{r}
+#| label: effect-plot
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4.8
+tibble(effect = firm_effects) |>
+  ggplot(aes(x = effect)) +
+  geom_histogram(binwidth = 0.05, fill = "#2563eb", colour = "white", linewidth = 0.25) +
+  geom_vline(xintercept = average_effect, linetype = "dashed", colour = "#dc2626") +
+  annotate(
+    "label",
+    x = average_effect + 0.25,
+    y = Inf,
+    vjust = 1.5,
+    label = paste0("Average = ", fmt_num(average_effect), " patents"),
+    label.size = 0,
+    fill = "white",
+    colour = "#1f2a44"
+  ) +
+  labs(
+    title = "Model-implied customer lift varies across firms",
+    subtitle = "The customer coefficient is multiplicative, so the patent-count lift is larger for firms with higher baseline predicted counts.",
+    x = "Predicted additional patents from customer status",
+    y = "Number of firms"
+  )
+```
+
+The model estimates that Blueprinty customer status is associated with an average increase of about `r fmt_num(average_effect)` patents over five years, holding each firm's age and region fixed. That is a meaningful business result: it supports the marketing team's claim that Blueprinty users are more successful in receiving patent awards.
+
+The careful wording is important. This analysis is evidence consistent with Blueprinty's claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.
