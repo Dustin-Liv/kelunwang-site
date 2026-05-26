@@ -1,0 +1,660 @@
+---
+title: "MaxDiff Analysis of MSBA Class Preferences"
+subtitle: "Counts, maximum likelihood, and Bayesian MNL estimates"
+author: "Kelun Wang"
+date: "2026-05-26"
+description: "Estimating relative preferences for ten MSBA core classes using Best-Worst Scaling, MNL maximum likelihood, and a Metropolis-Hastings Bayesian model."
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(gt)
+library(knitr)
+library(scales)
+library(tidyr)
+
+theme_set(
+  theme_minimal(base_size = 13) +
+    theme(
+      plot.title.position = "plot",
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      panel.grid.major.y = element_line(colour = "#d9e1ec", linewidth = 0.35),
+      plot.title = element_text(face = "bold", size = 15, colour = "#1f2a44"),
+      plot.subtitle = element_text(colour = "#475569"),
+      axis.title = element_text(face = "bold"),
+      axis.text.x = element_text(colour = "#334155"),
+      axis.text.y = element_text(colour = "#334155"),
+      strip.text = element_text(face = "bold", colour = "#1f2a44"),
+      legend.position = "bottom",
+      legend.title = element_blank()
+    )
+)
+
+fmt_num <- function(x, digits = 2) {
+  formatC(x, digits = digits, format = "f")
+}
+
+find_data_path <- function(file) {
+  candidates <- c(
+    file,
+    file.path("posts", "hw4", file),
+    file.path("..", "..", "HW4", file),
+    file.path("..", "..", "..", "HW4", file)
+  )
+  hit <- candidates[file.exists(candidates)][1]
+  if (is.na(hit)) {
+    stop("Could not find ", file, ".")
+  }
+  normalizePath(hit)
+}
+
+choice_raw <- read.csv(find_data_path("maxdiff_design_and_choices.csv"), check.names = FALSE)
+label_raw <- read.csv(find_data_path("maxdiff_item_labels.csv"), check.names = FALSE)
+
+labels <- label_raw |>
+  select(item = `Item #`, label = Item) |>
+  mutate(
+    item = as.integer(item),
+    short_label = sub(" \\(.*", "", label)
+  )
+
+choices <- choice_raw |>
+  select(
+    respondent = `Record ID`,
+    task = Task,
+    position = Position,
+    item = Item,
+    response = Response
+  ) |>
+  mutate(
+    respondent = as.character(respondent),
+    task = as.integer(task),
+    position = as.integer(position),
+    item = as.integer(item),
+    response = as.integer(response)
+  )
+
+task_data <- choices |>
+  arrange(respondent, task, position) |>
+  group_by(respondent, task) |>
+  summarise(
+    shown = list(item),
+    best = item[response == 1],
+    worst = item[response == -1],
+    items_per_task = n(),
+    best_count = sum(response == 1),
+    worst_count = sum(response == -1),
+    neutral_count = sum(response == 0),
+    .groups = "drop"
+  )
+
+shown_mat <- do.call(rbind, task_data$shown)
+best_item <- task_data$best
+worst_item <- task_data$worst
+n_items <- nrow(labels)
+n_respondents <- n_distinct(choices$respondent)
+tasks_per_respondent <- choices |>
+  distinct(respondent, task) |>
+  count(respondent, name = "tasks") |>
+  pull(tasks) |>
+  unique()
+items_per_task <- unique(task_data$items_per_task)
+
+structure_check <- task_data |>
+  summarise(
+    tasks = n(),
+    tasks_with_four_items = sum(items_per_task == 4),
+    tasks_with_one_best = sum(best_count == 1),
+    tasks_with_one_worst = sum(worst_count == 1),
+    tasks_with_two_neutral = sum(neutral_count == 2),
+    all_tasks_valid = all(
+      items_per_task == 4,
+      best_count == 1,
+      worst_count == 1,
+      neutral_count == 2
+    )
+  )
+
+exposure <- choices |>
+  count(item, name = "times_shown") |>
+  left_join(labels, by = "item") |>
+  arrange(item)
+
+counts_result <- choices |>
+  group_by(item) |>
+  summarise(
+    times_shown = n(),
+    times_best = sum(response == 1),
+    times_worst = sum(response == -1),
+    pct_best = times_best / times_shown,
+    pct_worst = times_worst / times_shown,
+    counts_score = pct_best - pct_worst,
+    .groups = "drop"
+  ) |>
+  left_join(labels, by = "item") |>
+  arrange(desc(counts_score)) |>
+  mutate(counts_rank = row_number())
+
+set.seed(495)
+respondents <- unique(choices$respondent)
+boot_scores <- replicate(1000, {
+  sampled_ids <- sample(respondents, length(respondents), replace = TRUE)
+  boot_data <- lapply(seq_along(sampled_ids), function(i) {
+    choices[choices$respondent == sampled_ids[i], ] |>
+      mutate(respondent = paste0(respondent, "_boot_", i))
+  }) |>
+    bind_rows()
+
+  boot_data |>
+    group_by(item) |>
+    summarise(
+      score = mean(response == 1) - mean(response == -1),
+      .groups = "drop"
+    ) |>
+    arrange(item) |>
+    pull(score)
+})
+
+counts_ci <- tibble(
+  item = sort(unique(choices$item)),
+  counts_low = apply(boot_scores, 1, quantile, probs = 0.025),
+  counts_high = apply(boot_scores, 1, quantile, probs = 0.975)
+)
+
+counts_result <- counts_result |>
+  left_join(counts_ci, by = "item")
+
+log_sum_exp <- function(x) {
+  m <- max(x)
+  m + log(sum(exp(x - m)))
+}
+
+ll <- function(beta) {
+  beta_full <- c(0, beta)
+  best_terms <- matrix(beta_full[shown_mat], nrow = nrow(shown_mat))
+  worst_terms <- -best_terms
+  worst_terms[shown_mat == best_item] <- -Inf
+
+  sum(
+    beta_full[best_item] -
+      apply(best_terms, 1, log_sum_exp) -
+      beta_full[worst_item] -
+      apply(worst_terms, 1, log_sum_exp)
+  )
+}
+
+mle_out <- optim(
+  par = rep(0, n_items - 1),
+  fn = ll,
+  method = "BFGS",
+  hessian = TRUE,
+  control = list(fnscale = -1, maxit = 1000)
+)
+
+mle_beta <- c(0, mle_out$par)
+mle_se <- c(NA_real_, sqrt(diag(solve(-mle_out$hessian))))
+mle_share <- exp(mle_beta) / sum(exp(mle_beta))
+
+mle_result <- tibble(
+  item = seq_len(n_items),
+  beta_mle = mle_beta,
+  se_mle = mle_se,
+  mle_share = mle_share
+) |>
+  left_join(labels, by = "item") |>
+  arrange(desc(mle_share)) |>
+  mutate(mle_rank = row_number())
+
+log_post <- function(beta) {
+  ll(beta) + sum(dnorm(beta, 0, sqrt(10), log = TRUE))
+}
+
+mh <- function(beta0, n_iter, step) {
+  k <- length(beta0)
+  draws <- matrix(NA_real_, n_iter, k)
+  beta <- beta0
+  lp <- log_post(beta)
+  accept <- 0
+
+  for (t in seq_len(n_iter)) {
+    beta_star <- beta + rnorm(k, 0, step)
+    lp_star <- log_post(beta_star)
+    if (log(runif(1)) < lp_star - lp) {
+      beta <- beta_star
+      lp <- lp_star
+      accept <- accept + 1
+    }
+    draws[t, ] <- beta
+  }
+
+  list(draws = draws, accept_rate = accept / n_iter)
+}
+
+set.seed(4954)
+mh_step <- 0.07
+bayes_fit <- mh(beta0 = mle_out$par, n_iter = 20000, step = mh_step)
+burn <- 5000
+post_draws_9 <- bayes_fit$draws[(burn + 1):nrow(bayes_fit$draws), , drop = FALSE]
+post_draws <- cbind(0, post_draws_9)
+colnames(post_draws) <- paste0("item_", seq_len(n_items))
+
+share_draws <- t(apply(post_draws, 1, function(b) exp(b) / sum(exp(b))))
+
+bayes_result <- tibble(
+  item = seq_len(n_items),
+  beta_bayes = colMeans(post_draws),
+  beta_low = apply(post_draws, 2, quantile, probs = 0.025),
+  beta_high = apply(post_draws, 2, quantile, probs = 0.975),
+  bayes_share = colMeans(share_draws),
+  share_low = apply(share_draws, 2, quantile, probs = 0.025),
+  share_high = apply(share_draws, 2, quantile, probs = 0.975)
+) |>
+  left_join(labels, by = "item") |>
+  arrange(desc(bayes_share)) |>
+  mutate(bayes_rank = row_number())
+
+comparison <- counts_result |>
+  select(item, label, short_label, counts_score, counts_rank) |>
+  left_join(
+    mle_result |> select(item, mle_share, mle_rank),
+    by = "item"
+  ) |>
+  left_join(
+    bayes_result |> select(item, bayes_share, bayes_rank),
+    by = "item"
+  ) |>
+  arrange(mle_rank)
+
+top_counts <- counts_result$short_label[1]
+bottom_counts <- counts_result$short_label[nrow(counts_result)]
+top_mle <- mle_result$short_label[1]
+bottom_mle <- mle_result$short_label[nrow(mle_result)]
+top_bayes <- bayes_result$short_label[1]
+bottom_bayes <- bayes_result$short_label[nrow(bayes_result)]
+```
+
+## Introduction
+
+MaxDiff, also called Best-Worst Scaling, is a survey method for learning relative preferences. Instead of asking people to rate every option on a 1-to-10 scale, it asks them to make trade-offs. On each screen, a respondent sees a small set of items and chooses the one they like most and the one they like least.
+
+That setup is useful here because people often use rating scales differently. One student might call almost everything a 9, while another student saves 9s for rare favorites. MaxDiff pushes respondents to compare the options directly, so the data reveal which classes win when they are placed next to other classes.
+
+In this assignment, the items are the 10 core MSBA classes at UCSD Rady. I estimate class preferences three ways: a simple counts score, a multinomial logit model fit by maximum likelihood, and the same MNL model fit with a Bayesian Metropolis-Hastings sampler. I expect the methods to agree on the top and bottom classes, with more movement in the middle where preferences are closer together.
+
+## The Data
+
+The dataset contains `r comma(n_respondents)` respondents. Each respondent completed `r paste(tasks_per_respondent, collapse = ", ")` MaxDiff tasks, each task showed `r paste(items_per_task, collapse = ", ")` classes, and the study included `r n_items` total classes.
+
+```{r}
+#| label: data-check-table
+#| echo: false
+structure_check |>
+  gt() |>
+  cols_label(
+    tasks = "Tasks",
+    tasks_with_four_items = "4-item tasks",
+    tasks_with_one_best = "One best",
+    tasks_with_one_worst = "One worst",
+    tasks_with_two_neutral = "Two neutral",
+    all_tasks_valid = "All valid?"
+  ) |>
+  tab_header(title = "MaxDiff Task Structure Check") |>
+  tab_options(table.font.size = px(14), data_row.padding = px(6))
+```
+
+The sanity check passes: every task has exactly one best choice, one worst choice, and two unselected items. The exposure counts are also balanced. Every item was shown either `r min(exposure$times_shown)` or `r max(exposure$times_shown)` times, so differences in preference are not being driven by one class appearing much more often than another.
+
+```{r}
+#| label: exposure-table
+#| echo: false
+exposure |>
+  select(item, label, times_shown) |>
+  gt() |>
+  cols_label(
+    item = "Item",
+    label = "Class",
+    times_shown = "Times shown"
+  ) |>
+  tab_header(title = "Exposure by Class") |>
+  tab_options(table.font.size = px(13), data_row.padding = px(5))
+```
+
+## Counts Analysis
+
+The counts analysis is the fastest way to summarize the survey. For each class, I calculate the percentage of appearances where it was selected as best and subtract the percentage of appearances where it was selected as worst:
+
+$$
+\text{score}_j = \%\text{best}_j - \%\text{worst}_j
+$$
+
+A positive score means the class is chosen as best more often than worst. A negative score means the opposite. This method is descriptive and easy to explain, though it does not fully model the choice process.
+
+```{r}
+#| label: counts-table
+#| echo: false
+counts_result |>
+  select(
+    item,
+    label,
+    times_shown,
+    times_best,
+    times_worst,
+    pct_best,
+    pct_worst,
+    counts_score
+  ) |>
+  mutate(
+    pct_best = percent(pct_best, accuracy = 0.1),
+    pct_worst = percent(pct_worst, accuracy = 0.1),
+    counts_score = fmt_num(counts_score, 3)
+  ) |>
+  gt() |>
+  cols_label(
+    item = "Item",
+    label = "Class",
+    times_shown = "Shown",
+    times_best = "Best",
+    times_worst = "Worst",
+    pct_best = "% best",
+    pct_worst = "% worst",
+    counts_score = "Score"
+  ) |>
+  tab_header(title = "Counts Scores by Class") |>
+  tab_options(table.font.size = px(13), data_row.padding = px(5))
+```
+
+```{r}
+#| label: counts-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(
+  counts_result,
+  aes(x = counts_score, y = reorder(short_label, counts_score))
+) +
+  geom_vline(xintercept = 0, colour = "#94a3b8", linewidth = 0.5) +
+  geom_errorbar(
+    aes(xmin = counts_low, xmax = counts_high),
+    width = 0.18,
+    colour = "#64748b",
+    linewidth = 0.55
+  ) +
+  geom_col(fill = "#2563eb", width = 0.62) +
+  scale_x_continuous(labels = percent_format(accuracy = 1)) +
+  labs(
+    title = "Counts analysis separates clear favorites from weaker options",
+    subtitle = "Bars show % best minus % worst; lines show respondent bootstrap 95% intervals.",
+    x = "Counts score",
+    y = NULL
+  )
+```
+
+The counts method ranks `r top_counts` highest and `r bottom_counts` lowest. The middle of the ranking is closer together, which is exactly where I would expect small sampling variation to change the order.
+
+## From MaxDiff Data to MNL Choices
+
+For the MNL model, each task becomes two choice observations. First, the respondent chooses the best class from the four shown. If the shown set is \(\{a,b,c,d\}\), the probability of choosing class \(b\) as best is:
+
+$$
+P(\text{best}=b) =
+\frac{\exp(\beta_b)}
+{\exp(\beta_a)+\exp(\beta_b)+\exp(\beta_c)+\exp(\beta_d)}
+$$
+
+Second, after the best class is removed, the respondent chooses the worst class from the remaining three. Since low-utility items are more likely to be chosen as worst, the utilities are flipped:
+
+$$
+P(\text{worst}=c \mid \text{best}=b) =
+\frac{\exp(-\beta_c)}
+{\exp(-\beta_a)+\exp(-\beta_c)+\exp(-\beta_d)}
+$$
+
+Only relative utilities are identified. Adding the same constant to every \(\beta\) does not change any soft-max probabilities. I set item 1, MGTA 403, to \(\beta_1 = 0\), and estimate the other nine utilities relative to that reference class.
+
+## MNL via Maximum Likelihood
+
+The log-likelihood sums the best-choice probability and the worst-choice probability over all tasks:
+
+$$
+\ell(\boldsymbol{\beta}) =
+\sum_{\text{tasks}}
+\left[
+\beta_{j_b^*}
+- \log \sum_{j \in \text{shown}} \exp(\beta_j)
+- \beta_{j_w^*}
+- \log \sum_{j \in \text{shown}\setminus\{j_b^*\}} \exp(-\beta_j)
+\right]
+$$
+
+I maximized this likelihood with `optim()` using BFGS and used the inverse negative Hessian for standard errors. To make the estimates easier to read, I also convert utilities into shares of preference:
+
+$$
+\hat{s}_j = \frac{\exp(\hat{\beta}_j)}{\sum_{k=1}^{10}\exp(\hat{\beta}_k)}
+$$
+
+These shares answer a simple hypothetical question: if all 10 classes appeared on one screen, what share of choices would each class receive?
+
+```{r}
+#| label: mle-table
+#| echo: false
+mle_result |>
+  select(item, label, beta_mle, se_mle, mle_share) |>
+  mutate(
+    beta_mle = fmt_num(beta_mle, 3),
+    se_mle = if_else(is.na(se_mle), "Reference", fmt_num(se_mle, 3)),
+    mle_share = percent(mle_share, accuracy = 0.1)
+  ) |>
+  gt() |>
+  cols_label(
+    item = "Item",
+    label = "Class",
+    beta_mle = "MLE beta",
+    se_mle = "SE",
+    mle_share = "Preference share"
+  ) |>
+  tab_header(title = "MNL Maximum Likelihood Estimates") |>
+  tab_options(table.font.size = px(13), data_row.padding = px(5))
+```
+
+```{r}
+#| label: mle-share-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(
+  mle_result,
+  aes(x = mle_share, y = reorder(short_label, mle_share))
+) +
+  geom_col(fill = "#0f766e", width = 0.62) +
+  scale_x_continuous(labels = percent_format(accuracy = 1)) +
+  labs(
+    title = "The MNL translates utilities into preference shares",
+    subtitle = "Shares sum to 100% across the ten classes.",
+    x = "MLE share of preference",
+    y = NULL
+  )
+```
+
+The MLE model ranks `r top_mle` first and `r bottom_mle` last. Compared with counts, the broad story is similar, but the MNL uses more structure: it accounts for the specific competitors present in each task and treats not being selected as information.
+
+## MNL via Bayesian Estimation
+
+The Bayesian model uses the same likelihood, but combines it with a weakly informative Normal prior:
+
+$$
+\boldsymbol{\beta} \sim N(\boldsymbol{0}, 10I)
+$$
+
+I used a random-walk Metropolis-Hastings sampler. The proposal step size was tuned to `r fmt_num(mh_step, 2)`, which produced an acceptance rate of `r percent(bayes_fit$accept_rate, accuracy = 0.1)`. I ran 20,000 iterations and discarded the first 5,000 as burn-in.
+
+```{r}
+#| label: bayes-trace
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5
+trace_df <- as.data.frame(bayes_fit$draws) |>
+  mutate(iteration = row_number()) |>
+  select(iteration, V1, V6, V9) |>
+  pivot_longer(-iteration, names_to = "parameter", values_to = "beta") |>
+  mutate(
+    parameter = recode(
+      parameter,
+      V1 = "MGTA 464 SQL",
+      V6 = "MGTA 455 Customer Analytics",
+      V9 = "MGTA 457 Biz. Intelligence Systems"
+    ),
+    after_burn = iteration > burn
+  )
+
+ggplot(trace_df, aes(x = iteration, y = beta, colour = after_burn)) +
+  geom_line(linewidth = 0.25, alpha = 0.8) +
+  facet_wrap(~parameter, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c("FALSE" = "#94a3b8", "TRUE" = "#9333ea")) +
+  labs(
+    title = "MCMC traces are stable after burn-in",
+    subtitle = "The chain moves around a steady region rather than drifting in one direction.",
+    x = "Iteration",
+    y = "Beta"
+  )
+```
+
+```{r}
+#| label: bayes-table
+#| echo: false
+bayes_result |>
+  select(item, label, beta_bayes, beta_low, beta_high, bayes_share) |>
+  mutate(
+    beta_bayes = fmt_num(beta_bayes, 3),
+    beta_ci = paste0("[", fmt_num(beta_low, 3), ", ", fmt_num(beta_high, 3), "]"),
+    bayes_share = percent(bayes_share, accuracy = 0.1)
+  ) |>
+  select(item, label, beta_bayes, beta_ci, bayes_share) |>
+  gt() |>
+  cols_label(
+    item = "Item",
+    label = "Class",
+    beta_bayes = "Posterior mean beta",
+    beta_ci = "95% credible interval",
+    bayes_share = "Posterior mean share"
+  ) |>
+  tab_header(title = "Bayesian MNL Estimates") |>
+  tab_options(table.font.size = px(13), data_row.padding = px(5))
+```
+
+```{r}
+#| label: bayes-share-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5.4
+ggplot(
+  bayes_result,
+  aes(x = bayes_share, y = reorder(short_label, bayes_share))
+) +
+  geom_errorbar(
+    aes(xmin = share_low, xmax = share_high),
+    width = 0.18,
+    colour = "#64748b",
+    linewidth = 0.55
+  ) +
+  geom_col(fill = "#9333ea", width = 0.62) +
+  scale_x_continuous(labels = percent_format(accuracy = 1)) +
+  labs(
+    title = "Bayesian shares include uncertainty on the derived quantities",
+    subtitle = "Intervals come directly from transforming every posterior draw into a share.",
+    x = "Posterior mean share of preference",
+    y = NULL
+  )
+```
+
+The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.
+
+## Comparing the Three Methods
+
+```{r}
+#| label: comparison-table
+#| echo: false
+comparison |>
+  mutate(
+    counts_score = fmt_num(counts_score, 3),
+    mle_share = percent(mle_share, accuracy = 0.1),
+    bayes_share = percent(bayes_share, accuracy = 0.1)
+  ) |>
+  select(
+    item,
+    label,
+    counts_score,
+    counts_rank,
+    mle_share,
+    mle_rank,
+    bayes_share,
+    bayes_rank
+  ) |>
+  gt() |>
+  cols_label(
+    item = "Item",
+    label = "Class",
+    counts_score = "Counts score",
+    counts_rank = "Counts rank",
+    mle_share = "MLE share",
+    mle_rank = "MLE rank",
+    bayes_share = "Bayes share",
+    bayes_rank = "Bayes rank"
+  ) |>
+  tab_header(title = "Side-by-Side Ranking Comparison") |>
+  tab_options(table.font.size = px(13), data_row.padding = px(5))
+```
+
+```{r}
+#| label: comparison-plot
+#| echo: false
+#| fig-width: 11
+#| fig-height: 6
+plot_df <- bind_rows(
+  counts_result |>
+    transmute(item, short_label, method = "Counts", value = counts_score),
+  mle_result |>
+    transmute(item, short_label, method = "MLE MNL", value = mle_share),
+  bayes_result |>
+    transmute(item, short_label, method = "Bayesian MNL", value = bayes_share)
+) |>
+  group_by(method) |>
+  mutate(label_order = reorder(short_label, value)) |>
+  ungroup() |>
+  filter(!is.na(item))
+
+ggplot(plot_df, aes(x = value, y = reorder(short_label, value), fill = factor(item))) +
+  geom_vline(xintercept = 0, colour = "#cbd5e1", linewidth = 0.4) +
+  geom_col(width = 0.62, show.legend = FALSE) +
+  facet_wrap(~method, scales = "free_x", nrow = 1) +
+  scale_x_continuous(labels = percent_format(accuracy = 1)) +
+  scale_fill_manual(values = c(
+    "#2563eb", "#0f766e", "#9333ea", "#dc2626", "#f59e0b",
+    "#0891b2", "#65a30d", "#7c3aed", "#db2777", "#475569",
+    "#ea580c", "#16a34a"
+  )) +
+  labs(
+    title = "The three methods tell the same broad story",
+    subtitle = "Top and bottom classes are stable; the closest classes move around in the middle.",
+    x = "Score or share",
+    y = NULL
+  )
+```
+
+The three methods agree most strongly at the extremes. `r top_bayes` is the top Bayesian class, and `r bottom_bayes` is the bottom Bayesian class; these line up closely with the counts and MLE results. The disagreements are mostly in the middle, where several classes have similar scores and small differences can flip the order.
+
+Counts are useful for a quick dashboard because the score is transparent. MLE adds a formal choice model and produces standard errors for the estimated utilities. Bayes adds an even more flexible uncertainty workflow, especially for derived quantities like preference shares.
+
+## Discussion
+
+Substantively, the survey suggests that students have clearer enthusiasm for the top analytics and systems-oriented classes than for the lower-ranked required classes. I would be careful not to overstate the exact middle ranking, because the uncertainty bands overlap for several options.
+
+For a non-technical audience, I would show the counts result first because it is intuitive: how often did each class win versus lose when shown? For a formal report, I would use the MLE MNL estimates because they match the structure of the MaxDiff task. For planning simulations or future model extensions, I would prefer the Bayesian version because posterior draws make uncertainty on any quantity easier to summarize.
+
+The biggest caveat is external validity. These results come from a self-selected sample of MSBA students, and preferences may depend on students' prior work experience, current quarter, instructors, and how the course names were presented. If I had more time, I would estimate individual-level preferences or segment students by background to see whether the overall ranking hides different taste groups.

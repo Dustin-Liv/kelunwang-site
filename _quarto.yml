@@ -1,6 +1,13 @@
 project:
   type: website
   output-dir: docs  # <-- add this
+  render:
+    - "*.qmd"
+    - "posts/**/*.qmd"
+    - "projects/**/*.qmd"
+    - "!HW*/"
+    - "!Class*/"
+    - "!mgta495s-site-stan/"
 
 
 website:

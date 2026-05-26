@@ -2,7 +2,7 @@
 title: A/B Testing a Call to Action
 subtitle: "Simulating Key Ideas from Classical Frequentist Statistics"
 author: "Kelun Wang"
-date: today
+date: "2026-05-13"
 description: "A simulation-based walkthrough of A/B testing, uncertainty, and hypothesis testing using a simple homepage CTA experiment."
 execute:
   warning: false

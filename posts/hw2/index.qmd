@@ -2,7 +2,7 @@
 title: Replicating Card and Krueger (1994)
 subtitle: "Minimum Wages and Employment in New Jersey and Pennsylvania Fast-Food Restaurants"
 author: "Kelun Wang"
-date: today
+date: "2026-05-13"
 description: "A replication of selected results from Card and Krueger (1994), including summary statistics, a difference-in-differences comparison, and a reduced-form regression."
 execute:
   warning: false
