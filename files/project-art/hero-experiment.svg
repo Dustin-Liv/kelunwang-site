@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <rect width="700" height="700" rx="24" fill="#f7f7f4"/>
+  <g transform="translate(36 45) rotate(-5)">
+    <rect width="215" height="150" rx="12" fill="#f0eee8" stroke="#d4d0c7" stroke-width="3"/>
+    <path d="M28 42h72M28 72h135M28 102h112" stroke="#7d7a74" stroke-width="5" stroke-linecap="round"/>
+    <path d="m158 32 24 22-42 48" fill="none" stroke="#98a79b" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(478 40)">
+    <rect width="170" height="128" rx="14" fill="#edf0f2" stroke="#cdd2d5" stroke-width="3"/>
+    <circle cx="25" cy="22" r="5" fill="#c9a79e"/><circle cx="43" cy="22" r="5" fill="#d5c59c"/>
+    <path d="M24 50h94M24 75h121M24 100h74" stroke="#858a8d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(40 515)">
+    <path d="M15 70h170M50 18v104M150 18v104" fill="none" stroke="#9aa19b" stroke-width="4"/>
+    <circle cx="50" cy="52" r="22" fill="#c3ada4"/><circle cx="150" cy="87" r="22" fill="#a8b6aa"/>
+    <text x="42" y="59" font-family="ui-monospace,monospace" font-size="20" fill="#fff">A</text>
+    <text x="142" y="94" font-family="ui-monospace,monospace" font-size="20" fill="#fff">B</text>
+  </g>
+  <g transform="translate(500 500) rotate(8)">
+    <rect width="130" height="135" rx="10" fill="#f2eee4" stroke="#d1cabb" stroke-width="3"/>
+    <path d="M24 36h82M24 61h65M24 86h78" stroke="#7f7a70" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="110" r="12" fill="#b2a6bf"/>
+  </g>
+  <g font-family="ui-monospace,monospace" fill="#85827d">
+    <text x="55" y="330" font-size="21">H₀: pA = pB</text>
+    <text x="448" y="372" font-size="20">CI = estimate ± 1.96 SE</text>
+  </g>
+</svg>

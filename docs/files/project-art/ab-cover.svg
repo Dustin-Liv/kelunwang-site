@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+  <rect width="700" height="430" rx="24" fill="#f8f7f5"/>
+  <g transform="translate(42 50)">
+    <rect width="240" height="165" rx="14" fill="#eef0f1" stroke="#cfd3d5" stroke-width="3"/>
+    <circle cx="25" cy="23" r="5" fill="#c7a8a0"/><circle cx="43" cy="23" r="5" fill="#d5c49b"/>
+    <path d="M26 55h98M26 84h162M26 113h128M26 142h174" stroke="#858a8d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(405 42)">
+    <rect width="235" height="155" rx="14" fill="#f0eee8" stroke="#d3cec4" stroke-width="3"/>
+    <circle cx="65" cy="78" r="34" fill="#b9aaa3"/><circle cx="170" cy="78" r="34" fill="#9daca0"/>
+    <text x="65" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#fff">A</text>
+    <text x="170" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#fff">B</text>
+  </g>
+  <g font-family="ui-monospace,monospace" fill="#807e79">
+    <text x="56" y="292" font-size="20">p-value ≠ decision quality</text>
+    <text x="350" y="338" text-anchor="middle" font-size="18">estimate · uncertainty · stopping rule</text>
+  </g>
+  <path d="M55 330h185M460 278h180" stroke="#c6c2b9" stroke-width="4" stroke-linecap="round"/>
+</svg>

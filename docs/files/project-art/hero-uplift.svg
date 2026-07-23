@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" rx="24" fill="#f8f7f3"/>
+  <g fill="none" stroke="#c9c5bb" stroke-width="3">
+    <path d="M190 350c130 0 140-120 270-120"/>
+    <path d="M190 350c130 0 140 120 270 120"/>
+    <path d="M1010 350c-130 0-140-120-270-120"/>
+    <path d="M1010 350c-130 0-140 120-270 120"/>
+  </g>
+  <g transform="translate(55 55) rotate(-8)">
+    <rect width="210" height="145" rx="9" fill="#f0eadc" stroke="#d4cec1"/>
+    <path d="M105 12v121M24 35h58M24 55h64M24 75h54M128 35h58M128 55h50M128 75h57" stroke="#77736b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M105 12c-30-18-64-12-86 2v114c24-13 57-17 86 5 29-22 62-18 86-5V14c-22-14-56-20-86-2Z" fill="none" stroke="#b9b2a5" stroke-width="3"/>
+  </g>
+  <g transform="translate(950 65) rotate(7)">
+    <rect width="170" height="214" rx="10" fill="#e7ece7" stroke="#c8d0c8"/>
+    <path d="M32 48h105M32 77h78M32 106h100M32 135h62" stroke="#6f786f" stroke-width="5" stroke-linecap="round"/>
+    <path d="m105 166 20 18 33-48" fill="none" stroke="#7e9787" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(75 520) rotate(-18)">
+    <rect width="280" height="22" rx="11" fill="#d8b58d"/>
+    <path d="m280 0 43 11-43 11Z" fill="#8e8679"/>
+    <path d="M35 0v22" stroke="#c18a79" stroke-width="18"/>
+  </g>
+  <g transform="translate(955 520)">
+    <rect width="175" height="100" rx="14" fill="#eef0f1" stroke="#ccd0d2"/>
+    <circle cx="22" cy="20" r="5" fill="#c7a59b"/><circle cx="40" cy="20" r="5" fill="#d7c596"/>
+    <path d="M24 48h78M24 67h122M24 84h95" stroke="#85898b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g font-family="ui-monospace,monospace" fill="#8e8a82">
+    <text x="75" y="315" font-size="24">Δ = P(Y|T=1) − P(Y|T=0)</text>
+    <text x="900" y="410" font-size="22">if uplift &gt; cost:</text>
+    <text x="936" y="440" font-size="22">target(user)</text>
+  </g>
+  <g>
+    <circle cx="395" cy="230" r="11" fill="#bf988b"/><circle cx="430" cy="230" r="11" fill="#9ca99d"/>
+    <circle cx="395" cy="470" r="11" fill="#c8b991"/><circle cx="430" cy="470" r="11" fill="#9b9ea9"/>
+    <circle cx="805" cy="230" r="11" fill="#9ca99d"/><circle cx="770" cy="230" r="11" fill="#bf988b"/>
+    <circle cx="805" cy="470" r="11" fill="#9b9ea9"/><circle cx="770" cy="470" r="11" fill="#c8b991"/>
+  </g>
+</svg>

@@ -1,15 +1,117 @@
 ---
-title: "Portfolio"
-listing:
-  contents:
-    - posts
-    - projects
-  type: default
-  sort: "date desc"
-  categories: false
-  fields: [title, subtitle, description, date]
+title: "Work"
+page-layout: full
+format:
+  html:
+    toc: false
 ---
 
-::: {.page-intro}
-A combined portfolio of analytics writing, case studies, and modeling projects. These entries started as coursework, but each one is being revised into a clearer business-facing showcase with visuals, results, and interpretation.
-:::
+```{=html}
+<main class="work-canvas">
+<header class="page-intro reveal">
+<p class="kicker">Selected work · 2026</p>
+<h1>Projects built around <span>decisions,</span> not dashboards.</h1>
+<div class="page-intro-foot">
+<p>Marketing analytics, experimentation, causal inference, and statistical modeling. Every case includes the question, method, result, and what I would recommend next.</p>
+<p class="project-count">07 projects<br><span>Python · R · SQL</span></p>
+</div>
+</header>
+<section class="work-index" aria-label="Project index">
+<a class="index-project index-project-hero tone-coral reveal" href="projects/creative-gaming-uplift/index.html">
+<div class="index-project-copy">
+<span class="project-number">01 / Causal targeting</span>
+<h2>Who should see the ad?</h2>
+<p>Uplift modeling separates persuadable players from customers who would convert anyway, then optimizes audience depth for incremental profit.</p>
+<div class="result-lockup"><strong>$59,161</strong><span>maximum projected<br>incremental profit</span></div>
+<span class="tag-line">Uplift modeling · XGBoost · profit optimization</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">View case study ↗</span>
+<img src="files/project-art/hero-uplift.svg" alt="Books, code, and customer paths illustrating uplift targeting">
+</div>
+</a>
+<a class="index-project tone-blue reveal" href="posts/intuit/index.html">
+<div class="index-project-copy">
+<span class="project-number">02 / Lifecycle marketing</span>
+<h2>QuickBooks upgrade targeting</h2>
+<p>Model selection based on campaign economics, not AUC alone.</p>
+<div class="result-lockup"><strong>$377K</strong><span>projected population profit</span></div>
+<span class="tag-line">Logistic regression · MLP · feature engineering</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open project ↗</span>
+<img src="files/project-art/hero-intuit.svg" alt="QuickBooks customer messages and upgrade targeting scene">
+</div>
+</a>
+<a class="index-project tone-mint reveal" href="posts/tuango/index.html">
+<div class="index-project-copy">
+<span class="project-number">03 / Mobile targeting</span>
+<h2>Send fewer messages. Earn more.</h2>
+<p>Turning the hidden cost of customer messaging into a profitable rollout policy.</p>
+<div class="result-lockup"><strong>7.9×</strong><span>realized profit lift</span></div>
+<span class="tag-line">Response modeling · campaign economics · ROME</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open project ↗</span>
+<img src="files/project-art/tuango-cover.svg" alt="Tuango restaurant, entertainment, and mobile marketing scene">
+</div>
+</a>
+<a class="index-project index-project-compact tone-lilac reveal" href="posts/hw1/index.html">
+<div class="index-project-copy">
+<span class="project-number">04 / Experimentation</span>
+<h2>A/B testing, explained from first principles</h2>
+<p>Simulation-based intuition for estimation, uncertainty, the bootstrap, and peeking risk.</p>
+<span class="tag-line">Frequentist statistics · simulation · communication</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Read explainer ↗</span>
+<img src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment groups">
+</div>
+</a>
+<a class="index-project index-project-compact tone-sand reveal" href="posts/hw2/index.html">
+<div class="index-project-copy">
+<span class="project-number">05 / Econometrics</span>
+<h2>Minimum wage and employment</h2>
+<p>A replication of Card and Krueger's natural experiment in fast-food restaurants.</p>
+<span class="tag-line">Difference-in-differences · regression · replication</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Read replication ↗</span>
+<img src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison">
+</div>
+</a>
+<a class="index-project index-project-compact tone-sky reveal" href="posts/hw3/index.html">
+<div class="index-project-copy">
+<span class="project-number">06 / Count modeling</span>
+<h2>Software and patent awards</h2>
+<p>Estimating Blueprinty's association with patent outcomes using Poisson regression.</p>
+<span class="tag-line">Maximum likelihood · Poisson GLM · counterfactuals</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open analysis ↗</span>
+<img src="files/project-art/patent-cover.svg" alt="Blueprint, patent document, and software count modeling scene">
+</div>
+</a>
+<a class="index-project index-project-compact tone-peach reveal" href="posts/hw4/index.html">
+<div class="index-project-copy">
+<span class="project-number">07 / Choice modeling</span>
+<h2>How students rank the MSBA core</h2>
+<p>Three approaches to turning Best-Worst choices into relative preference estimates.</p>
+<span class="tag-line">MaxDiff · MNL · Bayesian estimation</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open analysis ↗</span>
+<img src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked course choices">
+</div>
+</a>
+</section>
+<footer class="work-footer reveal">
+<h2>Interested in how I think?</h2>
+<p>The resume gives the short version. These projects are the evidence behind it.</p>
+<div class="text-links">
+<a href="resume.html">View resume <span aria-hidden="true">↗</span></a>
+<a href="mailto:kelun0925@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</main>
+```

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Portfolio – Kelun Wang</title>
+<title>Work – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,9 +28,12 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./files/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -42,6 +45,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -56,65 +71,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script>
 
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-subtitle','listing-description','listing-date',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  </script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -130,6 +87,7 @@ window.Quarto = {
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
+            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -137,7 +95,7 @@ window.Quarto = {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">About</span></a>
+<span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
@@ -145,7 +103,24 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./portfolio.html" aria-current="page"> 
-<span class="menu-text">Portfolio</span></a>
+<span class="menu-text">Work</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/kelunwang"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Dustin-Liv"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:kelun0925@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -155,23 +130,21 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Portfolio</h1>
+<h1 class="title">Work</h1>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -183,158 +156,117 @@ window.Quarto = {
 </header>
 
 
-<div class="page-intro">
-<p>A combined portfolio of analytics writing, case studies, and modeling projects. These entries started as coursework, but each one is being revised into a clearer business-facing showcase with visuals, results, and interpretation.</p>
+<main class="work-canvas">
+<header class="page-intro reveal">
+<p class="kicker">Selected work · 2026</p>
+<h1>Projects built around <span>decisions,</span> not dashboards.</h1>
+<div class="page-intro-foot">
+<p>Marketing analytics, experimentation, causal inference, and statistical modeling. Every case includes the question, method, result, and what I would recommend next.</p>
+<p class="project-count">07 projects<br><span>Python · R · SQL</span></p>
 </div>
+</header>
+<section class="work-index" aria-label="Project index">
+<a class="index-project index-project-hero tone-coral reveal" href="projects/creative-gaming-uplift/index.html">
+<div class="index-project-copy">
+<span class="project-number">01 / Causal targeting</span>
+<h2 class="anchored">Who should see the ad?</h2>
+<p>Uplift modeling separates persuadable players from customers who would convert anyway, then optimizes audience depth for incremental profit.</p>
+<div class="result-lockup"><strong>$59,161</strong><span>maximum projected<br>incremental profit</span></div>
+<span class="tag-line">Uplift modeling · XGBoost · profit optimization</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">View case study ↗</span>
+<img src="files/project-art/hero-uplift.svg" alt="Books, code, and customer paths illustrating uplift targeting">
+</div>
+</a>
+<a class="index-project tone-blue reveal" href="posts/intuit/index.html">
+<div class="index-project-copy">
+<span class="project-number">02 / Lifecycle marketing</span>
+<h2 class="anchored">QuickBooks upgrade targeting</h2>
+<p>Model selection based on campaign economics, not AUC alone.</p>
+<div class="result-lockup"><strong>$377K</strong><span>projected population profit</span></div>
+<span class="tag-line">Logistic regression · MLP · feature engineering</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open project ↗</span>
+<img src="files/project-art/hero-intuit.svg" alt="QuickBooks customer messages and upgrade targeting scene">
+</div>
+</a>
+<a class="index-project tone-mint reveal" href="posts/tuango/index.html">
+<div class="index-project-copy">
+<span class="project-number">03 / Mobile targeting</span>
+<h2 class="anchored">Send fewer messages. Earn more.</h2>
+<p>Turning the hidden cost of customer messaging into a profitable rollout policy.</p>
+<div class="result-lockup"><strong>7.9×</strong><span>realized profit lift</span></div>
+<span class="tag-line">Response modeling · campaign economics · ROME</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open project ↗</span>
+<img src="files/project-art/tuango-cover.svg" alt="Tuango restaurant, entertainment, and mobile marketing scene">
+</div>
+</a>
+<a class="index-project index-project-compact tone-lilac reveal" href="posts/hw1/index.html">
+<div class="index-project-copy">
+<span class="project-number">04 / Experimentation</span>
+<h2 class="anchored">A/B testing, explained from first principles</h2>
+<p>Simulation-based intuition for estimation, uncertainty, the bootstrap, and peeking risk.</p>
+<span class="tag-line">Frequentist statistics · simulation · communication</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Read explainer ↗</span>
+<img src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment groups">
+</div>
+</a>
+<a class="index-project index-project-compact tone-sand reveal" href="posts/hw2/index.html">
+<div class="index-project-copy">
+<span class="project-number">05 / Econometrics</span>
+<h2 class="anchored">Minimum wage and employment</h2>
+<p>A replication of Card and Krueger's natural experiment in fast-food restaurants.</p>
+<span class="tag-line">Difference-in-differences · regression · replication</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Read replication ↗</span>
+<img src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison">
+</div>
+</a>
+<a class="index-project index-project-compact tone-sky reveal" href="posts/hw3/index.html">
+<div class="index-project-copy">
+<span class="project-number">06 / Count modeling</span>
+<h2 class="anchored">Software and patent awards</h2>
+<p>Estimating Blueprinty's association with patent outcomes using Poisson regression.</p>
+<span class="tag-line">Maximum likelihood · Poisson GLM · counterfactuals</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open analysis ↗</span>
+<img src="files/project-art/patent-cover.svg" alt="Blueprint, patent document, and software count modeling scene">
+</div>
+</a>
+<a class="index-project index-project-compact tone-peach reveal" href="posts/hw4/index.html">
+<div class="index-project-copy">
+<span class="project-number">07 / Choice modeling</span>
+<h2 class="anchored">How students rank the MSBA core</h2>
+<p>Three approaches to turning Best-Worst choices into relative preference estimates.</p>
+<span class="tag-line">MaxDiff · MNL · Bayesian estimation</span>
+</div>
+<div class="index-project-visual">
+<span class="open-mark">Open analysis ↗</span>
+<img src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked course choices">
+</div>
+</a>
+</section>
+<footer class="work-footer reveal">
+<h2 class="anchored">Interested in how I think?</h2>
+<p>The resume gives the short version. These projects are the evidence behind it.</p>
+<div class="text-links">
+<a href="resume.html">View resume <span aria-hidden="true">↗</span></a>
+<a href="mailto:kelun0925@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</main>
 
 
 
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1779778800000" data-listing-file-modified-sort="1779833093066" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3435">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/hw4/index.html" class="no-external">MaxDiff Analysis of MSBA Class Preferences</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/hw4/index.html" class="no-external">Counts, maximum likelihood, and Bayesian MNL estimates</a>
-</div>
-<div class="delink listing-description"><a href="./posts/hw4/index.html" class="no-external">
-<p>Estimating relative preferences for ten MSBA core classes using Best-Worst Scaling, MNL maximum likelihood, and a Metropolis-Hastings Bayesian model.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/hw4/index.html" class="no-external">
-<div class="listing-date">
-May 26, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1778655600000" data-listing-file-modified-sort="1779833198815" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3369">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/hw1/index.html" class="no-external">A/B Testing a Call to Action</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/hw1/index.html" class="no-external">Simulating Key Ideas from Classical Frequentist Statistics</a>
-</div>
-<div class="delink listing-description"><a href="./posts/hw1/index.html" class="no-external">
-<p>A simulation-based walkthrough of A/B testing, uncertainty, and hypothesis testing using a simple homepage CTA experiment.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/hw1/index.html" class="no-external">
-<div class="listing-date">
-May 13, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1778655600000" data-listing-file-modified-sort="1779833201279" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2920">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/hw2/index.html" class="no-external">Replicating Card and Krueger (1994)</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/hw2/index.html" class="no-external">Minimum Wages and Employment in New Jersey and Pennsylvania Fast-Food Restaurants</a>
-</div>
-<div class="delink listing-description"><a href="./posts/hw2/index.html" class="no-external">
-<p>A replication of selected results from Card and Krueger (1994), including summary statistics, a difference-in-differences comparison, and a reduced-form regression.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/hw2/index.html" class="no-external">
-<div class="listing-date">
-May 13, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1778655600000" data-listing-file-modified-sort="1778734528934" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3276">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/hw3/index.html" class="no-external">Poisson Regression and Maximum Likelihood Estimation</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/hw3/index.html" class="no-external">A case study of Blueprinty’s software and patent awards</a>
-</div>
-<div class="delink listing-description"><a href="./posts/hw3/index.html" class="no-external">
-<p>Estimating whether Blueprinty’s patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/hw3/index.html" class="no-external">
-<div class="listing-date">
-May 13, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1776582000000" data-listing-file-modified-sort="1778734111722" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1040">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/intuit/index.html" class="no-external">Modeling QuickBooks Upgrade Response at Intuit</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/intuit/index.html" class="no-external">Choosing whom to mail in a wave-2 upsell campaign</a>
-</div>
-<div class="delink listing-description"><a href="./posts/intuit/index.html" class="no-external">
-<p>A customer targeting case study that compares logistic regression and neural networks to optimize a wave-2 upgrade mailing for Intuit QuickBooks.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/intuit/index.html" class="no-external">
-<div class="listing-date">
-Apr 19, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="5" data-listing-date-sort="1776582000000" data-listing-file-modified-sort="1778734111725" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1350">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./projects/creative-gaming-uplift/index.html" class="no-external">Who Should See the Ad? Uplift Modeling at Creative Gaming</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./projects/creative-gaming-uplift/index.html" class="no-external">A causal targeting case for the Zalon campaign</a>
-</div>
-<div class="delink listing-description"><a href="./projects/creative-gaming-uplift/index.html" class="no-external">
-<p>A marketing analytics case study that uses treatment-control data to rank persuadable users, compare uplift against propensity targeting, and turn model scores into campaign profit.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./projects/creative-gaming-uplift/index.html" class="no-external">
-<div class="listing-date">
-Apr 19, 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="6" data-listing-date-sort="1776495600000" data-listing-file-modified-sort="1778734111723" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1326">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/tuango/index.html" class="no-external">Targeting Mobile App Messages at Tuango</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/tuango/index.html" class="no-external">A profit-based targeting case for mobile deal offers</a>
-</div>
-<div class="delink listing-description"><a href="./posts/tuango/index.html" class="no-external">
-<p>A case study on customer targeting for a mobile karaoke offer, combining response modeling, campaign economics, and rollout evaluation to improve profit.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./posts/tuango/index.html" class="no-external">
-<div class="listing-date">
-Apr 18, 2026
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -739,14 +671,14 @@ Apr 18, 2026
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Kelun Wang</p>
+</div>   
     <div class="nav-footer-center">
-<p>Portfolio and analytics writing built with Quarto</p>
+<p>Technical portfolio for analytics, experimentation, and product-minded data work.</p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><a href="https://www.linkedin.com/in/kelunwang">LinkedIn</a> · <a href="https://github.com/Dustin-Liv">GitHub</a></p>
+</div>
   </div>
 </footer>
 

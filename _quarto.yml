@@ -12,17 +12,27 @@ project:
 
 website:
   title: "Kelun Wang"
-  search: false
+  favicon: files/favicon.svg
+  search: true
   navbar:
     left:
       - href: index.qmd
-        text: About
+        text: Home
       - href: resume.qmd
         text: Resume
       - href: portfolio.qmd
-        text: Portfolio
+        text: Work
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/kelunwang
+      - icon: github
+        href: https://github.com/Dustin-Liv
+      - icon: envelope
+        href: mailto:kelun0925@gmail.com
   page-footer:
-    center: "Portfolio and analytics writing built with Quarto"
+    left: "Kelun Wang"
+    center: "Technical portfolio for analytics, experimentation, and product-minded data work."
+    right: "[LinkedIn](https://www.linkedin.com/in/kelunwang) · [GitHub](https://github.com/Dustin-Liv)"
 
 format:
   html:
