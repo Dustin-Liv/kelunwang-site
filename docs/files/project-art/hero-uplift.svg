@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
-  <rect width="1200" height="700" rx="24" fill="#f8f7f3"/>
+  <rect width="1200" height="700" rx="24" fill="none"/>
   <g fill="none" stroke="#c9c5bb" stroke-width="3">
     <path d="M190 350c130 0 140-120 270-120"/>
     <path d="M190 350c130 0 140 120 270 120"/>

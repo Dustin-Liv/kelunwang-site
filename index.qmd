@@ -11,112 +11,60 @@ format:
 <section class="home-intro">
 <div class="intro-copy reveal">
 <p class="kicker">Kelun Wang · Analytics &amp; decision science</p>
-<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋 <span class="soft">I like turning</span> messy data <span class="soft">into</span> <span class="ink">clear decisions.</span></h1>
+<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋</h1>
 <p class="intro-lede">Welcome to my analytics notebook 📓 — a growing collection of experiments, models, and business questions I have enjoyed taking apart.</p>
 <p class="intro-note">Currently looking for <strong>data, product analytics, and business analytics</strong> roles where technical work changes what a team does next.</p>
+<div class="intro-context">
+<p class="intro-context-lede">Finance taught me to ask where value comes from. <span>Analytics lets me test the answer.</span></p>
+<p>I care about the bridge between a technically correct model and a useful decision: define the action first, choose a method that fits the evidence, and communicate the tradeoffs clearly.</p>
+<p>Outside the notebook, I am turning coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
+</div>
 <div class="text-links">
 <a href="portfolio.html">Explore selected work <span aria-hidden="true">↗</span></a>
 <a href="files/resume.pdf" target="_blank">Open resume <span aria-hidden="true">↗</span></a>
 </div>
 </div>
-<div class="hero-mosaic" aria-label="Featured analytics projects">
-<a class="visual-project visual-project-wide" href="projects/creative-gaming-uplift/index.html">
-<img src="files/project-art/hero-uplift.svg" alt="Books, formulas, code, and customer paths illustrating uplift modeling">
-<span class="tile-meta">Featured · Causal ML</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Creative Gaming</small>
-<strong>Who should see the ad?</strong>
-<em>Uplift modeling for incremental profit</em>
-</span>
-</a>
-<a class="visual-project" href="posts/intuit/index.html">
-<img src="files/project-art/hero-intuit.svg" alt="Mail, notes, code, and customer profiles illustrating upgrade targeting">
-<span class="tile-meta">Project · Lifecycle marketing</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Intuit QuickBooks</small>
-<strong>Upgrade targeting</strong>
-<em>Choosing the next best customer</em>
-</span>
-</a>
-<a class="visual-project" href="posts/hw1/index.html">
-<img src="files/project-art/hero-experiment.svg" alt="Notebook, code, formulas, and two balanced experiment groups">
-<span class="tile-meta">Explainer · Experimentation</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Statistics in practice</small>
-<strong>A/B testing</strong>
-<em>From uncertainty to evidence</em>
-</span>
-</a>
+<div class="home-profile-panel reveal">
+<figure class="home-profile-photo">
+<img src="files/178478272200-249.WEBP" alt="Kelun Wang with a cat">
+<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SAN DIEGO &amp; SAN JOSE</span><span class="profile-status">OPEN TO ANALYTICS OPPORTUNITIES</span></figcaption>
+</figure>
 </div>
 </section>
-<section class="signal-strip reveal" aria-label="Profile highlights">
-<div><span>Focus</span><strong>Experimentation<br>&amp; targeting</strong></div>
-<div><span>Methods</span><strong>Causal inference<br>&amp; machine learning</strong></div>
-<div><span>Toolkit</span><strong>Python · R · SQL<br>Tableau</strong></div>
-<div><span>Working principle</span><strong>Start with the<br>decision, not the model.</strong></div>
-</section>
-<section class="work-section" id="selected-work">
-<div class="section-heading reveal">
-<p class="kicker">Selected work</p>
-<h2>Analysis that ends with an answer.</h2>
-<p>Each project begins with a business decision and shows the reasoning, model, evidence, and recommendation behind it.</p>
+<section class="home-skills reveal" aria-labelledby="home-skills-heading">
+<div class="skills-section-heading">
+<h2 id="home-skills-heading">Tools for turning evidence into action.</h2>
 </div>
-<div class="project-wall">
-<a class="work-tile work-tile-large" href="posts/tuango/index.html">
-<span class="tile-meta">01 · Marketing analytics <b>↗</b></span>
-<div class="work-tile-text">
-<h3>Tuango campaign targeting</h3>
-<p class="work-impact"><strong>Impact:</strong> Selective messaging increased realized profit from roughly 112K to 887K RMB.</p>
-<span class="tag-line">Logistic regression · ROME · rollout evaluation</span>
-</div>
-<img class="work-tile-art" src="files/project-art/tuango-cover.svg" alt="Tuango wordmark with karaoke, restaurant, and mobile message icons">
-</a>
-<a class="work-tile work-tile-tall" href="posts/hw1/index.html">
-<span class="tile-meta">02 · Experimentation <b>↗</b></span>
-<div class="work-tile-text">
-<h3>A/B testing and peeking risk</h3>
-<p class="work-impact"><strong>Impact:</strong> Shows how repeated peeking can inflate false positives from 5% to nearly 20%.</p>
-<span class="tag-line">Bootstrap · CLT · hypothesis testing</span>
-</div>
-<img class="work-tile-art" src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment illustration">
-</a>
-<a class="work-tile" href="posts/hw2/index.html">
-<span class="tile-meta">03 · Causal inference <b>↗</b></span>
-<div class="work-tile-text">
-<h3>Card &amp; Krueger replication</h3>
-<p class="work-impact"><strong>Impact:</strong> Reproduces a +2.75 FTE difference-in-differences estimate after New Jersey’s wage increase.</p>
-<span class="tag-line">Econometrics · policy evaluation · replication</span>
-</div>
-<img class="work-tile-art" src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison illustration">
-</a>
-<a class="work-tile" href="posts/hw4/index.html">
-<span class="tile-meta">04 · Choice modeling <b>↗</b></span>
-<div class="work-tile-text">
-<h3>MSBA course preference MaxDiff</h3>
-<p class="work-impact"><strong>Impact:</strong> Compares counts, MLE, and Bayesian estimates to identify stable preference leaders.</p>
-<span class="tag-line">MaxDiff · MNL · Bayesian estimation</span>
-</div>
-<img class="work-tile-art" src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked model estimates">
-</a>
+<div class="skill-groups" aria-label="Skills and tools">
+<section class="skill-group" aria-labelledby="technical-skills-heading">
+<h3 id="technical-skills-heading">Technical &amp; data</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><span class="skill-fallback">Py</span><span class="skill-tooltip">Python</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><span class="skill-fallback">SQL</span><span class="skill-tooltip">SQL</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
 </div>
 </section>
-<section class="home-about reveal">
-<p class="kicker">A little more context</p>
-<div class="about-grid">
-<h2>Finance taught me to ask where value comes from.<br><span>Analytics lets me test the answer.</span></h2>
-<div>
-<p>I care about the bridge between a technically correct model and a useful decision. That means defining the action first, choosing a method that fits the evidence, and communicating the tradeoffs without hiding behind metrics.</p>
-<p>Outside the notebook, I am refining coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
-<a class="underlined-link" href="resume.html">More about my background →</a>
-</div>
+<section class="skill-group" aria-labelledby="finance-skills-heading">
+<h3 id="finance-skills-heading">Analytics &amp; finance</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
 </div>
 </section>
-<section class="contact-line reveal" id="contact">
-<p>Hiring for an analytics role, or curious about my work?</p>
-<a href="mailto:kelun0925@gmail.com">Let’s talk · kelun0925@gmail.com <span aria-hidden="true">↗</span></a>
+<section class="skill-group" aria-labelledby="language-skills-heading">
+<h3 id="language-skills-heading">Languages</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt=""><span class="skill-fallback">EN</span><span class="skill-tooltip">English · Professional working proficiency</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1e8-1f1f3.svg" alt=""><span class="skill-fallback">中</span><span class="skill-tooltip">Chinese · Native proficiency</span></span>
+</div>
+</section>
 </section>
 </main>
 ```

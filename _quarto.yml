@@ -22,6 +22,8 @@ website:
         text: Resume
       - href: portfolio.qmd
         text: Work
+      - href: contact.qmd
+        text: Contact
     right:
       - icon: linkedin
         href: https://www.linkedin.com/in/kelunwang
@@ -37,7 +39,11 @@ website:
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light:
+        - cosmo
+        - brand
+      dark: darkly
     css: styles.css
     toc: true
+    respect-user-color-scheme: true
+    syntax-highlighting: github

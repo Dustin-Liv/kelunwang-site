@@ -8,80 +8,109 @@ format:
 
 ```{=html}
 <main class="resume-canvas">
-<header class="resume-intro reveal">
-<div class="resume-intro-copy">
+<header class="resume-page-header reveal">
 <p class="kicker">Resume · Kelun Wang</p>
-<h1><span class="resume-line">Finance perspective.</span><span class="resume-line accent">Technical depth.</span><span class="resume-line">Decision focus.</span></h1>
-<p>I am building toward analytics roles where experimentation, customer modeling, and business judgment belong in the same conversation.</p>
-</div>
-<div class="resume-portrait">
-<img src="files/178478272200-249.WEBP" alt="Kelun Wang holding a cat">
-<div class="availability-note"><span></span> Open to analytics opportunities</div>
+<h1>Finance perspective. <span>Technical depth.</span></h1>
+<p class="resume-page-dek">Analytics work grounded in finance, built with technical rigor, and measured by the decision it improves.</p>
+<div class="resume-header-actions">
+<a class="primary-action" href="files/resume.pdf" download="Kelun_Wang_Resume.pdf">Download resume ↓</a>
+<a class="secondary-action" href="portfolio.html">Browse selected work ↗</a>
 </div>
 </header>
-<section class="resume-proof reveal">
-<div><span>Education</span><strong>UC San Diego<br>MSBA candidate</strong></div>
-<div><span>Role direction</span><strong>Data · Product<br>Business analytics</strong></div>
-<div><span>Core stack</span><strong>Python · R · SQL<br>Tableau · Excel</strong></div>
-<div><span>Based in</span><strong>San Diego<br>Shanghai</strong></div>
+
+<section class="resume-summary-grid reveal" aria-label="Resume summary">
+<div><span>Education</span><strong>UC San Diego<br>MSBA · 12/2025</strong></div>
+<div><span>Experience</span><strong>Fund analysis<br>Research · data operations</strong></div>
+<div><span>Impact</span><strong>96% less manual work<br>200K+ records integrated</strong></div>
+<div><span>Core stack</span><strong>Python · SQL · R<br>Power BI · Excel</strong></div>
 </section>
-<section class="resume-document reveal">
-<div class="document-heading">
-<div><p class="kicker">Formal resume</p><h2>One page, ready to share.</h2></div>
-<div class="document-actions">
-<a href="files/resume.pdf" download="Kelun_Wang_Resume.pdf">Download ↓</a>
-<a href="files/resume-preview.png" target="_blank">Full screen ↗</a>
-<a href="files/resume.pdf" target="_blank">Open PDF ↗</a>
+
+<section class="resume-timeline-section reveal" aria-labelledby="education-heading">
+<div class="resume-section-heading timeline-heading">
+<h2 id="education-heading"><span class="resume-section-index">01 · EDUCATION:</span> A finance foundation for analytical decisions.</h2>
 </div>
-</div>
-<div class="resume-shell">
-<a class="resume-page" href="files/resume-preview.png" target="_blank" aria-label="Open a full-screen preview of Kelun Wang's resume">
-<img src="files/resume-preview.png" alt="Kelun Wang one-page resume">
-</a>
-</div>
-</section>
-<section class="capability-section">
-<div class="resume-section-heading reveal">
-<p class="kicker">What I bring</p>
-<h2>Three ways I create value with data.</h2>
-</div>
-<div class="capability-list">
-<article class="capability-row reveal">
-<span class="capability-number">01</span>
-<h3>Frame the decision</h3>
-<p>Translate an open business question into a measurable outcome, comparison, and action rule before choosing the model.</p>
-<span class="capability-tags">Problem framing · metrics · economics</span>
+<div class="resume-timeline">
+<article class="timeline-item">
+<div class="timeline-date">12/2025</div>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div class="timeline-content"><h3>Master of Science in Business Analytics</h3><p class="timeline-org">Rady School of Management · University of California, San Diego</p><p>Coursework in collecting and analyzing large data, big data technology and business applications, and managerial judgment and decision making.</p></div>
 </article>
-<article class="capability-row reveal">
-<span class="capability-number">02</span>
-<h3>Build the evidence</h3>
-<p>Use experiments, regression, machine learning, and causal thinking to separate useful signal from attractive noise.</p>
-<span class="capability-tags">Experimentation · ML · causal inference</span>
-</article>
-<article class="capability-row reveal">
-<span class="capability-number">03</span>
-<h3>Make it actionable</h3>
-<p>Evaluate models through profit, targeting depth, uncertainty, and operational tradeoffs, then communicate a clear recommendation.</p>
-<span class="capability-tags">Storytelling · visualization · recommendations</span>
+<article class="timeline-item">
+<div class="timeline-date">07/2025</div>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div class="timeline-content"><h3>Bachelor of Science in Finance</h3><p class="timeline-org">Guanghua School of Management · Peking University</p><p>Recipient of the 2024 Peking University Outstanding Scholarship for academic progress, leadership as GSM Student Union President, and volunteer contributions to the 2022 Beijing Winter Olympics.</p></div>
 </article>
 </div>
 </section>
-<section class="evidence-section reveal">
-<div class="resume-section-heading evidence-heading">
-<p class="kicker">Evidence, not adjectives</p>
-<h2>The work behind the resume.</h2>
+
+<section class="resume-timeline-section reveal" aria-labelledby="experience-heading">
+<div class="resume-section-heading timeline-heading">
+<h2 id="experience-heading"><span class="resume-section-index">02 · EXPERIENCE:</span> From raw records to useful next actions.</h2>
 </div>
-<div class="evidence-body">
-<div class="evidence-copy">
-<p>My portfolio shows complete analysis rather than isolated claims: project context, code, model choices, charts, caveats, and business recommendations.</p>
-<a class="underlined-link" href="portfolio.html">Browse all seven projects →</a>
-</div>
-<div class="evidence-results">
-<a href="projects/creative-gaming-uplift/index.html"><strong>$59K</strong><span>optimized incremental campaign profit</span><b>↗</b></a>
-<a href="posts/tuango/index.html"><strong>7.9×</strong><span>realized profit lift from targeting</span><b>↗</b></a>
-<a href="posts/intuit/index.html"><strong>$377K</strong><span>projected population profit</span><b>↗</b></a>
-</div>
+<div class="resume-timeline">
+<article class="timeline-item">
+<div class="timeline-date">09/2024<br>— 05/2025</div>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div class="timeline-content"><h3>Fund Analyst</h3><p class="timeline-org">China Universal Asset Management Co. Ltd · Shanghai, China</p><ul><li>Developed a Python and SQL SIP data pipeline using PyAutoGUI and Tesseract OCR for weekly submissions from 69 client managers, cutting manual work by over 96% and improving data accuracy.</li><li>Analyzed 920+ structured stock market briefs and integrated Alibaba CFD API and S&amp;P Capital IQ data to train a GPT-based model for sector performance forecasting and commentary generation.</li><li>Automated daily AI-driven market brief generation and visualization with UiPath and Power BI, enabling 36 sales managers to access real-time insights from Bloomberg and Excel dashboards.</li></ul></div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">05/2024<br>— 08/2024</div>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div class="timeline-content"><h3>NEV Industry Researcher</h3><p class="timeline-org">Huatai Securities Co., Ltd · Beijing, China</p><ul><li>Engineered multi-factor new energy vehicle datasets with Python, SQL, Excel, Bloomberg, and S&amp;P Capital IQ to deepen market analysis.</li><li>Used Power BI and advanced Excel to turn market, policy, and cost-structure findings into actionable investment recommendations.</li><li>Integrated 200K+ records across sources, uncovering market gaps that shaped three new investment theses adopted by senior analysts.</li></ul></div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">08/2023<br>— 01/2024</div>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div class="timeline-content"><h3>Data Operations Intern</h3><p class="timeline-org">ByteDance Ltd · Beijing, China</p><ul><li>Built pipelines to collect and analyze 10M+ records from TikTok and CapCut using SQL, Python, Pandas, NumPy, and Scikit-learn.</li><li>Executed A/B testing and ROI analytics in Power BI and Excel, combining cost and CTR metrics into dashboards for optimization.</li><li>Aligned marketing and product stakeholders around test insights, revamping campaign ROI by 12%.</li></ul></div>
+</article>
 </div>
 </section>
+
+<section class="resume-timeline-section reveal" aria-labelledby="projects-heading">
+<div class="resume-section-heading timeline-heading">
+<h2 id="projects-heading"><span class="resume-section-index">03 · SELECTED PROJECTS:</span> Research that turns models into evidence.</h2>
+</div>
+<div class="resume-project-grid">
+<article><div class="resume-project-meta"><span>09/2024</span><span>Forecasting</span></div><h3>China’s local government hidden debt</h3><p>Built ARIMA and multiple linear regression models to identify annual implicit debt and forecast future growth, revealing an anticipated 8% annual increase over the next five years.</p></article>
+<article><div class="resume-project-meta"><span>10/2023</span><span>Machine learning</span></div><h3>PCA social media marketing industry</h3><p>Analyzed influencer engagement, organic traffic, and conversion indicators with LSTM autoencoders, improving F1 score from 0.46 to 0.75.</p></article>
+</div>
+</section>
+
+<section class="resume-skills reveal" aria-labelledby="skills-heading">
+<div class="resume-section-heading timeline-heading"><h2 id="skills-heading"><span class="resume-section-index">04 · SKILLS:</span> Tools I use to make the work legible.</h2></div>
+<div class="skill-groups" aria-label="Skills and tools">
+<section class="skill-group" aria-labelledby="resume-technical-skills-heading">
+<h3 id="resume-technical-skills-heading">Technical &amp; data</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><span class="skill-fallback">Py</span><span class="skill-tooltip">Python</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><span class="skill-fallback">SQL</span><span class="skill-tooltip">SQL · Advanced</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
+</div>
+</section>
+<section class="skill-group" aria-labelledby="resume-finance-skills-heading">
+<h3 id="resume-finance-skills-heading">Analytics &amp; finance</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
+</div>
+</section>
+<section class="skill-group" aria-labelledby="resume-language-skills-heading">
+<h3 id="resume-language-skills-heading">Languages</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt=""><span class="skill-fallback">EN</span><span class="skill-tooltip">English · Professional working proficiency</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1e8-1f1f3.svg" alt=""><span class="skill-fallback">中</span><span class="skill-tooltip">Chinese · Native proficiency</span></span>
+</div>
+</section>
+</div>
+</section>
+
+<footer class="resume-footer reveal"><a class="primary-action" href="files/resume.pdf" download="Kelun_Wang_Resume.pdf">Download PDF resume ↓</a></footer>
 </main>
 ```

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430">
-  <rect width="900" height="430" rx="24" fill="#f7f8f6"/>
+  <rect width="900" height="430" rx="24" fill="none"/>
   <g transform="translate(45 62)">
     <circle cx="92" cy="92" r="90" fill="#eef1ed" stroke="#cdd5cd" stroke-width="3"/>
     <text x="92" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#5d6b62">Tuango</text>

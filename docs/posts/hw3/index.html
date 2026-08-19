@@ -78,10 +78,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-dbc92dda8186f57fa2e333fbb71d6a9d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,7 +147,178 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -172,6 +347,10 @@ window.Quarto = {
     <a class="nav-link" href="../../portfolio.html"> 
 <span class="menu-text">Work</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -192,6 +371,7 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -215,6 +395,7 @@ window.Quarto = {
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -288,23 +469,23 @@ window.Quarto = {
 <p>The distributions overlap heavily, which is important: this is not a case where every customer outperforms every non-customer. Still, the customer distribution is shifted to the right. Customers appear more frequently in the middle and upper patent-count bins, suggesting a positive association before any adjustment.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="dhodnltywl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dhodnltywl table {
+<div id="hhgllazrwy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hhgllazrwy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dhodnltywl thead, #dhodnltywl tbody, #dhodnltywl tfoot, #dhodnltywl tr, #dhodnltywl td, #dhodnltywl th {
+#hhgllazrwy thead, #hhgllazrwy tbody, #hhgllazrwy tfoot, #hhgllazrwy tr, #hhgllazrwy td, #hhgllazrwy th {
   border-style: none;
 }
 
-#dhodnltywl p {
+#hhgllazrwy p {
   margin: 0;
   padding: 0;
 }
 
-#dhodnltywl .gt_table {
+#hhgllazrwy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -330,12 +511,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_caption {
+#hhgllazrwy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dhodnltywl .gt_title {
+#hhgllazrwy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -347,7 +528,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#dhodnltywl .gt_subtitle {
+#hhgllazrwy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -359,7 +540,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#dhodnltywl .gt_heading {
+#hhgllazrwy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -371,13 +552,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_bottom_border {
+#hhgllazrwy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_col_headings {
+#hhgllazrwy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -392,7 +573,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_col_heading {
+#hhgllazrwy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -412,7 +593,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#dhodnltywl .gt_column_spanner_outer {
+#hhgllazrwy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -424,15 +605,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#dhodnltywl .gt_column_spanner_outer:first-child {
+#hhgllazrwy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dhodnltywl .gt_column_spanner_outer:last-child {
+#hhgllazrwy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dhodnltywl .gt_column_spanner {
+#hhgllazrwy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -444,11 +625,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#dhodnltywl .gt_spanner_row {
+#hhgllazrwy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dhodnltywl .gt_group_heading {
+#hhgllazrwy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -474,7 +655,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#dhodnltywl .gt_empty_group_heading {
+#hhgllazrwy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -489,15 +670,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#dhodnltywl .gt_from_md > :first-child {
+#hhgllazrwy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dhodnltywl .gt_from_md > :last-child {
+#hhgllazrwy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dhodnltywl .gt_row {
+#hhgllazrwy .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -516,7 +697,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#dhodnltywl .gt_stub {
+#hhgllazrwy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -529,7 +710,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#dhodnltywl .gt_stub_row_group {
+#hhgllazrwy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -543,15 +724,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#dhodnltywl .gt_row_group_first td {
+#hhgllazrwy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dhodnltywl .gt_row_group_first th {
+#hhgllazrwy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dhodnltywl .gt_summary_row {
+#hhgllazrwy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -561,16 +742,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#dhodnltywl .gt_first_summary_row {
+#hhgllazrwy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_first_summary_row.thick {
+#hhgllazrwy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dhodnltywl .gt_last_summary_row {
+#hhgllazrwy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -580,7 +761,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_grand_summary_row {
+#hhgllazrwy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -590,7 +771,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#dhodnltywl .gt_first_grand_summary_row {
+#hhgllazrwy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -600,7 +781,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_last_grand_summary_row_top {
+#hhgllazrwy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -610,11 +791,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_striped {
+#hhgllazrwy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dhodnltywl .gt_table_body {
+#hhgllazrwy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -623,7 +804,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_footnotes {
+#hhgllazrwy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -637,7 +818,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_footnote {
+#hhgllazrwy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -646,7 +827,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#dhodnltywl .gt_sourcenotes {
+#hhgllazrwy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -660,7 +841,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#dhodnltywl .gt_sourcenote {
+#hhgllazrwy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -668,72 +849,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#dhodnltywl .gt_left {
+#hhgllazrwy .gt_left {
   text-align: left;
 }
 
-#dhodnltywl .gt_center {
+#hhgllazrwy .gt_center {
   text-align: center;
 }
 
-#dhodnltywl .gt_right {
+#hhgllazrwy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dhodnltywl .gt_font_normal {
+#hhgllazrwy .gt_font_normal {
   font-weight: normal;
 }
 
-#dhodnltywl .gt_font_bold {
+#hhgllazrwy .gt_font_bold {
   font-weight: bold;
 }
 
-#dhodnltywl .gt_font_italic {
+#hhgllazrwy .gt_font_italic {
   font-style: italic;
 }
 
-#dhodnltywl .gt_super {
+#hhgllazrwy .gt_super {
   font-size: 65%;
 }
 
-#dhodnltywl .gt_footnote_marks {
+#hhgllazrwy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dhodnltywl .gt_asterisk {
+#hhgllazrwy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dhodnltywl .gt_indent_1 {
+#hhgllazrwy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dhodnltywl .gt_indent_2 {
+#hhgllazrwy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dhodnltywl .gt_indent_3 {
+#hhgllazrwy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dhodnltywl .gt_indent_4 {
+#hhgllazrwy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dhodnltywl .gt_indent_5 {
+#hhgllazrwy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dhodnltywl .katex-display {
+#hhgllazrwy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dhodnltywl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hhgllazrwy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -941,23 +1122,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="ceabtrzhfw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ceabtrzhfw table {
+<div id="yveptgprqa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yveptgprqa table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ceabtrzhfw thead, #ceabtrzhfw tbody, #ceabtrzhfw tfoot, #ceabtrzhfw tr, #ceabtrzhfw td, #ceabtrzhfw th {
+#yveptgprqa thead, #yveptgprqa tbody, #yveptgprqa tfoot, #yveptgprqa tr, #yveptgprqa td, #yveptgprqa th {
   border-style: none;
 }
 
-#ceabtrzhfw p {
+#yveptgprqa p {
   margin: 0;
   padding: 0;
 }
 
-#ceabtrzhfw .gt_table {
+#yveptgprqa .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -983,12 +1164,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_caption {
+#yveptgprqa .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ceabtrzhfw .gt_title {
+#yveptgprqa .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1000,7 +1181,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#ceabtrzhfw .gt_subtitle {
+#yveptgprqa .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1012,7 +1193,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#ceabtrzhfw .gt_heading {
+#yveptgprqa .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1024,13 +1205,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_bottom_border {
+#yveptgprqa .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_col_headings {
+#yveptgprqa .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1045,7 +1226,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_col_heading {
+#yveptgprqa .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1065,7 +1246,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#ceabtrzhfw .gt_column_spanner_outer {
+#yveptgprqa .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1077,15 +1258,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#ceabtrzhfw .gt_column_spanner_outer:first-child {
+#yveptgprqa .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ceabtrzhfw .gt_column_spanner_outer:last-child {
+#yveptgprqa .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ceabtrzhfw .gt_column_spanner {
+#yveptgprqa .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1097,11 +1278,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#ceabtrzhfw .gt_spanner_row {
+#yveptgprqa .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ceabtrzhfw .gt_group_heading {
+#yveptgprqa .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1127,7 +1308,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#ceabtrzhfw .gt_empty_group_heading {
+#yveptgprqa .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1142,15 +1323,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#ceabtrzhfw .gt_from_md > :first-child {
+#yveptgprqa .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ceabtrzhfw .gt_from_md > :last-child {
+#yveptgprqa .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ceabtrzhfw .gt_row {
+#yveptgprqa .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1169,7 +1350,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#ceabtrzhfw .gt_stub {
+#yveptgprqa .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1182,7 +1363,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#ceabtrzhfw .gt_stub_row_group {
+#yveptgprqa .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1196,15 +1377,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#ceabtrzhfw .gt_row_group_first td {
+#yveptgprqa .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ceabtrzhfw .gt_row_group_first th {
+#yveptgprqa .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ceabtrzhfw .gt_summary_row {
+#yveptgprqa .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1214,16 +1395,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#ceabtrzhfw .gt_first_summary_row {
+#yveptgprqa .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_first_summary_row.thick {
+#yveptgprqa .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ceabtrzhfw .gt_last_summary_row {
+#yveptgprqa .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1233,7 +1414,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_grand_summary_row {
+#yveptgprqa .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1243,7 +1424,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#ceabtrzhfw .gt_first_grand_summary_row {
+#yveptgprqa .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1253,7 +1434,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_last_grand_summary_row_top {
+#yveptgprqa .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1263,11 +1444,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_striped {
+#yveptgprqa .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ceabtrzhfw .gt_table_body {
+#yveptgprqa .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1276,7 +1457,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_footnotes {
+#yveptgprqa .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1290,7 +1471,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_footnote {
+#yveptgprqa .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1299,7 +1480,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#ceabtrzhfw .gt_sourcenotes {
+#yveptgprqa .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1313,7 +1494,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#ceabtrzhfw .gt_sourcenote {
+#yveptgprqa .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1321,72 +1502,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#ceabtrzhfw .gt_left {
+#yveptgprqa .gt_left {
   text-align: left;
 }
 
-#ceabtrzhfw .gt_center {
+#yveptgprqa .gt_center {
   text-align: center;
 }
 
-#ceabtrzhfw .gt_right {
+#yveptgprqa .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ceabtrzhfw .gt_font_normal {
+#yveptgprqa .gt_font_normal {
   font-weight: normal;
 }
 
-#ceabtrzhfw .gt_font_bold {
+#yveptgprqa .gt_font_bold {
   font-weight: bold;
 }
 
-#ceabtrzhfw .gt_font_italic {
+#yveptgprqa .gt_font_italic {
   font-style: italic;
 }
 
-#ceabtrzhfw .gt_super {
+#yveptgprqa .gt_super {
   font-size: 65%;
 }
 
-#ceabtrzhfw .gt_footnote_marks {
+#yveptgprqa .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ceabtrzhfw .gt_asterisk {
+#yveptgprqa .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ceabtrzhfw .gt_indent_1 {
+#yveptgprqa .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ceabtrzhfw .gt_indent_2 {
+#yveptgprqa .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ceabtrzhfw .gt_indent_3 {
+#yveptgprqa .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ceabtrzhfw .gt_indent_4 {
+#yveptgprqa .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ceabtrzhfw .gt_indent_5 {
+#yveptgprqa .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ceabtrzhfw .katex-display {
+#yveptgprqa .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ceabtrzhfw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yveptgprqa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1494,23 +1675,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The difference between the predicted counts, (_1 - _0), estimates how many additional patents the model associates with Blueprinty customer status for each firm, holding the observed age and region profile fixed.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zekqucbveg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zekqucbveg table {
+<div id="dybmsiqajr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dybmsiqajr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zekqucbveg thead, #zekqucbveg tbody, #zekqucbveg tfoot, #zekqucbveg tr, #zekqucbveg td, #zekqucbveg th {
+#dybmsiqajr thead, #dybmsiqajr tbody, #dybmsiqajr tfoot, #dybmsiqajr tr, #dybmsiqajr td, #dybmsiqajr th {
   border-style: none;
 }
 
-#zekqucbveg p {
+#dybmsiqajr p {
   margin: 0;
   padding: 0;
 }
 
-#zekqucbveg .gt_table {
+#dybmsiqajr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1536,12 +1717,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_caption {
+#dybmsiqajr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zekqucbveg .gt_title {
+#dybmsiqajr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1553,7 +1734,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#zekqucbveg .gt_subtitle {
+#dybmsiqajr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1565,7 +1746,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#zekqucbveg .gt_heading {
+#dybmsiqajr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1577,13 +1758,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_bottom_border {
+#dybmsiqajr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_col_headings {
+#dybmsiqajr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1598,7 +1779,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_col_heading {
+#dybmsiqajr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1618,7 +1799,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#zekqucbveg .gt_column_spanner_outer {
+#dybmsiqajr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1630,15 +1811,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#zekqucbveg .gt_column_spanner_outer:first-child {
+#dybmsiqajr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zekqucbveg .gt_column_spanner_outer:last-child {
+#dybmsiqajr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zekqucbveg .gt_column_spanner {
+#dybmsiqajr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1650,11 +1831,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#zekqucbveg .gt_spanner_row {
+#dybmsiqajr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zekqucbveg .gt_group_heading {
+#dybmsiqajr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1680,7 +1861,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#zekqucbveg .gt_empty_group_heading {
+#dybmsiqajr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1695,15 +1876,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#zekqucbveg .gt_from_md > :first-child {
+#dybmsiqajr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zekqucbveg .gt_from_md > :last-child {
+#dybmsiqajr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zekqucbveg .gt_row {
+#dybmsiqajr .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1722,7 +1903,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#zekqucbveg .gt_stub {
+#dybmsiqajr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1735,7 +1916,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zekqucbveg .gt_stub_row_group {
+#dybmsiqajr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1749,15 +1930,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#zekqucbveg .gt_row_group_first td {
+#dybmsiqajr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zekqucbveg .gt_row_group_first th {
+#dybmsiqajr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zekqucbveg .gt_summary_row {
+#dybmsiqajr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1767,16 +1948,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zekqucbveg .gt_first_summary_row {
+#dybmsiqajr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_first_summary_row.thick {
+#dybmsiqajr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zekqucbveg .gt_last_summary_row {
+#dybmsiqajr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1786,7 +1967,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_grand_summary_row {
+#dybmsiqajr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1796,7 +1977,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zekqucbveg .gt_first_grand_summary_row {
+#dybmsiqajr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1806,7 +1987,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_last_grand_summary_row_top {
+#dybmsiqajr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1816,11 +1997,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_striped {
+#dybmsiqajr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zekqucbveg .gt_table_body {
+#dybmsiqajr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1829,7 +2010,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_footnotes {
+#dybmsiqajr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1843,7 +2024,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_footnote {
+#dybmsiqajr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1852,7 +2033,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zekqucbveg .gt_sourcenotes {
+#dybmsiqajr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1866,7 +2047,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#zekqucbveg .gt_sourcenote {
+#dybmsiqajr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1874,72 +2055,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#zekqucbveg .gt_left {
+#dybmsiqajr .gt_left {
   text-align: left;
 }
 
-#zekqucbveg .gt_center {
+#dybmsiqajr .gt_center {
   text-align: center;
 }
 
-#zekqucbveg .gt_right {
+#dybmsiqajr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zekqucbveg .gt_font_normal {
+#dybmsiqajr .gt_font_normal {
   font-weight: normal;
 }
 
-#zekqucbveg .gt_font_bold {
+#dybmsiqajr .gt_font_bold {
   font-weight: bold;
 }
 
-#zekqucbveg .gt_font_italic {
+#dybmsiqajr .gt_font_italic {
   font-style: italic;
 }
 
-#zekqucbveg .gt_super {
+#dybmsiqajr .gt_super {
   font-size: 65%;
 }
 
-#zekqucbveg .gt_footnote_marks {
+#dybmsiqajr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zekqucbveg .gt_asterisk {
+#dybmsiqajr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zekqucbveg .gt_indent_1 {
+#dybmsiqajr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zekqucbveg .gt_indent_2 {
+#dybmsiqajr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zekqucbveg .gt_indent_3 {
+#dybmsiqajr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zekqucbveg .gt_indent_4 {
+#dybmsiqajr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zekqucbveg .gt_indent_5 {
+#dybmsiqajr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zekqucbveg .katex-display {
+#dybmsiqajr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zekqucbveg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dybmsiqajr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1988,23 +2169,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The model estimates that Blueprinty customer status is associated with an average increase of about 0.79 patents over five years, holding each firm’s age and region fixed. That is a meaningful business result: it supports the marketing team’s claim that Blueprinty users are more successful in receiving patent awards.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xiywijlntt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xiywijlntt table {
+<div id="ghebakddnw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ghebakddnw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xiywijlntt thead, #xiywijlntt tbody, #xiywijlntt tfoot, #xiywijlntt tr, #xiywijlntt td, #xiywijlntt th {
+#ghebakddnw thead, #ghebakddnw tbody, #ghebakddnw tfoot, #ghebakddnw tr, #ghebakddnw td, #ghebakddnw th {
   border-style: none;
 }
 
-#xiywijlntt p {
+#ghebakddnw p {
   margin: 0;
   padding: 0;
 }
 
-#xiywijlntt .gt_table {
+#ghebakddnw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2030,12 +2211,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_caption {
+#ghebakddnw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xiywijlntt .gt_title {
+#ghebakddnw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2047,7 +2228,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#xiywijlntt .gt_subtitle {
+#ghebakddnw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2059,7 +2240,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#xiywijlntt .gt_heading {
+#ghebakddnw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2071,13 +2252,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_bottom_border {
+#ghebakddnw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_col_headings {
+#ghebakddnw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2092,7 +2273,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_col_heading {
+#ghebakddnw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2112,7 +2293,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#xiywijlntt .gt_column_spanner_outer {
+#ghebakddnw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2124,15 +2305,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#xiywijlntt .gt_column_spanner_outer:first-child {
+#ghebakddnw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xiywijlntt .gt_column_spanner_outer:last-child {
+#ghebakddnw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xiywijlntt .gt_column_spanner {
+#ghebakddnw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2144,11 +2325,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#xiywijlntt .gt_spanner_row {
+#ghebakddnw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xiywijlntt .gt_group_heading {
+#ghebakddnw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2174,7 +2355,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#xiywijlntt .gt_empty_group_heading {
+#ghebakddnw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2189,15 +2370,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#xiywijlntt .gt_from_md > :first-child {
+#ghebakddnw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xiywijlntt .gt_from_md > :last-child {
+#ghebakddnw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xiywijlntt .gt_row {
+#ghebakddnw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2216,7 +2397,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#xiywijlntt .gt_stub {
+#ghebakddnw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2229,7 +2410,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#xiywijlntt .gt_stub_row_group {
+#ghebakddnw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2243,15 +2424,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#xiywijlntt .gt_row_group_first td {
+#ghebakddnw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xiywijlntt .gt_row_group_first th {
+#ghebakddnw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xiywijlntt .gt_summary_row {
+#ghebakddnw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2261,16 +2442,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#xiywijlntt .gt_first_summary_row {
+#ghebakddnw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_first_summary_row.thick {
+#ghebakddnw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xiywijlntt .gt_last_summary_row {
+#ghebakddnw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2280,7 +2461,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_grand_summary_row {
+#ghebakddnw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2290,7 +2471,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#xiywijlntt .gt_first_grand_summary_row {
+#ghebakddnw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2300,7 +2481,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_last_grand_summary_row_top {
+#ghebakddnw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2310,11 +2491,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_striped {
+#ghebakddnw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xiywijlntt .gt_table_body {
+#ghebakddnw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2323,7 +2504,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_footnotes {
+#ghebakddnw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2337,7 +2518,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_footnote {
+#ghebakddnw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2346,7 +2527,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#xiywijlntt .gt_sourcenotes {
+#ghebakddnw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2360,7 +2541,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#xiywijlntt .gt_sourcenote {
+#ghebakddnw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2368,72 +2549,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#xiywijlntt .gt_left {
+#ghebakddnw .gt_left {
   text-align: left;
 }
 
-#xiywijlntt .gt_center {
+#ghebakddnw .gt_center {
   text-align: center;
 }
 
-#xiywijlntt .gt_right {
+#ghebakddnw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xiywijlntt .gt_font_normal {
+#ghebakddnw .gt_font_normal {
   font-weight: normal;
 }
 
-#xiywijlntt .gt_font_bold {
+#ghebakddnw .gt_font_bold {
   font-weight: bold;
 }
 
-#xiywijlntt .gt_font_italic {
+#ghebakddnw .gt_font_italic {
   font-style: italic;
 }
 
-#xiywijlntt .gt_super {
+#ghebakddnw .gt_super {
   font-size: 65%;
 }
 
-#xiywijlntt .gt_footnote_marks {
+#ghebakddnw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xiywijlntt .gt_asterisk {
+#ghebakddnw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xiywijlntt .gt_indent_1 {
+#ghebakddnw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xiywijlntt .gt_indent_2 {
+#ghebakddnw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xiywijlntt .gt_indent_3 {
+#ghebakddnw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xiywijlntt .gt_indent_4 {
+#ghebakddnw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xiywijlntt .gt_indent_5 {
+#ghebakddnw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xiywijlntt .katex-display {
+#ghebakddnw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xiywijlntt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ghebakddnw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2479,6 +2660,19 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

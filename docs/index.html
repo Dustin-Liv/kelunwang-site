@@ -40,10 +40,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-dbc92dda8186f57fa2e333fbb71d6a9d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,7 +80,178 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,6 +280,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./portfolio.html"> 
 <span class="menu-text">Work</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contact.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -125,6 +304,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -136,6 +316,7 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -160,113 +341,61 @@ ul.task-list li input[type="checkbox"] {
 <section class="home-intro">
 <div class="intro-copy reveal">
 <p class="kicker">Kelun Wang · Analytics &amp; decision science</p>
-<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋 <span class="soft">I like turning</span> messy data <span class="soft">into</span> <span class="ink">clear decisions.</span></h1>
+<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋</h1>
 <p class="intro-lede">Welcome to my analytics notebook 📓 — a growing collection of experiments, models, and business questions I have enjoyed taking apart.</p>
 <p class="intro-note">Currently looking for <strong>data, product analytics, and business analytics</strong> roles where technical work changes what a team does next.</p>
+<div class="intro-context">
+<p class="intro-context-lede">Finance taught me to ask where value comes from. <span>Analytics lets me test the answer.</span></p>
+<p>I care about the bridge between a technically correct model and a useful decision: define the action first, choose a method that fits the evidence, and communicate the tradeoffs clearly.</p>
+<p>Outside the notebook, I am turning coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
+</div>
 <div class="text-links">
 <a href="portfolio.html">Explore selected work <span aria-hidden="true">↗</span></a>
 <a href="files/resume.pdf" target="_blank">Open resume <span aria-hidden="true">↗</span></a>
 </div>
 </div>
-<div class="hero-mosaic" aria-label="Featured analytics projects">
-<a class="visual-project visual-project-wide" href="projects/creative-gaming-uplift/index.html">
-<img src="files/project-art/hero-uplift.svg" alt="Books, formulas, code, and customer paths illustrating uplift modeling">
-<span class="tile-meta">Featured · Causal ML</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Creative Gaming</small>
-<strong>Who should see the ad?</strong>
-<em>Uplift modeling for incremental profit</em>
-</span>
-</a>
-<a class="visual-project" href="posts/intuit/index.html">
-<img src="files/project-art/hero-intuit.svg" alt="Mail, notes, code, and customer profiles illustrating upgrade targeting">
-<span class="tile-meta">Project · Lifecycle marketing</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Intuit QuickBooks</small>
-<strong>Upgrade targeting</strong>
-<em>Choosing the next best customer</em>
-</span>
-</a>
-<a class="visual-project" href="posts/hw1/index.html">
-<img src="files/project-art/hero-experiment.svg" alt="Notebook, code, formulas, and two balanced experiment groups">
-<span class="tile-meta">Explainer · Experimentation</span>
-<span class="project-arrow" aria-hidden="true">↗</span>
-<span class="project-center">
-<small>Statistics in practice</small>
-<strong>A/B testing</strong>
-<em>From uncertainty to evidence</em>
-</span>
-</a>
+<div class="home-profile-panel reveal">
+<figure class="home-profile-photo figure">
+<img src="files/178478272200-249.WEBP" alt="Kelun Wang with a cat" class="figure-img">
+<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SAN DIEGO &amp; SAN JOSE</span><span class="profile-status">OPEN TO ANALYTICS OPPORTUNITIES</span></figcaption>
+</figure>
 </div>
 </section>
-<section class="signal-strip reveal" aria-label="Profile highlights">
-<div><span>Focus</span><strong>Experimentation<br>&amp; targeting</strong></div>
-<div><span>Methods</span><strong>Causal inference<br>&amp; machine learning</strong></div>
-<div><span>Toolkit</span><strong>Python · R · SQL<br>Tableau</strong></div>
-<div><span>Working principle</span><strong>Start with the<br>decision, not the model.</strong></div>
-</section>
-<section class="work-section" id="selected-work">
-<div class="section-heading reveal">
-<p class="kicker">Selected work</p>
-<h2 class="anchored">Analysis that ends with an answer.</h2>
-<p>Each project begins with a business decision and shows the reasoning, model, evidence, and recommendation behind it.</p>
+<section class="home-skills reveal" aria-labelledby="home-skills-heading">
+<div class="skills-section-heading">
+<h2 id="home-skills-heading" class="anchored">Tools for turning evidence into action.</h2>
 </div>
-<div class="project-wall">
-<a class="work-tile work-tile-large" href="posts/tuango/index.html">
-<span class="tile-meta">01 · Marketing analytics <b>↗</b></span>
-<div class="work-tile-text">
-<h3 class="anchored">Tuango campaign targeting</h3>
-<p class="work-impact"><strong>Impact:</strong> Selective messaging increased realized profit from roughly 112K to 887K RMB.</p>
-<span class="tag-line">Logistic regression · ROME · rollout evaluation</span>
-</div>
-<img class="work-tile-art" src="files/project-art/tuango-cover.svg" alt="Tuango wordmark with karaoke, restaurant, and mobile message icons">
-</a>
-<a class="work-tile work-tile-tall" href="posts/hw1/index.html">
-<span class="tile-meta">02 · Experimentation <b>↗</b></span>
-<div class="work-tile-text">
-<h3 class="anchored">A/B testing and peeking risk</h3>
-<p class="work-impact"><strong>Impact:</strong> Shows how repeated peeking can inflate false positives from 5% to nearly 20%.</p>
-<span class="tag-line">Bootstrap · CLT · hypothesis testing</span>
-</div>
-<img class="work-tile-art" src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment illustration">
-</a>
-<a class="work-tile" href="posts/hw2/index.html">
-<span class="tile-meta">03 · Causal inference <b>↗</b></span>
-<div class="work-tile-text">
-<h3 class="anchored">Card &amp; Krueger replication</h3>
-<p class="work-impact"><strong>Impact:</strong> Reproduces a +2.75 FTE difference-in-differences estimate after New Jersey’s wage increase.</p>
-<span class="tag-line">Econometrics · policy evaluation · replication</span>
-</div>
-<img class="work-tile-art" src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison illustration">
-</a>
-<a class="work-tile" href="posts/hw4/index.html">
-<span class="tile-meta">04 · Choice modeling <b>↗</b></span>
-<div class="work-tile-text">
-<h3 class="anchored">MSBA course preference MaxDiff</h3>
-<p class="work-impact"><strong>Impact:</strong> Compares counts, MLE, and Bayesian estimates to identify stable preference leaders.</p>
-<span class="tag-line">MaxDiff · MNL · Bayesian estimation</span>
-</div>
-<img class="work-tile-art" src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked model estimates">
-</a>
+<div class="skill-groups" aria-label="Skills and tools">
+<section class="skill-group" aria-labelledby="technical-skills-heading">
+<h3 id="technical-skills-heading" class="anchored">Technical &amp; data</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><span class="skill-fallback">Py</span><span class="skill-tooltip">Python</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><span class="skill-fallback">SQL</span><span class="skill-tooltip">SQL</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
 </div>
 </section>
-<section class="home-about reveal">
-<p class="kicker">A little more context</p>
-<div class="about-grid">
-<h2 class="anchored">Finance taught me to ask where value comes from.<br><span>Analytics lets me test the answer.</span></h2>
-<div>
-<p>I care about the bridge between a technically correct model and a useful decision. That means defining the action first, choosing a method that fits the evidence, and communicating the tradeoffs without hiding behind metrics.</p>
-<p>Outside the notebook, I am refining coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
-<a class="underlined-link" href="resume.html">More about my background →</a>
-</div>
+<section class="skill-group" aria-labelledby="finance-skills-heading">
+<h3 id="finance-skills-heading" class="anchored">Analytics &amp; finance</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
 </div>
 </section>
-<section class="contact-line reveal" id="contact">
-<p>Hiring for an analytics role, or curious about my work?</p>
-<a href="mailto:kelun0925@gmail.com">Let’s talk · kelun0925@gmail.com <span aria-hidden="true">↗</span></a>
+<section class="skill-group" aria-labelledby="language-skills-heading">
+<h3 id="language-skills-heading" class="anchored">Languages</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt=""><span class="skill-fallback">EN</span><span class="skill-tooltip">English · Professional working proficiency</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1e8-1f1f3.svg" alt=""><span class="skill-fallback">中</span><span class="skill-tooltip">Chinese · Native proficiency</span></span>
+</div>
 </section>
+</div></section>
 </main>
 
 
@@ -274,6 +403,19 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
