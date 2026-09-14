@@ -169,6 +169,17 @@ If I were presenting this to a CRM or growth team, I would frame the recommendat
 
 That separation between "understanding" and "execution" is one of the most useful lessons in the project.
 
+## Why This Belongs In My Portfolio
+
+This case demonstrates several strengths I want my portfolio to show:
+
+- translating campaign data into a targeting decision
+- engineering features from customer purchase history
+- comparing interpretable and non-linear models
+- evaluating models using profit rather than only predictive accuracy
+
+It also fits well with the rest of my work because it extends a theme I care about: using analytics to make customer outreach more selective, more efficient, and more defensible.
+
 ## Scope and Interpretation
 
 The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. A future rollout would need to validate these assumptions against current customer behavior.

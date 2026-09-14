@@ -7,7 +7,7 @@ date: "2026-04-19"
 description: "A marketing analytics case study that uses treatment-control data to rank persuadable users, compare uplift against propensity targeting, and turn model scores into campaign profit."
 ---
 
-This Creative Gaming case asks where advertising creates incremental value. The goal is to identify **who is likely to buy because of the ad**, then use that evidence to allocate the campaign budget.
+Creative Gaming was one of the most useful cases in my MSBA coursework because it forced me to answer a better question than the usual "who is likely to buy?" In this campaign, the real goal was to figure out **who is likely to buy because of the ad**.
 
 That difference sounds subtle, but it changes the entire modeling strategy. A standard response model can easily overvalue users who were already going to convert on their own. An uplift model tries to isolate the incremental effect of outreach and spend money only where the ad actually moves behavior.
 
@@ -15,7 +15,7 @@ That difference sounds subtle, but it changes the entire modeling strategy. A st
 
 The business setup was centered on a campaign for **Zalon**, a paid in-game offer. Haruki, the decision-maker in the case, wanted to choose whom to target using experimental evidence rather than intuition.
 
-The case data provided a treatment-control structure:
+The assignment provided a rare and valuable structure:
 
 - a `30,000`-user organic control group that did **not** receive an ad
 - a `30,000`-user randomized ad group that **did** receive an ad
@@ -186,6 +186,17 @@ If I were presenting this case to a marketing or growth lead, my recommendation 
 - use the uplift model to find persuadable users and avoid spending on sure-things or lost-causes
 
 That recommendation is what makes this project portfolio-worthy for me. It moves beyond model fitting and into resource allocation.
+
+## Why I Kept This In My Portfolio
+
+This case shows several things I want employers to see:
+
+- I can work from randomized treatment-control data rather than only observational data
+- I understand the difference between prediction and causation in targeting problems
+- I can connect model outputs to rollout depth, cost assumptions, and profit
+- I can turn a classroom notebook into a business-facing recommendation
+
+It is one of the clearest examples in my coursework of using analytics to answer not just "who will respond?" but "where does the ad create value?"
 
 ## Scope and Interpretation
 

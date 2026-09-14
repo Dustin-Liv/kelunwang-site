@@ -11,6 +11,10 @@ project:
     - projects/creative-gaming-uplift/index.qmd
     - posts/intuit/index.qmd
     - posts/tuango/index.qmd
+    - posts/hw1/index.qmd
+    - posts/hw2/index.qmd
+    - posts/hw3/index.qmd
+    - posts/hw4/index.qmd
   resources:
     - CNAME
     - .nojekyll
@@ -23,7 +27,7 @@ website:
   favicon: files/favicon.svg
   site-url: "https://kelunwang.com"
   description: "Kelun Wang - investment research, strategy, and business analytics."
-  search: false
+  search: true
   navbar:
     left:
       - href: index.qmd
@@ -31,7 +35,7 @@ website:
       - href: resume.qmd
         text: Resume
       - href: portfolio.qmd
-        text: Selected Work
+        text: Work
       - href: contact.qmd
         text: Contact
     right:

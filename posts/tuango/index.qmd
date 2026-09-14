@@ -187,6 +187,12 @@ In this case, three ideas mattered:
 
 If I were communicating this to a growth or CRM team, my recommendation would be clear: keep the mobile channel selective, use the model to filter the audience, and treat irrelevant messaging as a real cost because it degrades long-term customer contactability.
 
+## Why This Belongs In My Portfolio
+
+This project reflects the kind of analytics work I enjoy most: turning a real business constraint into a decision rule that improves profit. It sits at the intersection of marketing analytics, experimentation, customer targeting, and model interpretation.
+
+It also reflects an approach I want my portfolio to show consistently: not just building a model, but asking whether the model changes what the business should do.
+
 ## Scope and Interpretation
 
 The projected figures use the case’s 9 RMB messaging-cost assumption. The realized comparison is an evaluation on the supplied post-rollout case data, not a claim of independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.
