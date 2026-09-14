@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="396pt" viewBox="0 0 648 396" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:description>Calculated scenarios based on slide 10 assumptions, not measured savings. 10 hours per week times 186 dollars per hour times 52 weeks = 96,720 dollars per year.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 396 
+L 648 396 
+L 648 0 
+L 0 0 
+z
+" style="fill: #1a1e21"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 77.76 328.68 
+L 609.12 328.68 
+L 609.12 110.88 
+L 77.76 110.88 
+z
+" style="fill: #1a1e21"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bcb7" x="77.76" y="345.416328" transform="rotate(-0 77.76 345.416328)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bcb7" x="210.6" y="345.416328" transform="rotate(-0 210.6 345.416328)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bcb7" x="343.44" y="345.416328" transform="rotate(-0 343.44 345.416328)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bcb7" x="476.28" y="345.416328" transform="rotate(-0 476.28 345.416328)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b4bcb7" x="609.12" y="345.416328" transform="rotate(-0 609.12 345.416328)">20</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f3efe5" x="343.44" y="368.678047" transform="rotate(-0 343.44 368.678047)">Analyst hours redirected per week</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 77.76 328.68 
+L 609.12 328.68 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #414a4e; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bcb7" x="69.76" y="333.370312" transform="rotate(-0 69.76 333.370312)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 77.76 275.558049 
+L 609.12 275.558049 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #414a4e; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bcb7" x="69.76" y="280.248361" transform="rotate(-0 69.76 280.248361)">$50K</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 77.76 222.436098 
+L 609.12 222.436098 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #414a4e; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bcb7" x="69.76" y="227.12641" transform="rotate(-0 69.76 227.12641)">$100K</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 77.76 169.314146 
+L 609.12 169.314146 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #414a4e; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bcb7" x="69.76" y="174.004459" transform="rotate(-0 69.76 174.004459)">$150K</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 77.76 116.192195 
+L 609.12 116.192195 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #414a4e; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b4bcb7" x="69.76" y="120.882508" transform="rotate(-0 69.76 120.882508)">$200K</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 77.76 328.68 
+L 210.6 277.300449 
+L 343.44 225.920898 
+L 476.28 174.541346 
+L 609.12 123.161795 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke: #82b6ff; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 343.44 328.68 
+L 343.44 225.920898 
+" clip-path="url(#p30d9f61511)" style="fill: none; stroke-dasharray: 3,4; stroke-dashoffset: 0; stroke: #b4bcb7"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="ma13bc797d5" d="M 0 3.354102 
+C 0.889518 3.354102 1.742724 3.000693 2.371708 2.371708 
+C 3.000693 1.742724 3.354102 0.889518 3.354102 0 
+C 3.354102 -0.889518 3.000693 -1.742724 2.371708 -2.371708 
+C 1.742724 -3.000693 0.889518 -3.354102 0 -3.354102 
+C -0.889518 -3.354102 -1.742724 -3.000693 -2.371708 -2.371708 
+C -3.000693 -1.742724 -3.354102 -0.889518 -3.354102 0 
+C -3.354102 0.889518 -3.000693 1.742724 -2.371708 2.371708 
+C -1.742724 3.000693 -0.889518 3.354102 0 3.354102 
+z
+" style="stroke: #82b6ff"/>
+    </defs>
+    <g clip-path="url(#p30d9f61511)">
+     <use xlink:href="#ma13bc797d5" x="77.76" y="328.68" style="fill: #82b6ff; stroke: #82b6ff"/>
+     <use xlink:href="#ma13bc797d5" x="210.6" y="277.300449" style="fill: #82b6ff; stroke: #82b6ff"/>
+     <use xlink:href="#ma13bc797d5" x="343.44" y="225.920898" style="fill: #82b6ff; stroke: #82b6ff"/>
+     <use xlink:href="#ma13bc797d5" x="476.28" y="174.541346" style="fill: #82b6ff; stroke: #82b6ff"/>
+     <use xlink:href="#ma13bc797d5" x="609.12" y="123.161795" style="fill: #82b6ff; stroke: #82b6ff"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #f3efe5" transform="translate(375.3216 245.91662)">10 hours/week</text>
+    <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #f3efe5" transform="translate(375.3216 259.621463)">$96,720/year</text>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mb29bcbcc3a" d="M 0 5.361903 
+C 1.421993 5.361903 2.785937 4.796939 3.791438 3.791438 
+C 4.796939 2.785937 5.361903 1.421993 5.361903 0 
+C 5.361903 -1.421993 4.796939 -2.785937 3.791438 -3.791438 
+C 2.785937 -4.796939 1.421993 -5.361903 0 -5.361903 
+C -1.421993 -5.361903 -2.785937 -4.796939 -3.791438 -3.791438 
+C -4.796939 -2.785937 -5.361903 -1.421993 -5.361903 0 
+C -5.361903 1.421993 -4.796939 2.785937 -3.791438 3.791438 
+C -2.785937 4.796939 -1.421993 5.361903 0 5.361903 
+z
+" style="stroke: #ff927c"/>
+    </defs>
+    <g clip-path="url(#p30d9f61511)">
+     <use xlink:href="#mb29bcbcc3a" x="343.44" y="225.920898" style="fill: #ff927c; stroke: #ff927c"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 21px; font-family: 'Georgia'; text-anchor: start; fill: #f3efe5" x="77.76" y="35.64" transform="rotate(-0 77.76 35.64)">What is recovered research time worth?</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 12px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b4bcb7" x="77.76" y="63.36" transform="rotate(-0 77.76 63.36)">Annual capacity value · $186/hour × 52 weeks</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b4bcb7" x="77.76" y="87.12" transform="rotate(-0 77.76 87.12)">Highlighted point: final-report assumption. Line: calculated scenarios.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p30d9f61511">
+   <rect x="77.76" y="110.88" width="531.36" height="217.8"/>
+  </clipPath>
+ </defs>
+</svg>

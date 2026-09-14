@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-05-13">
 <meta name="description" content="Estimating whether Blueprinty’s patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression.">
 
-<title>Poisson Regression and Maximum Likelihood Estimation – Kelun Wang</title>
+<title>Look beyond the patent count – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -145,6 +145,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -344,8 +345,12 @@ window.Quarto = {
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -389,7 +394,7 @@ window.Quarto = {
   <li><a href="#exploring-the-data" id="toc-exploring-the-data" class="nav-link" data-scroll-target="#exploring-the-data">Exploring the Data</a></li>
   <li><a href="#a-simple-poisson-model-via-maximum-likelihood" id="toc-a-simple-poisson-model-via-maximum-likelihood" class="nav-link" data-scroll-target="#a-simple-poisson-model-via-maximum-likelihood">A Simple Poisson Model via Maximum Likelihood</a></li>
   <li><a href="#poisson-regression" id="toc-poisson-regression" class="nav-link" data-scroll-target="#poisson-regression">Poisson Regression</a></li>
-  <li><a href="#the-effect-of-blueprintys-software" id="toc-the-effect-of-blueprintys-software" class="nav-link" data-scroll-target="#the-effect-of-blueprintys-software">The Effect of Blueprinty’s Software</a></li>
+  <li><a href="#translating-the-customer-association" id="toc-translating-the-customer-association" class="nav-link" data-scroll-target="#translating-the-customer-association">Translating the Customer Association</a></li>
   </ul>
 </nav>
     </div>
@@ -399,8 +404,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Poisson Regression and Maximum Likelihood Estimation</h1>
-<p class="subtitle lead">A case study of Blueprinty’s software and patent awards</p>
+<h1 class="title">Look beyond the patent count</h1>
+<p class="subtitle lead">Blueprinty · Poisson regression and adjusted customer associations</p>
 </div>
 
 <div>
@@ -469,23 +474,23 @@ window.Quarto = {
 <p>The distributions overlap heavily, which is important: this is not a case where every customer outperforms every non-customer. Still, the customer distribution is shifted to the right. Customers appear more frequently in the middle and upper patent-count bins, suggesting a positive association before any adjustment.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="wwrwjekmgp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wwrwjekmgp table {
+<div id="ghcavoujua" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ghcavoujua table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wwrwjekmgp thead, #wwrwjekmgp tbody, #wwrwjekmgp tfoot, #wwrwjekmgp tr, #wwrwjekmgp td, #wwrwjekmgp th {
+#ghcavoujua thead, #ghcavoujua tbody, #ghcavoujua tfoot, #ghcavoujua tr, #ghcavoujua td, #ghcavoujua th {
   border-style: none;
 }
 
-#wwrwjekmgp p {
+#ghcavoujua p {
   margin: 0;
   padding: 0;
 }
 
-#wwrwjekmgp .gt_table {
+#ghcavoujua .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -511,12 +516,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_caption {
+#ghcavoujua .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wwrwjekmgp .gt_title {
+#ghcavoujua .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -528,7 +533,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#wwrwjekmgp .gt_subtitle {
+#ghcavoujua .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -540,7 +545,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#wwrwjekmgp .gt_heading {
+#ghcavoujua .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -552,13 +557,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_bottom_border {
+#ghcavoujua .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_col_headings {
+#ghcavoujua .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -573,7 +578,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_col_heading {
+#ghcavoujua .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -593,7 +598,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#wwrwjekmgp .gt_column_spanner_outer {
+#ghcavoujua .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -605,15 +610,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#wwrwjekmgp .gt_column_spanner_outer:first-child {
+#ghcavoujua .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wwrwjekmgp .gt_column_spanner_outer:last-child {
+#ghcavoujua .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wwrwjekmgp .gt_column_spanner {
+#ghcavoujua .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -625,11 +630,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#wwrwjekmgp .gt_spanner_row {
+#ghcavoujua .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wwrwjekmgp .gt_group_heading {
+#ghcavoujua .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -655,7 +660,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#wwrwjekmgp .gt_empty_group_heading {
+#ghcavoujua .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -670,15 +675,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#wwrwjekmgp .gt_from_md > :first-child {
+#ghcavoujua .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wwrwjekmgp .gt_from_md > :last-child {
+#ghcavoujua .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wwrwjekmgp .gt_row {
+#ghcavoujua .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -697,7 +702,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#wwrwjekmgp .gt_stub {
+#ghcavoujua .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -710,7 +715,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#wwrwjekmgp .gt_stub_row_group {
+#ghcavoujua .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -724,15 +729,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#wwrwjekmgp .gt_row_group_first td {
+#ghcavoujua .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wwrwjekmgp .gt_row_group_first th {
+#ghcavoujua .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wwrwjekmgp .gt_summary_row {
+#ghcavoujua .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -742,16 +747,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#wwrwjekmgp .gt_first_summary_row {
+#ghcavoujua .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_first_summary_row.thick {
+#ghcavoujua .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wwrwjekmgp .gt_last_summary_row {
+#ghcavoujua .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -761,7 +766,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_grand_summary_row {
+#ghcavoujua .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -771,7 +776,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#wwrwjekmgp .gt_first_grand_summary_row {
+#ghcavoujua .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -781,7 +786,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_last_grand_summary_row_top {
+#ghcavoujua .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -791,11 +796,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_striped {
+#ghcavoujua .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wwrwjekmgp .gt_table_body {
+#ghcavoujua .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -804,7 +809,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_footnotes {
+#ghcavoujua .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -818,7 +823,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_footnote {
+#ghcavoujua .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -827,7 +832,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#wwrwjekmgp .gt_sourcenotes {
+#ghcavoujua .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -841,7 +846,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#wwrwjekmgp .gt_sourcenote {
+#ghcavoujua .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -849,72 +854,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#wwrwjekmgp .gt_left {
+#ghcavoujua .gt_left {
   text-align: left;
 }
 
-#wwrwjekmgp .gt_center {
+#ghcavoujua .gt_center {
   text-align: center;
 }
 
-#wwrwjekmgp .gt_right {
+#ghcavoujua .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wwrwjekmgp .gt_font_normal {
+#ghcavoujua .gt_font_normal {
   font-weight: normal;
 }
 
-#wwrwjekmgp .gt_font_bold {
+#ghcavoujua .gt_font_bold {
   font-weight: bold;
 }
 
-#wwrwjekmgp .gt_font_italic {
+#ghcavoujua .gt_font_italic {
   font-style: italic;
 }
 
-#wwrwjekmgp .gt_super {
+#ghcavoujua .gt_super {
   font-size: 65%;
 }
 
-#wwrwjekmgp .gt_footnote_marks {
+#ghcavoujua .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wwrwjekmgp .gt_asterisk {
+#ghcavoujua .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wwrwjekmgp .gt_indent_1 {
+#ghcavoujua .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wwrwjekmgp .gt_indent_2 {
+#ghcavoujua .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wwrwjekmgp .gt_indent_3 {
+#ghcavoujua .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wwrwjekmgp .gt_indent_4 {
+#ghcavoujua .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wwrwjekmgp .gt_indent_5 {
+#ghcavoujua .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wwrwjekmgp .katex-display {
+#ghcavoujua .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wwrwjekmgp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ghcavoujua div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1122,23 +1127,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="dphomndphk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dphomndphk table {
+<div id="azswpugdld" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#azswpugdld table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dphomndphk thead, #dphomndphk tbody, #dphomndphk tfoot, #dphomndphk tr, #dphomndphk td, #dphomndphk th {
+#azswpugdld thead, #azswpugdld tbody, #azswpugdld tfoot, #azswpugdld tr, #azswpugdld td, #azswpugdld th {
   border-style: none;
 }
 
-#dphomndphk p {
+#azswpugdld p {
   margin: 0;
   padding: 0;
 }
 
-#dphomndphk .gt_table {
+#azswpugdld .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1164,12 +1169,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#dphomndphk .gt_caption {
+#azswpugdld .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dphomndphk .gt_title {
+#azswpugdld .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1181,7 +1186,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#dphomndphk .gt_subtitle {
+#azswpugdld .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1193,7 +1198,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#dphomndphk .gt_heading {
+#azswpugdld .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1205,13 +1210,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#dphomndphk .gt_bottom_border {
+#azswpugdld .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dphomndphk .gt_col_headings {
+#azswpugdld .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1226,7 +1231,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#dphomndphk .gt_col_heading {
+#azswpugdld .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1246,7 +1251,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#dphomndphk .gt_column_spanner_outer {
+#azswpugdld .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1258,15 +1263,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#dphomndphk .gt_column_spanner_outer:first-child {
+#azswpugdld .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dphomndphk .gt_column_spanner_outer:last-child {
+#azswpugdld .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dphomndphk .gt_column_spanner {
+#azswpugdld .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1278,11 +1283,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#dphomndphk .gt_spanner_row {
+#azswpugdld .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dphomndphk .gt_group_heading {
+#azswpugdld .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1308,7 +1313,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#dphomndphk .gt_empty_group_heading {
+#azswpugdld .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1323,15 +1328,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#dphomndphk .gt_from_md > :first-child {
+#azswpugdld .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dphomndphk .gt_from_md > :last-child {
+#azswpugdld .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dphomndphk .gt_row {
+#azswpugdld .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1350,7 +1355,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#dphomndphk .gt_stub {
+#azswpugdld .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1363,7 +1368,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#dphomndphk .gt_stub_row_group {
+#azswpugdld .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1377,15 +1382,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#dphomndphk .gt_row_group_first td {
+#azswpugdld .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dphomndphk .gt_row_group_first th {
+#azswpugdld .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dphomndphk .gt_summary_row {
+#azswpugdld .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1395,16 +1400,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#dphomndphk .gt_first_summary_row {
+#azswpugdld .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dphomndphk .gt_first_summary_row.thick {
+#azswpugdld .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dphomndphk .gt_last_summary_row {
+#azswpugdld .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1414,7 +1419,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#dphomndphk .gt_grand_summary_row {
+#azswpugdld .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1424,7 +1429,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#dphomndphk .gt_first_grand_summary_row {
+#azswpugdld .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1434,7 +1439,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#dphomndphk .gt_last_grand_summary_row_top {
+#azswpugdld .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1444,11 +1449,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#dphomndphk .gt_striped {
+#azswpugdld .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dphomndphk .gt_table_body {
+#azswpugdld .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1457,7 +1462,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#dphomndphk .gt_footnotes {
+#azswpugdld .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1471,7 +1476,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#dphomndphk .gt_footnote {
+#azswpugdld .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1480,7 +1485,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#dphomndphk .gt_sourcenotes {
+#azswpugdld .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1494,7 +1499,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#dphomndphk .gt_sourcenote {
+#azswpugdld .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1502,72 +1507,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#dphomndphk .gt_left {
+#azswpugdld .gt_left {
   text-align: left;
 }
 
-#dphomndphk .gt_center {
+#azswpugdld .gt_center {
   text-align: center;
 }
 
-#dphomndphk .gt_right {
+#azswpugdld .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dphomndphk .gt_font_normal {
+#azswpugdld .gt_font_normal {
   font-weight: normal;
 }
 
-#dphomndphk .gt_font_bold {
+#azswpugdld .gt_font_bold {
   font-weight: bold;
 }
 
-#dphomndphk .gt_font_italic {
+#azswpugdld .gt_font_italic {
   font-style: italic;
 }
 
-#dphomndphk .gt_super {
+#azswpugdld .gt_super {
   font-size: 65%;
 }
 
-#dphomndphk .gt_footnote_marks {
+#azswpugdld .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dphomndphk .gt_asterisk {
+#azswpugdld .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dphomndphk .gt_indent_1 {
+#azswpugdld .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dphomndphk .gt_indent_2 {
+#azswpugdld .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dphomndphk .gt_indent_3 {
+#azswpugdld .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dphomndphk .gt_indent_4 {
+#azswpugdld .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dphomndphk .gt_indent_5 {
+#azswpugdld .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dphomndphk .katex-display {
+#azswpugdld .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dphomndphk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#azswpugdld div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1652,6 +1657,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 </div>
 <p>The hand-coded MLE and <code>glm()</code> estimates match closely. The small differences are numerical rather than substantive. I asked <code>optim()</code> for the Hessian, and for the standard errors I evaluated the Poisson log-likelihood Hessian at the MLE directly; that is more stable here because the age and age-squared columns live on very different scales.</p>
+<p>The intervals here use the Poisson model’s variance assumption and independent firms. Overdispersion would call for robust standard errors or an alternative count model before relying on their precision.</p>
 <p>The customer coefficient is positive: 0.208. In a Poisson regression, coefficients are on the log expected-count scale. Exponentiating the customer coefficient gives 1.231, meaning the model predicts roughly 23.1% more patents for Blueprinty customers than otherwise similar non-customers, holding age and region fixed.</p>
 <p>The age pattern is also sensible. The coefficient on age is positive and the coefficient on age squared is negative, which implies expected patent counts rise with age at first but eventually flatten or decline. Region effects are modest in this specification, but including them matters because customer status is not regionally balanced.</p>
 <div class="cell">
@@ -1665,8 +1671,8 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 <p>The plot shows the regression in the scale a business reader can interpret. The vertical line at 1 means “no multiplicative change.” The Blueprinty customer estimate sits clearly to the right of that line, while the regional coefficients are much closer to 1.</p>
 </section>
-<section id="the-effect-of-blueprintys-software" class="level2">
-<h2 class="anchored" data-anchor-id="the-effect-of-blueprintys-software">The Effect of Blueprinty’s Software</h2>
+<section id="translating-the-customer-association" class="level2">
+<h2 class="anchored" data-anchor-id="translating-the-customer-association">Translating the Customer Association</h2>
 <p>Because the Poisson regression is multiplicative, the customer coefficient is not directly an “additional patents” number. To make the result more business-readable, I use two counterfactual prediction datasets:</p>
 <ul>
 <li>(X_0): each firm’s actual age and region, but with <code>iscustomer</code> set to 0.</li>
@@ -1675,23 +1681,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The difference between the predicted counts, (_1 - _0), estimates how many additional patents the model associates with Blueprinty customer status for each firm, holding the observed age and region profile fixed.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="vhqmdzloga" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vhqmdzloga table {
+<div id="uunetazzrp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uunetazzrp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vhqmdzloga thead, #vhqmdzloga tbody, #vhqmdzloga tfoot, #vhqmdzloga tr, #vhqmdzloga td, #vhqmdzloga th {
+#uunetazzrp thead, #uunetazzrp tbody, #uunetazzrp tfoot, #uunetazzrp tr, #uunetazzrp td, #uunetazzrp th {
   border-style: none;
 }
 
-#vhqmdzloga p {
+#uunetazzrp p {
   margin: 0;
   padding: 0;
 }
 
-#vhqmdzloga .gt_table {
+#uunetazzrp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1717,12 +1723,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_caption {
+#uunetazzrp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vhqmdzloga .gt_title {
+#uunetazzrp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1734,7 +1740,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#vhqmdzloga .gt_subtitle {
+#uunetazzrp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1746,7 +1752,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#vhqmdzloga .gt_heading {
+#uunetazzrp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1758,13 +1764,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_bottom_border {
+#uunetazzrp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_col_headings {
+#uunetazzrp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1779,7 +1785,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_col_heading {
+#uunetazzrp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1799,7 +1805,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#vhqmdzloga .gt_column_spanner_outer {
+#uunetazzrp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1811,15 +1817,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#vhqmdzloga .gt_column_spanner_outer:first-child {
+#uunetazzrp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vhqmdzloga .gt_column_spanner_outer:last-child {
+#uunetazzrp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vhqmdzloga .gt_column_spanner {
+#uunetazzrp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1831,11 +1837,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#vhqmdzloga .gt_spanner_row {
+#uunetazzrp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vhqmdzloga .gt_group_heading {
+#uunetazzrp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1861,7 +1867,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#vhqmdzloga .gt_empty_group_heading {
+#uunetazzrp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1876,15 +1882,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#vhqmdzloga .gt_from_md > :first-child {
+#uunetazzrp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vhqmdzloga .gt_from_md > :last-child {
+#uunetazzrp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vhqmdzloga .gt_row {
+#uunetazzrp .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1903,7 +1909,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#vhqmdzloga .gt_stub {
+#uunetazzrp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1916,7 +1922,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#vhqmdzloga .gt_stub_row_group {
+#uunetazzrp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1930,15 +1936,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#vhqmdzloga .gt_row_group_first td {
+#uunetazzrp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vhqmdzloga .gt_row_group_first th {
+#uunetazzrp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vhqmdzloga .gt_summary_row {
+#uunetazzrp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1948,16 +1954,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#vhqmdzloga .gt_first_summary_row {
+#uunetazzrp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_first_summary_row.thick {
+#uunetazzrp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vhqmdzloga .gt_last_summary_row {
+#uunetazzrp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1967,7 +1973,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_grand_summary_row {
+#uunetazzrp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1977,7 +1983,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#vhqmdzloga .gt_first_grand_summary_row {
+#uunetazzrp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1987,7 +1993,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_last_grand_summary_row_top {
+#uunetazzrp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1997,11 +2003,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_striped {
+#uunetazzrp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vhqmdzloga .gt_table_body {
+#uunetazzrp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2010,7 +2016,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_footnotes {
+#uunetazzrp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2024,7 +2030,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_footnote {
+#uunetazzrp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2033,7 +2039,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#vhqmdzloga .gt_sourcenotes {
+#uunetazzrp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2047,7 +2053,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#vhqmdzloga .gt_sourcenote {
+#uunetazzrp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2055,72 +2061,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#vhqmdzloga .gt_left {
+#uunetazzrp .gt_left {
   text-align: left;
 }
 
-#vhqmdzloga .gt_center {
+#uunetazzrp .gt_center {
   text-align: center;
 }
 
-#vhqmdzloga .gt_right {
+#uunetazzrp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vhqmdzloga .gt_font_normal {
+#uunetazzrp .gt_font_normal {
   font-weight: normal;
 }
 
-#vhqmdzloga .gt_font_bold {
+#uunetazzrp .gt_font_bold {
   font-weight: bold;
 }
 
-#vhqmdzloga .gt_font_italic {
+#uunetazzrp .gt_font_italic {
   font-style: italic;
 }
 
-#vhqmdzloga .gt_super {
+#uunetazzrp .gt_super {
   font-size: 65%;
 }
 
-#vhqmdzloga .gt_footnote_marks {
+#uunetazzrp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vhqmdzloga .gt_asterisk {
+#uunetazzrp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vhqmdzloga .gt_indent_1 {
+#uunetazzrp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vhqmdzloga .gt_indent_2 {
+#uunetazzrp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vhqmdzloga .gt_indent_3 {
+#uunetazzrp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vhqmdzloga .gt_indent_4 {
+#uunetazzrp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vhqmdzloga .gt_indent_5 {
+#uunetazzrp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vhqmdzloga .katex-display {
+#uunetazzrp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vhqmdzloga div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uunetazzrp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2166,26 +2172,26 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 </div>
 </div>
-<p>The model estimates that Blueprinty customer status is associated with an average increase of about 0.79 patents over five years, holding each firm’s age and region fixed. That is a meaningful business result: it supports the marketing team’s claim that Blueprinty users are more successful in receiving patent awards.</p>
+<p>The model estimates that Blueprinty customer status is associated with an average increase of about 0.79 patents over five years, holding each firm’s age and region fixed. This is an adjusted association that can inform further research. It does not establish that using the software causes additional patent awards.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fuxkhdomhm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fuxkhdomhm table {
+<div id="ieydkvilzq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ieydkvilzq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fuxkhdomhm thead, #fuxkhdomhm tbody, #fuxkhdomhm tfoot, #fuxkhdomhm tr, #fuxkhdomhm td, #fuxkhdomhm th {
+#ieydkvilzq thead, #ieydkvilzq tbody, #ieydkvilzq tfoot, #ieydkvilzq tr, #ieydkvilzq td, #ieydkvilzq th {
   border-style: none;
 }
 
-#fuxkhdomhm p {
+#ieydkvilzq p {
   margin: 0;
   padding: 0;
 }
 
-#fuxkhdomhm .gt_table {
+#ieydkvilzq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2211,12 +2217,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_caption {
+#ieydkvilzq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fuxkhdomhm .gt_title {
+#ieydkvilzq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2228,7 +2234,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#fuxkhdomhm .gt_subtitle {
+#ieydkvilzq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2240,7 +2246,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#fuxkhdomhm .gt_heading {
+#ieydkvilzq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2252,13 +2258,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_bottom_border {
+#ieydkvilzq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_col_headings {
+#ieydkvilzq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2273,7 +2279,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_col_heading {
+#ieydkvilzq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2293,7 +2299,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#fuxkhdomhm .gt_column_spanner_outer {
+#ieydkvilzq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2305,15 +2311,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#fuxkhdomhm .gt_column_spanner_outer:first-child {
+#ieydkvilzq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fuxkhdomhm .gt_column_spanner_outer:last-child {
+#ieydkvilzq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fuxkhdomhm .gt_column_spanner {
+#ieydkvilzq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2325,11 +2331,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#fuxkhdomhm .gt_spanner_row {
+#ieydkvilzq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fuxkhdomhm .gt_group_heading {
+#ieydkvilzq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2355,7 +2361,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#fuxkhdomhm .gt_empty_group_heading {
+#ieydkvilzq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2370,15 +2376,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#fuxkhdomhm .gt_from_md > :first-child {
+#ieydkvilzq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fuxkhdomhm .gt_from_md > :last-child {
+#ieydkvilzq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fuxkhdomhm .gt_row {
+#ieydkvilzq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2397,7 +2403,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#fuxkhdomhm .gt_stub {
+#ieydkvilzq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2410,7 +2416,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#fuxkhdomhm .gt_stub_row_group {
+#ieydkvilzq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2424,15 +2430,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#fuxkhdomhm .gt_row_group_first td {
+#ieydkvilzq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fuxkhdomhm .gt_row_group_first th {
+#ieydkvilzq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fuxkhdomhm .gt_summary_row {
+#ieydkvilzq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2442,16 +2448,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#fuxkhdomhm .gt_first_summary_row {
+#ieydkvilzq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_first_summary_row.thick {
+#ieydkvilzq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fuxkhdomhm .gt_last_summary_row {
+#ieydkvilzq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2461,7 +2467,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_grand_summary_row {
+#ieydkvilzq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2471,7 +2477,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#fuxkhdomhm .gt_first_grand_summary_row {
+#ieydkvilzq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2481,7 +2487,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_last_grand_summary_row_top {
+#ieydkvilzq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2491,11 +2497,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_striped {
+#ieydkvilzq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fuxkhdomhm .gt_table_body {
+#ieydkvilzq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2504,7 +2510,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_footnotes {
+#ieydkvilzq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2518,7 +2524,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_footnote {
+#ieydkvilzq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2527,7 +2533,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#fuxkhdomhm .gt_sourcenotes {
+#ieydkvilzq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2541,7 +2547,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#fuxkhdomhm .gt_sourcenote {
+#ieydkvilzq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2549,72 +2555,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#fuxkhdomhm .gt_left {
+#ieydkvilzq .gt_left {
   text-align: left;
 }
 
-#fuxkhdomhm .gt_center {
+#ieydkvilzq .gt_center {
   text-align: center;
 }
 
-#fuxkhdomhm .gt_right {
+#ieydkvilzq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fuxkhdomhm .gt_font_normal {
+#ieydkvilzq .gt_font_normal {
   font-weight: normal;
 }
 
-#fuxkhdomhm .gt_font_bold {
+#ieydkvilzq .gt_font_bold {
   font-weight: bold;
 }
 
-#fuxkhdomhm .gt_font_italic {
+#ieydkvilzq .gt_font_italic {
   font-style: italic;
 }
 
-#fuxkhdomhm .gt_super {
+#ieydkvilzq .gt_super {
   font-size: 65%;
 }
 
-#fuxkhdomhm .gt_footnote_marks {
+#ieydkvilzq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fuxkhdomhm .gt_asterisk {
+#ieydkvilzq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fuxkhdomhm .gt_indent_1 {
+#ieydkvilzq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fuxkhdomhm .gt_indent_2 {
+#ieydkvilzq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fuxkhdomhm .gt_indent_3 {
+#ieydkvilzq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fuxkhdomhm .gt_indent_4 {
+#ieydkvilzq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fuxkhdomhm .gt_indent_5 {
+#ieydkvilzq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fuxkhdomhm .katex-display {
+#ieydkvilzq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fuxkhdomhm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ieydkvilzq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2653,6 +2659,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 </div>
 <p>The careful wording is important. This analysis is evidence consistent with Blueprinty’s claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.</p>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

@@ -1,6 +1,6 @@
 ---
-title: A/B Testing a Call to Action
-subtitle: "Simulating Key Ideas from Classical Frequentist Statistics"
+title: "Know when an experiment has an answer"
+subtitle: "A/B Testing · Conversion estimates, uncertainty, and peeking risk"
 author: "Kelun Wang"
 date: "2026-05-13"
 description: "A simulation-based walkthrough of A/B testing, uncertainty, and hypothesis testing using a simple homepage CTA experiment."
@@ -193,7 +193,7 @@ ggplot(lln_df, aes(x = n, y = running_mean)) +
 
 At the beginning of the plot, each new observation can move the estimate quite a bit. That is what sampling noise looks like when the sample is tiny. Later on, the line smooths out and stays much closer to the truth. By the end of the sample, the running estimate is `r fmt_num(dplyr::last(lln_df$running_mean), 3)`, which is very close to the true difference of `r fmt_num(theta_true, 3)`.
 
-The main takeaway is not that the estimate becomes perfect, but that it becomes reliable. The Law of Large Numbers gives us a reason to trust large samples more than small ones.
+Under independent sampling from a stable population, the estimate concentrates around the true difference as the sample grows. More observations reduce sampling noise; they do not repair biased assignment or measurement.
 
 ## Bootstrap Standard Errors
 
@@ -376,7 +376,7 @@ tibble(
   tab_header(title = "Hypothesis Test for Equal Sign-Up Rates")
 ```
 
-For this simulated experiment, the test statistic is `r fmt_num(z_stat, 3)` and the p-value is `r fmt_p(p_value)`. Because the p-value is below 0.05, I would reject the null of equal conversion rates at the 5% significance level. In plain language, this sample provides evidence that CTA A outperforms CTA B, with an estimated lift of about `r percent(theta_hat, accuracy = 0.1)` in sign-up probability.
+For this simulated experiment, the test statistic is `r fmt_num(z_stat, 3)` and the p-value is `r fmt_p(p_value)`. Because the p-value is below 0.05, I would reject the null of equal conversion rates at the 5% significance level. In plain language, this sample provides evidence that CTA A outperforms CTA B, with an estimated lift of about `r fmt_num(100 * theta_hat, 1)` percentage points in sign-up probability.
 
 ## The T-Test as a Regression
 
@@ -424,7 +424,7 @@ This equivalence matters because regression scales naturally. Once the A/B test 
 
 The last issue is operational rather than mathematical. Imagine an impatient manager who wants to check results after every 100 visitors per group and stop the experiment the first time the p-value falls below 0.05. That sounds efficient, but under classical frequentist inference it quietly changes the error rate.
 
-A single pre-registered hypothesis test at the 5% level has a 5% false positive rate under the null. But if I test the same experiment repeatedly as the data accumulate, every interim look is another chance to get lucky noise. The overall probability of at least one false rejection can rise far above 5%.
+A single, well-calibrated hypothesis test at the 5% level has approximately a 5% false positive rate under the null. But if I test the same experiment repeatedly as the data accumulate, every interim look is another chance to get lucky noise. The overall probability of at least one false rejection can rise far above 5%.
 
 To demonstrate that, I simulate a world where there is no treatment effect at all: $\pi_A = \pi_B = 0.20$. For each experiment, I run the z-test after 100, 200, 300, ..., 1,000 visitors per group and record whether any of those 10 peeks is significant. I then repeat that whole process `r comma(10000)` times.
 
@@ -507,3 +507,5 @@ For real A/B testing, the lesson is simple. If I want valid classical inference,
 This simple CTA experiment shows how a familiar product question maps directly onto the main tools of classical frequentist statistics. The difference in sign-up rates gives a natural estimator, the Law of Large Numbers explains why it stabilizes, the bootstrap and analytical formulas quantify uncertainty, the Central Limit Theorem supports large-sample inference, and regression provides an equivalent and more flexible way to estimate the same effect.
 
 Just as importantly, the peeking example shows that good statistical practice is not only about formulas. Experimental design decisions shape what our p-values and confidence intervals actually mean. In that sense, A/B testing is not just a technical exercise in comparing two buttons or two phrases. It is a disciplined way of learning from data while being honest about uncertainty.
+
+[Explore data analysis projects](../../data-analysis.qmd)

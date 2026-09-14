@@ -28,4 +28,4 @@ Under the study’s policy scenario, the models estimated **approximately 8% ave
 
 The estimate depends on the study’s data definitions, historical sample, model specification, and policy assumptions. It should be read as scenario analysis within that research setting. This page summarizes my contribution as described in my public resume; it does not reproduce unpublished research materials, datasets, or model specifications.
 
-[Explore selected work](../../portfolio.qmd)
+[Explore selected work](../../business-projects.qmd)

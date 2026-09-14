@@ -1,42 +1,213 @@
 ---
-title: "Chessboard Sovereign Risk Index"
-subtitle: "A six-country framework combining investment research, structured data, and AI-assisted research"
+title: "How does AI reshape sovereign risk?"
+subtitle: "Chessboard Sovereign Risk Index (CSI) · Kelun Wang & team"
 author: "Kelun Wang"
 date: "2026-06-01"
+date-format: "MMMM YYYY"
 categories: [Investment Research, Sovereign Risk, Decision Modeling]
-description: "A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring."
+description: "A Gramercy Funds × UC San Diego Rady capstone connecting physical resources, compute infrastructure, labor exposure, and governance in a six-country research pilot."
+image: ../../files/project-art/csi-cover.svg
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    css: csi.css
 ---
 
-## The research question
+```{=html}
+<div class="csi-intro">
+  <div class="csi-hero-art"><img src="../../files/project-art/csi-cover.svg" alt="A chessboard connects natural resources, computing infrastructure, and a globe, illustrating the changing geography of AI." width="1200" height="700"></div>
+  <div class="csi-facts" aria-label="Project at a glance">
+    <div><span>Sponsor &amp; program</span><strong>Gramercy Funds × UCSD Rady</strong></div>
+    <div><span>Research scope</span><strong>6 countries · 4 workstreams</strong></div>
+    <div><span>Project period</span><strong>January–June 2026</strong></div>
+  </div>
+</div>
+```
 
-How can a broad question about sovereign competitiveness and risk become a consistent framework for comparing countries? The Chessboard Sovereign Risk Index (CSI), a Gramercy Funds × UC San Diego Rady project, brought together economic, infrastructure, resource, and governance signals in an investment-oriented research framework.
+AI changes more than the technology sector. It creates demand for electricity, water, minerals, and data centers, while changing the economics of knowledge work. For a sovereign investor, the question is how those forces change a country's capacity to create and retain economic value.
 
-The project ran from January to June 2026 and covered **six countries and 20+ indicators**. The aim was to make the evidence and assumptions behind a cross-country comparison more consistent and reviewable.
+In this capstone with **Gramercy Funds Management and UC San Diego's Rady School of Management**, our five-person team developed the Chessboard Sovereign Risk Index (CSI): a structured way to bring those forces into cross-country investment research.
 
-## My role
+## The investment question
 
-As project lead, I coordinated framework design, workstream alignment, deliverable reviews, and client communication. I primarily owned the **Substrate Demand** and **Compute Infrastructure** workstreams, including indicator design, data processing, and interpretation, and reviewed the other workstreams.
+A country can have abundant resources without the infrastructure to turn them into computing capacity. Another can attract data centers while facing constraints on power, water, or skilled labor. An economy with a large services sector may have both opportunities for AI adoption and exposure to disruption.
 
-My work also included standardized scoring, model and code reviews, and the final client presentation.
+CSI was designed to make these differences easier to investigate through a consistent research framework. The pilot covered **Brazil, India, the Philippines, Singapore, the United Arab Emirates, and the United States**. The final presentation organized the research around **64 indicators across four workstreams**.
 
-## Data and research approach
+The intended use was a recurring addition to sovereign research: identify the drivers of a country's position, inspect the supporting evidence, and decide where deeper due diligence is warranted.
 
-The framework drew on more than 10 public data sources and APIs. Python-based pipelines supported data collection and preparation, while standardized scoring and adjustable weights enabled consistent comparison across indicators.
+## Four connected research dimensions
 
-Structured APIs were the primary source. Where information was missing or unstructured, AI-assisted research supported evidence gathering, followed by human review and source verification before incorporation.
+The framework brings together the supply of physical inputs, the ability to deploy compute, the exposure of cognitive work, and the institutions that shape economic outcomes.
 
-## Reliability and validation
+```{=html}
+<figure class="csi-framework" aria-labelledby="csi-framework-caption">
+  <div class="csi-dimension-grid">
+    <div class="csi-dimension csi-resource">
+      <span class="csi-dimension-label">01 · Substrate demand</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52h40M32 8 14 34h15l-5 18 27-30H35l5-14"/></svg>
+      <h3>Physical inputs</h3><p>Energy, water, minerals, and food: the resources behind an expanding AI economy.</p>
+    </div>
+    <div class="csi-dimension csi-compute">
+      <span class="csi-dimension-label">02 · Compute infrastructure</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="9" width="40" height="46" rx="5"/><path d="M12 25h40M12 40h40M21 17h2m-2 16h2m-2 14h2M34 17h10m-10 16h10m-10 14h10"/></svg>
+      <h3>Productive capacity</h3><p>Data centers, available power, and investment: the capacity to support AI activity.</p>
+    </div>
+    <div class="csi-dimension csi-labor">
+      <span class="csi-dimension-label">03 · Cognitive labor</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="21" r="9"/><path d="M8 53v-7a16 16 0 0 1 32 0v7M43 13h13M43 23h13M47 33h9M49 43h7"/></svg>
+      <h3>Workforce exposure</h3><p>Knowledge work and service-sector exposure to changes in automation and AI adoption.</p>
+    </div>
+    <div class="csi-dimension csi-governance">
+      <span class="csi-dimension-label">04 · Governance</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="m8 23 24-14 24 14H8Zm4 31h40M18 29v18m14-18v18m14-18v18M8 54h48"/></svg>
+      <h3>Value capture</h3><p>Policy and institutional conditions that help translate investment into domestic economic value.</p>
+    </div>
+  </div>
+  <figcaption id="csi-framework-caption">The four research dimensions, shown conceptually. Each addresses a different part of the sovereign investment question.</figcaption>
+</figure>
+```
 
-Cross-source checks helped assess the consistency of the evidence. I contributed to Cohen’s Kappa inter-rater reliability testing for subjective scoring, alongside framework and model reviews. These checks supported reproducibility and auditability; they did not remove the need for investment judgment.
+Looking across the dimensions matters as much as looking within them. A resource advantage prompts a second question about infrastructure; an infrastructure expansion prompts questions about workforce exposure and governance. This makes the framework useful for explaining a country thesis, beyond simply reporting a composite result.
 
-## Output
+## What the six-country pilot revealed
 
-The project produced a composite scoring framework and an investment-oriented set of signals. I presented the methodology and findings to the client and led delivery of the model, code, and research package in June 2026 for the client’s deployment.
+The final review showed that similar AI narratives can hide very different country profiles. The comparison below preserves the report's qualitative categories, with countries arranged alphabetically rather than as a league table.[^pilot]
 
-## Public scope
+```{=html}
+<figure class="csi-data-figure" aria-labelledby="csi-profiles-caption">
+  <div class="csi-chart-scroll" tabindex="0" role="region" aria-label="Six-country comparison chart; scroll horizontally on small screens">
+    <img class="csi-chart-light csi-wide-chart" src="assets/country-profiles-light.svg" alt="Six-country qualitative comparison across substrate, compute, labor exposure, and governance. Exact values appear in the table below." width="1000" height="640">
+    <img class="csi-chart-dark csi-wide-chart" src="assets/country-profiles-dark.svg" alt="Six-country qualitative comparison across substrate, compute, labor exposure, and governance. Exact values appear in the table below." width="1000" height="640">
+  </div>
+  <figcaption id="csi-profiles-caption"><span class="csi-scroll-hint">Swipe horizontally to explore the chart. </span>Figure 1. Redrawn from the final review, slide 9. Mod = moderate. Labels are ordinal categories, not numerical scores or equal intervals. Higher labor exposure has a different interpretation from stronger enabling conditions. <a href="assets/country-profiles-light.svg">Open full-size figure ↗</a></figcaption>
+</figure>
+```
 
-This page is a high-level project overview. Source code and selected underlying materials are not public due to project confidentiality.
+::: {.csi-data-table}
+<details>
+<summary>View the country comparison as a table</summary>
 
-<!-- TODO: add sanitized CSI deck after owner approval -->
+| Country | Substrate | Compute | Labor exposure | Governance |
+|:--|:--|:--|:--|:--|
+| Brazil | Max | Mod | Low | Low |
+| India | Mod | Mod | High | Mod |
+| Philippines | Low | Min | High | Low |
+| Singapore | Low | Mod | High | High |
+| United Arab Emirates | High | Max | Low | High |
+| United States | High | Max | Mod | Mod |
 
-[Explore selected work](../../portfolio.qmd)
+</details>
+:::
+
+### Brazil and Singapore: two different constraints
+
+In the pilot, **Brazil combined the highest substrate category with moderate compute and low governance**. That combination points to a conversion problem: a strong resource base alone does not establish the ability to turn AI-related demand into domestic value. The research follow-up is to examine which infrastructure and institutional constraints stand between resource supply and productive investment.
+
+**Singapore showed the reverse resource–governance pattern: low substrate, high governance**, alongside moderate compute and high labor exposure. Its profile makes institutional capacity relevant even where domestic resources are limited. The comparison suggests two distinct research questions: how a resource-rich economy converts its inputs into value, and how a resource-constrained economy sustains access to inputs while adapting its workforce. These are interpretations of the pilot profiles, not causal estimates of governance effects.
+
+### Similar compute positions, different labor exposure
+
+The **United States and UAE both appeared in the high substrate and maximum compute categories**. Their other dimensions differed: the report assigned the UAE lower labor exposure and higher governance than the United States. Looking only at compute would miss those differences; a useful country thesis needs to explain the surrounding conditions as well.
+
+**India and the Philippines both showed high labor exposure**, but India had moderate compute and governance while the Philippines had minimum compute and low governance. The resulting research question is how exposure to changes in knowledge work interacts with the capacity to adapt. A high exposure category does not by itself measure job losses, productivity gains, or future sovereign returns.
+
+The contribution of this comparison is the diagnosis: it identifies different questions for country research instead of treating all AI-related opportunity or risk as interchangeable.
+
+## From scattered evidence to a repeatable process
+
+The challenge was not just finding data. Sources differed in their units, reference dates, definitions, and coverage. An announced data center and a measured operating asset could describe very different levels of readiness, even when both appeared under the same country heading.
+
+We used Python and PostgreSQL to support a repeatable collection and preparation process. Structured sources formed the starting point; AI-assisted research helped locate evidence where coverage was incomplete or information was unstructured. Source references and confidence information made the resulting observations easier to inspect.
+
+```{=html}
+<figure class="csi-process" aria-labelledby="csi-process-caption">
+  <ol class="csi-process-steps">
+    <li><span>01</span><strong>Find evidence</strong><p>Public datasets, institutional reports, and documented research.</p></li>
+    <li><span>02</span><strong>Make it comparable</strong><p>Align definitions, countries, units, and observation dates.</p></li>
+    <li><span>03</span><strong>Check the basis</strong><p>Inspect coverage, source quality, and sensitivity to assumptions.</p></li>
+    <li><span>04</span><strong>Support a decision</strong><p>Connect country comparisons to questions for further research.</p></li>
+  </ol>
+  <figcaption id="csi-process-caption">A conceptual view of the research workflow. Traceable evidence connects collection to interpretation.</figcaption>
+</figure>
+```
+
+The workflow drew on public institutional sources such as the World Bank, FAOSTAT, energy agencies, and government publications. Automation reduced repeated data assembly, while provenance and review made it possible to examine the basis of an assessment.
+
+### A small code example: checking country coverage
+
+A country comparison needs a complete set of country outputs before its differences can be interpreted. The compute workstream contains this three-line coverage check, quoted with indentation normalized:[^coverage]
+
+::: {.csi-code-example}
+
+```python
+scored = {r[0] for r in cur.fetchall()}
+missing = set(COUNTRIES) - scored
+return (not missing), f"Countries not scored: {missing}" if missing else "OK"
+```
+
+:::
+
+The preceding query retrieves the countries represented in the latest completed compute run. The first line collects those identifiers; the second compares them with the expected country set; the third returns a pass/fail result and names any missing countries.
+
+For example, if the expected set contains six countries and one has no output, the check fails instead of silently presenting a five-country comparison. **It checks presence, not correctness**: six populated results can still contain weak evidence or unstable assumptions. That is why coverage checks sit alongside source review and sensitivity analysis. This excerpt concerns generic validation only; it does not reveal the index's scoring rules.
+
+## What the project delivered
+
+The team delivered a six-country research pilot, a repeatable analytical workflow, and a model and research package, presented to Gramercy in June 2026. The final report also demonstrated how a dashboard could connect a country-level summary to its underlying research dimensions and evidence.
+
+The business case had three parts:
+
+- **Research efficiency:** reduce repeated collection and preparation so analysts can spend more time developing and testing investment theses.
+- **Clearer investment discussions:** explain which resources, infrastructure conditions, labor exposures, and policy factors drive a country assessment.
+- **A basis for recurring coverage:** support refreshes and a consistent starting point for comparing changes across countries.
+
+The final presentation proposed quarterly use within the client's research process. Its time-saving and capacity estimates were a business-case assessment; they do not establish realized savings or investment returns.
+
+## Putting the business case in numbers
+
+The final presentation estimated roughly **$96.7K per year in analyst capacity value**, using **10 hours per week at an effective cost of $186 per hour**.[^impact] With a 52-week annualization, that is:
+
+$$
+10\;\text{hours/week} \times \$186\;\text{/hour} \times 52\;\text{weeks} = \$96{,}720\;\text{/year}.
+$$
+
+```{=html}
+<figure class="csi-data-figure" aria-labelledby="csi-capacity-caption">
+  <div class="csi-chart-scroll" tabindex="0" role="region" aria-label="Annual analyst capacity scenario chart; scroll horizontally on small screens">
+    <img class="csi-chart-light csi-wide-chart" src="assets/capacity-scenarios-light.svg" alt="At $186 per hour and 52 weeks, redirecting 5, 10, 15, or 20 analyst hours per week corresponds to $48,360, $96,720, $145,080, or $193,440 per year. These are calculated scenarios, not observed savings." width="900" height="550">
+    <img class="csi-chart-dark csi-wide-chart" src="assets/capacity-scenarios-dark.svg" alt="At $186 per hour and 52 weeks, redirecting 5, 10, 15, or 20 analyst hours per week corresponds to $48,360, $96,720, $145,080, or $193,440 per year. These are calculated scenarios, not observed savings." width="900" height="550">
+  </div>
+  <figcaption id="csi-capacity-caption"><span class="csi-scroll-hint">Swipe horizontally to explore the chart. </span>Figure 2. Sensitivity of the business-case estimate to hours redirected. The highlighted point uses slide 10's assumption; the other points are calculated scenarios. This is gross capacity value before implementation and operating costs. <a href="assets/capacity-scenarios-light.svg">Open full-size figure ↗</a></figcaption>
+</figure>
+```
+
+Holding the hourly cost fixed, the estimate depends directly on how much time is actually recovered. At five hours per week, the same calculation yields **$48,360** annually; at fifteen hours, **$145,080**. Each additional hour redirected per week corresponds to **$9,672 per year** under these assumptions. The calculation values time available for other research; it does not imply a reduction in payroll or prove that the client realized those savings.
+
+The report also described **approximately two hours for a multi-country analytical run** and a **three-week-to-one-day research turnaround**.[^impact] Those statements describe different scopes, so they should not be combined into a single speedup ratio. Runtime addresses processing; turnaround includes the broader research cycle. A practical follow-up would measure collection, exception handling, analyst review, and publication separately across repeated refreshes.
+
+The business implication is concrete: automation creates value when the recovered time improves thesis development and review. The cost model makes that proposition testable without treating a presentation estimate as a measured investment outcome.
+
+## Validation and interpretation
+
+The final report characterized the results as **pilot-scale and directionally assessed**. The engineering work included checks on data coverage, score consistency, evidence provenance, and sensitivity to modeling assumptions. Inter-rater reliability testing addressed consistency in subjective assessments.
+
+These checks answer different questions. Complete coverage does not guarantee strong evidence, and agreement between assessments does not establish predictive accuracy. Similarly, exposure to automation should not be interpreted as a causal estimate of realized job losses.
+
+The central research lesson was that a framework needs to make uncertainty visible. A country comparison becomes more useful when an analyst can understand its drivers, trace the evidence, and identify what would change the conclusion.
+
+## Public project notes
+
+This case study includes selected qualitative results and business-case assumptions from the June 2026 final review, redrawn for the website. Proprietary scoring rules, composite scores, trading recommendations, and the full codebase remain omitted. The short code excerpt is limited to a generic coverage check. Presentation findings, calculated scenarios, and interpretation are identified separately.
+
+**Tools and methods:** Python, PostgreSQL, structured data collection, AI-assisted research, comparative analysis, sensitivity analysis, and inter-rater reliability assessment.
+
+[Explore business projects](../../business-projects.qmd) · [View my resume](../../resume.qmd)
+
+
+[^pilot]: *Chessboard Sovereign Index — Capstone Final Review*, June 2026, slide 9, “Results & Validation.” The slide describes a pilot-scale, qualitative assessment. Its categories are reproduced here; the accompanying analysis interprets them. The illustrative dashboard values on slide 8 are not treated as measured results.
+
+[^impact]: *Chessboard Sovereign Index — Capstone Final Review*, June 2026, slide 10, “Business Impact.” Cost and timing figures are reported presentation assumptions and claims. The sensitivity scenarios and 52-week annualization shown here are calculations for this case study.
+
+[^coverage]: Compute Infrastructure workstream, `cii/cii_verify.py`, `check_scores_populated`. Three lines from the country-coverage check; database query and infrastructure configuration omitted. The excerpt is shown for explanation and is not executed by this page.

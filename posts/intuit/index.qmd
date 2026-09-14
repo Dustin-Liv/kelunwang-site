@@ -1,6 +1,6 @@
 ---
-title: "Modeling QuickBooks Upgrade Response at Intuit"
-subtitle: "Choosing whom to mail in a wave-2 upsell campaign"
+title: "Make the next mailing count"
+subtitle: "Intuit QuickBooks · Upgrade response and mailing economics"
 author: "Kelun Wang"
 categories: [Customer Analytics, Machine Learning, Profit Optimization]
 date: "2026-04-19"
@@ -9,6 +9,9 @@ execute:
   echo: false
   warning: false
   message: false
+format:
+  html:
+    css: ../../files/analytics-case.css
 ---
 
 ## Business Context
@@ -17,7 +20,7 @@ This case focuses on Intuit's effort to promote an upgrade to QuickBooks 3.0. Th
 
 The objective was not to maximize response rate in the abstract. It was to decide which non-responders from wave 1 were still worth contacting in wave 2 once direct-mail cost and contribution margin were taken into account.
 
-That makes the case a classic example of targeted lifecycle marketing: use customer history to decide where incremental outreach is likely to pay off.
+That makes the case a classic example of targeted lifecycle marketing: use customer history to decide where another mailing is expected to pay off under the case assumptions.
 
 ## The Decision Problem
 
@@ -53,7 +56,7 @@ I also added several engineered features to make the models more expressive, inc
 
 That feature engineering step helped translate raw customer history into signals that are more useful for marketing response modeling.
 
-One simple exploratory result from the notebook was especially revealing: ZIP-code buckets had highly uneven response behavior. In the sample, the top ZIP bin was a dramatic outlier, which suggests there was real geographic structure in upgrade propensity rather than pure noise.
+One simple exploratory result from the notebook was especially revealing: ZIP-code buckets had highly uneven response behavior. In the sample, the top ZIP bin was a dramatic outlier, which makes geography worth checking. Bucket-level differences are descriptive; sample size and validation matter before treating them as a stable targeting signal.
 
 ![Response rate by ZIP-code bucket highlights that upgrade demand is not evenly distributed across the customer base.](assets/intuit_zip_response.png)
 
@@ -68,6 +71,8 @@ I compared three approaches on the test set:
 This comparison mattered because I did not want to assume that the most interpretable model would also be the most profitable. In targeting problems, a model with slightly better ranking quality can generate significantly different campaign economics.
 
 The feature engineering and model fitting stage looked roughly like this:
+
+::: {.analysis-code}
 
 ```python
 intuit = intuit.with_columns(
@@ -87,6 +92,8 @@ mlp_model = rsm.model.mlp(
 )
 ```
 
+:::
+
 ## Key Assumptions
 
 The notebook used the following campaign assumptions:
@@ -105,7 +112,7 @@ The model comparison showed a useful pattern:
 - the `MLP` had slightly lower AUC at about `0.743`
 - but the `MLP` generated the highest expected test profit
 
-That result is a good reminder that the "best" model depends on the business objective. If the goal had been pure discrimination, I might have preferred the logistic models. But because the campaign decision depends on profit at a chosen targeting depth, the `MLP` became the operational winner.
+That result is a good reminder that the "best" model depends on the business objective. If the goal had been pure discrimination, I might have preferred the logistic models. But because the campaign decision depends on profit at a chosen targeting depth, the `MLP` became the leading candidate under the projection assumptions. Expected profit computed from each model’s own probabilities can favor an overconfident model; it is not an observed profit comparison.
 
 In the test sample, the best rule was:
 
@@ -117,7 +124,7 @@ In the test sample, the best rule was:
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
 
-| Model | Test AUC | Selected Customers | Expected Population Profit |
+| Model | Test AUC | Selected Customers | Expected Population Profit (USD) |
 |---|---:|---:|---:|
 | Baseline Logistic | 0.754 | 6,188 | 312,086 |
 | Feature Logistic | 0.754 | 6,212 | 311,855 |
@@ -159,7 +166,7 @@ One particularly useful business signal was that customers with stronger purchas
 
 What I find most interesting in this case is the tradeoff between interpretability and deployment performance.
 
-The feature-engineered logistic regression remained attractive because it was easier to explain, and its AUC was marginally better. But for operational targeting, the `MLP` produced the highest expected profit, which made it the better execution model in this specific setting.
+The feature-engineered logistic regression remained attractive because it was easier to explain, and its AUC was marginally better. But for operational targeting, the `MLP` produced the highest expected profit, which made it a candidate for a prospective mailing test in this setting.
 
 If I were presenting this to a CRM or growth team, I would frame the recommendation like this:
 
@@ -182,9 +189,11 @@ It also fits well with the rest of my work because it extends a theme I care abo
 
 ## Scope and Interpretation
 
-The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. A future rollout would need to validate these assumptions against current customer behavior.
+The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. The 0.047 cutoff applies to the unadjusted wave-1 score: 1.41 / (60 × 0.50). There is no untreated group here to identify incremental response caused by the second mailing. A future rollout would need to check calibration, the response adjustment, and observed contribution against a randomized control.
 
 ## Technical Notes
 
 - Tools: `Python`, `Polars`, `pyrsm`
 - Methods: logistic regression, feature engineering, neural networks, threshold-based targeting, profit scaling
+
+[Explore data analysis projects](../../data-analysis.qmd)

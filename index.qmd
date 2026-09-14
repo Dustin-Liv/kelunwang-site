@@ -17,10 +17,11 @@ format:
 <div class="intro-context">
 <p class="intro-context-lede">Finance taught me to ask where value comes from. <span>Analytics lets me test the answer.</span></p>
 <p>I care about the bridge between a technically correct model and a useful decision: define the action first, choose a method that fits the evidence, and communicate the tradeoffs clearly.</p>
-<p>Outside the notebook, I am turning coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
+<p>Outside the notebook, I build independent tools and develop research and strategy projects, connecting coursework with practical business questions.</p>
 </div>
 <div class="text-links">
-<a href="portfolio.html">Explore selected work <span aria-hidden="true">↗</span></a>
+<a href="data-analysis.html">Data analysis projects <span aria-hidden="true">↗</span></a>
+<a href="business-projects.html">Business projects <span aria-hidden="true">↗</span></a>
 <a href="files/Kelun_Wang_Resume.pdf" target="_blank">Open resume <span aria-hidden="true">↗</span></a>
 </div>
 </div>

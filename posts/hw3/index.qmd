@@ -1,6 +1,6 @@
 ---
-title: "Poisson Regression and Maximum Likelihood Estimation"
-subtitle: "A case study of Blueprinty's software and patent awards"
+title: "Look beyond the patent count"
+subtitle: "Blueprinty · Poisson regression and adjusted customer associations"
 author: "Kelun Wang"
 date: "2026-05-13"
 description: "Estimating whether Blueprinty's patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression."
@@ -445,6 +445,8 @@ coef_table |>
 
 The hand-coded MLE and `glm()` estimates match closely. The small differences are numerical rather than substantive. I asked `optim()` for the Hessian, and for the standard errors I evaluated the Poisson log-likelihood Hessian at the MLE directly; that is more stable here because the age and age-squared columns live on very different scales.
 
+The intervals here use the Poisson model’s variance assumption and independent firms. Overdispersion would call for robust standard errors or an alternative count model before relying on their precision.
+
 The customer coefficient is positive: `r fmt_num(beta_hat["iscustomer"], 3)`. In a Poisson regression, coefficients are on the log expected-count scale. Exponentiating the customer coefficient gives `r fmt_num(exp(beta_hat["iscustomer"]), 3)`, meaning the model predicts roughly `r percent(exp(beta_hat["iscustomer"]) - 1, accuracy = 0.1)` more patents for Blueprinty customers than otherwise similar non-customers, holding age and region fixed.
 
 The age pattern is also sensible. The coefficient on age is positive and the coefficient on age squared is negative, which implies expected patent counts rise with age at first but eventually flatten or decline. Region effects are modest in this specification, but including them matters because customer status is not regionally balanced.
@@ -471,7 +473,7 @@ ggplot(coef_plot_data, aes(x = rate_ratio, y = term)) +
 
 The plot shows the regression in the scale a business reader can interpret. The vertical line at 1 means "no multiplicative change." The Blueprinty customer estimate sits clearly to the right of that line, while the regional coefficients are much closer to 1.
 
-## The Effect of Blueprinty's Software
+## Translating the Customer Association
 
 Because the Poisson regression is multiplicative, the customer coefficient is not directly an "additional patents" number. To make the result more business-readable, I use two counterfactual prediction datasets:
 
@@ -535,7 +537,7 @@ tibble(effect = firm_effects) |>
   )
 ```
 
-The model estimates that Blueprinty customer status is associated with an average increase of about `r fmt_num(average_effect)` patents over five years, holding each firm's age and region fixed. That is a meaningful business result: it supports the marketing team's claim that Blueprinty users are more successful in receiving patent awards.
+The model estimates that Blueprinty customer status is associated with an average increase of about `r fmt_num(average_effect)` patents over five years, holding each firm's age and region fixed. This is an adjusted association that can inform further research. It does not establish that using the software causes additional patent awards.
 
 ```{r}
 #| label: management-summary
@@ -562,3 +564,5 @@ management_summary |>
 ```
 
 The careful wording is important. This analysis is evidence consistent with Blueprinty's claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.
+
+[Explore data analysis projects](../../data-analysis.qmd)

@@ -1,0 +1,36 @@
+{
+  "source": "Kelun Wang & Team, 2021 Bain Cup, slide 4",
+  "units": "RMB billions; approximate values transcribed from the slide",
+  "years": [
+    "2015",
+    "2018",
+    "2019",
+    "2020",
+    "2021E",
+    "2023E"
+  ],
+  "market": [
+    750,
+    950,
+    1050,
+    1000,
+    1150,
+    1500
+  ],
+  "fruit_lab_cities": [
+    "Shanghai",
+    "Beijing",
+    "Shenzhen",
+    "Guangzhou",
+    "Nanjing",
+    "Hangzhou",
+    "Wuhan"
+  ],
+  "city_exclusive_cities": [
+    "Changsha",
+    "Sanya",
+    "Chongqing"
+  ],
+  "planned_fruit_labs_before_2024": 10,
+  "planned_city_exclusive_stores_before_2024": 8
+}

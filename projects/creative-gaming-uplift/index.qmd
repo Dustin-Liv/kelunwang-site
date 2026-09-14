@@ -1,10 +1,13 @@
 ---
-title: "Who Should See the Ad? Uplift Modeling at Creative Gaming"
-subtitle: "A causal targeting case for the Zalon campaign"
+title: "Who should see the ad?"
+subtitle: "Creative Gaming · Uplift modeling for the Zalon campaign"
 author: "Kelun Wang"
 categories: [Causal Inference, Marketing Analytics, Decision Modeling]
 date: "2026-04-19"
 description: "A marketing analytics case study that uses treatment-control data to rank persuadable users, compare uplift against propensity targeting, and turn model scores into campaign profit."
+format:
+  html:
+    css: ../../files/analytics-case.css
 ---
 
 Creative Gaming was one of the most useful cases in my MSBA coursework because it forced me to answer a better question than the usual "who is likely to buy?" In this campaign, the real goal was to figure out **who is likely to buy because of the ad**.
@@ -21,7 +24,7 @@ The assignment provided a rare and valuable structure:
 - a `30,000`-user randomized ad group that **did** receive an ad
 - a broader `150,000`-user treatment file, from which `120,000` users remained as the deployable audience after holding out a random `30,000`
 
-That design made causal targeting possible. Instead of guessing treatment effect from observational data, I could compare outcomes across treated and untreated users and learn which player profiles were genuinely persuadable.
+That design made causal targeting possible. Instead of guessing treatment effect from observational data, I could compare outcomes across treated and untreated users and estimate which player profiles showed higher incremental response.
 
 ## What I Wanted The Model To Do
 
@@ -34,15 +37,21 @@ I framed the project around a ranking problem:
 
 In code, the core scoring rule was simple:
 
+::: {.analysis-code}
+
 ```python
 test_pd["uplift_score"] = (
     test_pd["pred_treatment"] - test_pd["pred_control"]
 )
 ```
 
+:::
+
 That one subtraction is the heart of the case. It turns a standard response model into a decision tool for ad allocation.
 
 To estimate those two counterfactual probabilities, I trained separate response models on treated and untreated users and scored the holdout sample with both:
+
+::: {.analysis-code}
 
 ```python
 clf_treatment = rsm.model.logistic(
@@ -60,15 +69,21 @@ clf_control = rsm.model.logistic(
 )
 ```
 
+:::
+
 ## The Experiment Inside The Data
 
 To create an RCT-style modeling sample, I stacked the organic control users and randomized ad users into one dataset and carried a binary `ad` flag through the workflow.
+
+::: {.analysis-code}
 
 ```python
 cg_ad_random = cg_ad_random.with_columns(pl.lit(1).alias("ad"))
 cg_organic_control = cg_organic_control.with_columns(pl.lit(0).alias("ad"))
 cg_rct_stacked = pl.concat([cg_organic_control, cg_ad_random], how="vertical")
 ```
+
+:::
 
 I then created a stratified train/test split so that treatment status and conversion rates stayed balanced across the modeling pipeline. That step matters more than it looks. If the split distorts treatment/control balance, uplift estimates become noisy very quickly.
 
@@ -81,20 +96,22 @@ The teal line is the better causal alternative: rank users by the difference bet
 
 ![Cumulative incremental uplift rises faster under uplift-based ranking than under plain propensity ranking, especially in the most valuable part of the customer list.](assets/cg_lr_uplift_vs_propensity.png)
 
-What I like about this chart is that it shows the business mistake very clearly. The propensity model still finds responsive users, but the uplift model does a better job concentrating truly persuadable users near the top of the list. That is exactly where paid acquisition and CRM teams make money.
+What I like about this chart is that it shows the business mistake very clearly. The propensity model still finds responsive users, but the uplift model does a better job concentrating users with higher estimated incremental response near the top of the list. That is exactly where paid acquisition and CRM teams make money.
 
-At a fixed rollout depth of `25%` of the `120,000`-user deployment population, the notebook estimated:
+At a fixed rollout depth of **25% of 120,000 users**, I use the same population scaling and advertising-cost deduction as the notebook’s later optimization section:
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
 
 | Model family | Ranking rule | Targeted share | Customers targeted | Net incremental profit |
 |---|---|---:|---:|---:|
-| Logistic Regression | Propensity | 25% | 30,000 | $19,266 |
-| Logistic Regression | Uplift | 25% | 30,000 | $22,727 |
+| Logistic Regression | Propensity | 25% | 30,000 | $32,065 |
+| Logistic Regression | Uplift | 25% | 30,000 | $45,908 |
 
 :::
 
-So even before tuning the optimal cutoff, uplift modeling generated about **$3,461** more incremental profit than the comparable propensity rule.
+So even before tuning the optimal cutoff, uplift modeling generated about **$13,842** more projected net incremental profit than the comparable propensity rule.
+
+The original fixed-depth calculation scaled the cumulative holdout response count by `30,000 / 9,000` and did not subtract advertising cost. That count already represents only the top quarter of the holdout, so the consistent rollout calculation is `incremental_resp × (120,000 / 9,000) × 14.99 − 30,000 × 1.50`. The corrected figures above now agree with the later profit curve at 25% targeting.
 
 ## The More Important Question Was "How Deep Should We Go?"
 
@@ -140,6 +157,8 @@ I also reviewed non-linear models in the notebook, especially XGBoost. The XGBoo
 
 For the tree-based version, the core idea stayed the same even though the model class changed: estimate treatment and control response separately, then rank players by the gap.
 
+::: {.analysis-code}
+
 ```python
 tab_uplift_xgb = rsm.model.uplift_tab(
     test_df_xgb,
@@ -151,6 +170,8 @@ tab_uplift_xgb = rsm.model.uplift_tab(
     qnt=20,
 )
 ```
+
+:::
 
 ![The XGBoost uplift ranking keeps incremental lift high deeper into the file, which is why its optimal campaign size ends up larger than the logistic uplift solution.](assets/cg_xgb_uplift_curve.png)
 
@@ -200,9 +221,11 @@ It is one of the clearest examples in my coursework of using analytics to answer
 
 ## Scope and Interpretation
 
-This is an analytics case study. Profit figures are estimates under the case’s audience, revenue, and advertising-cost assumptions, rather than audited results from a live campaign. The comparison illustrates how causal targeting can change resource allocation; a production rollout would need prospective validation.
+This is an analytics case study. Profit figures are estimates under the case’s audience, revenue, and advertising-cost assumptions, rather than audited results from a live campaign. The comparison illustrates how causal targeting can change resource allocation; the winning model and targeting depth were selected using the same holdout profit curves, so their maxima can be optimistic. A fresh randomized campaign would be needed to evaluate the selected policy without this selection bias.
 
 ## Technical Footnote
 
 - Tools: `Python`, `Polars`, `pyrsm`, `plotnine`, `scikit-learn`
 - Methods: uplift modeling, treatment/control scoring, cumulative profit optimization, model comparison
+
+[Explore data analysis projects](../../data-analysis.qmd)

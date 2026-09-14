@@ -1,0 +1,2 @@
+/* A direct project identifier sits below each narrative article title. */
+.quarto-title-block .quarto-title .subtitle { font-family: var(--sans); font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.55; font-weight: 400; color: var(--muted); margin-top: .9rem; }

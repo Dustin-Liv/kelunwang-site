@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-05-26">
 <meta name="description" content="Estimating relative preferences for ten MSBA core classes using Best-Worst Scaling, MNL maximum likelihood, and a Metropolis-Hastings Bayesian model.">
 
-<title>MaxDiff Analysis of MSBA Class Preferences – Kelun Wang</title>
+<title>How students rank the MSBA core – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -110,6 +110,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -309,8 +310,12 @@ window.Quarto = {
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -367,8 +372,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">MaxDiff Analysis of MSBA Class Preferences</h1>
-<p class="subtitle lead">Counts, maximum likelihood, and Bayesian MNL estimates</p>
+<h1 class="title">How students rank the MSBA core</h1>
+<p class="subtitle lead">MaxDiff · Best–worst choice analysis of course preferences</p>
 </div>
 
 <div>
@@ -2024,7 +2029,7 @@ window.Quarto = {
 </section>
 <section id="from-maxdiff-data-to-mnl-choices" class="level2">
 <h2 class="anchored" data-anchor-id="from-maxdiff-data-to-mnl-choices">From MaxDiff Data to MNL Choices</h2>
-<p>For the MNL model, each task becomes two choice observations. First, the respondent chooses the best class from the four shown. If the shown set is ({a,b,c,d}), the probability of choosing class (b) as best is:</p>
+<p>I use a sequential best-then-worst MNL specification: each task becomes two conditional choices. This is a modeling assumption, distinct from a joint best–worst pair model. First, the respondent chooses the best class from the four shown. If the shown set is ({a,b,c,d}), the probability of choosing class (b) as best is:</p>
 <p><span class="math display">\[
 P(\text{best}=b) =
 \frac{\exp(\beta_b)}
@@ -2055,7 +2060,7 @@ P(\text{worst}=c \mid \text{best}=b) =
 <p><span class="math display">\[
 \hat{s}_j = \frac{\exp(\hat{\beta}_j)}{\sum_{k=1}^{10}\exp(\hat{\beta}_k)}
 \]</span></p>
-<p>These shares answer a simple hypothetical question: if all 10 classes appeared on one screen, what share of choices would each class receive?</p>
+<p>These are model-implied best-choice shares in a hypothetical set containing all 10 classes. They are not observed enrollment shares.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="izmylootsw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -3176,7 +3181,7 @@ P(\text{worst}=c \mid \text{best}=b) =
 </div>
 </div>
 </div>
-<p>The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.</p>
+<p>The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. These are model-conditional intervals from a single chain; an acceptance rate and visual trace are not sufficient evidence of convergence. Multiple chains, effective sample sizes, and respondent-level dependence checks would strengthen the uncertainty analysis. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.</p>
 </section>
 <section id="comparing-the-three-methods" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-the-three-methods">Comparing the Three Methods</h2>
@@ -3782,6 +3787,7 @@ P(\text{worst}=c \mid \text{best}=b) =
 <p>Substantively, the survey suggests that students have clearer enthusiasm for the top analytics and systems-oriented classes than for the lower-ranked required classes. I would be careful not to overstate the exact middle ranking, because the uncertainty bands overlap for several options.</p>
 <p>For a non-technical audience, I would show the counts result first because it is intuitive: how often did each class win versus lose when shown? For a formal report, I would use the MLE MNL estimates because they match the structure of the MaxDiff task. For planning simulations or future model extensions, I would prefer the Bayesian version because posterior draws make uncertainty on any quantity easier to summarize.</p>
 <p>The biggest caveat is external validity. These results come from a self-selected sample of MSBA students, and preferences may depend on students’ prior work experience, current quarter, instructors, and how the course names were presented. If I had more time, I would estimate individual-level preferences or segment students by background to see whether the overall ranking hides different taste groups.</p>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

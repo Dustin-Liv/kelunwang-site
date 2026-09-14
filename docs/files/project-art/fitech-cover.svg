@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+<title>FiTech product design and campaign allocation</title>
+<g transform="translate(83 140) rotate(-12)"><rect width="325" height="205" rx="22" fill="#e7ddc4" stroke="#bdac8c" stroke-width="3"/><rect x="31" y="42" width="52" height="42" rx="8" fill="#cdb989"/><path d="M31 132h154m-154 28h94" stroke="#a79b84" stroke-width="6" stroke-linecap="round"/><circle cx="255" cy="54" r="16" fill="#c8bca2"/></g>
+<g transform="translate(421 200) rotate(3)"><rect width="345" height="218" rx="22" fill="#d8e5df" stroke="#9ab5a6" stroke-width="3"/><rect x="31" y="42" width="52" height="42" rx="8" fill="#afc9b7"/><path d="M31 143h164m-164 29h100" stroke="#91ae9e" stroke-width="6" stroke-linecap="round"/><circle cx="276" cy="54" r="16" fill="#a1baa9"/></g>
+<g transform="translate(841 114) rotate(11)"><rect width="256" height="325" rx="15" fill="#eee9df" stroke="#beb8aa" stroke-width="3"/><path d="M27 53h158M27 104h196M27 157h196M27 210h196M27 263h196M171 78v208" stroke="#bbb5a8" stroke-width="3"/><path d="M188 129h23m-23 53h23m-23 53h23" stroke="#95ad9e" stroke-width="5"/></g>
+<path d="M267 428v86h677v-38m-382-50v88" stroke="#b3c1be" stroke-width="4" stroke-dasharray="7 12"/>
+<g fill="#a6bfc2"><circle cx="267" cy="514" r="11"/><circle cx="562" cy="514" r="11"/><circle cx="944" cy="514" r="11"/></g>
+<g font-family="monospace" font-size="22" fill="#91998e"><text x="222" y="565">RESPONSE</text><text x="532" y="565">VALUE</text><text x="886" y="565">ALLOCATION</text></g></svg>

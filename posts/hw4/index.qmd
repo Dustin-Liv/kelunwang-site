@@ -1,6 +1,6 @@
 ---
-title: "MaxDiff Analysis of MSBA Class Preferences"
-subtitle: "Counts, maximum likelihood, and Bayesian MNL estimates"
+title: "How students rank the MSBA core"
+subtitle: "MaxDiff · Best–worst choice analysis of course preferences"
 author: "Kelun Wang"
 date: "2026-05-26"
 description: "Estimating relative preferences for ten MSBA core classes using Best-Worst Scaling, MNL maximum likelihood, and a Metropolis-Hastings Bayesian model."
@@ -400,7 +400,7 @@ The counts method ranks `r top_counts` highest and `r bottom_counts` lowest. The
 
 ## From MaxDiff Data to MNL Choices
 
-For the MNL model, each task becomes two choice observations. First, the respondent chooses the best class from the four shown. If the shown set is \(\{a,b,c,d\}\), the probability of choosing class \(b\) as best is:
+I use a sequential best-then-worst MNL specification: each task becomes two conditional choices. This is a modeling assumption, distinct from a joint best–worst pair model. First, the respondent chooses the best class from the four shown. If the shown set is \(\{a,b,c,d\}\), the probability of choosing class \(b\) as best is:
 
 $$
 P(\text{best}=b) =
@@ -439,7 +439,7 @@ $$
 \hat{s}_j = \frac{\exp(\hat{\beta}_j)}{\sum_{k=1}^{10}\exp(\hat{\beta}_k)}
 $$
 
-These shares answer a simple hypothetical question: if all 10 classes appeared on one screen, what share of choices would each class receive?
+These are model-implied best-choice shares in a hypothetical set containing all 10 classes. They are not observed enrollment shares.
 
 ```{r}
 #| label: mle-table
@@ -573,7 +573,7 @@ ggplot(
   )
 ```
 
-The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.
+The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. These are model-conditional intervals from a single chain; an acceptance rate and visual trace are not sufficient evidence of convergence. Multiple chains, effective sample sizes, and respondent-level dependence checks would strengthen the uncertainty analysis. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.
 
 ## Comparing the Three Methods
 
@@ -658,3 +658,5 @@ Substantively, the survey suggests that students have clearer enthusiasm for the
 For a non-technical audience, I would show the counts result first because it is intuitive: how often did each class win versus lose when shown? For a formal report, I would use the MLE MNL estimates because they match the structure of the MaxDiff task. For planning simulations or future model extensions, I would prefer the Bayesian version because posterior draws make uncertainty on any quantity easier to summarize.
 
 The biggest caveat is external validity. These results come from a self-selected sample of MSBA students, and preferences may depend on students' prior work experience, current quarter, instructors, and how the course names were presented. If I had more time, I would estimate individual-level preferences or segment students by background to see whether the overall ranking hides different taste groups.
+
+[Explore data analysis projects](../../data-analysis.qmd)

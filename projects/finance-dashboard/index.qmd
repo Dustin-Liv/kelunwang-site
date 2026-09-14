@@ -1,0 +1,192 @@
+---
+title: "Build a clearer financial picture"
+subtitle: "Kellen Finance Dashboard · An independent application by Kelun Wang"
+author: "Kelun Wang"
+date: "2026-06-03"
+date-format: "MMMM YYYY"
+categories: [Personal Project, Financial Analytics, Software Engineering]
+description: "An independent finance application connecting account data, spending analysis, investment holdings, and a traceable Git workflow."
+image: ../../files/project-art/finance-cover.svg
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    css: [../../files/analytics-case.css, finance-case.css]
+---
+
+```{=html}
+<div class="analysis-hero">
+<div class="analysis-hero-art"><img src="../../files/project-art/finance-cover.svg" alt="Connected account card, dashboard, and mobile view — conceptual project illustration" width="1200" height="700"></div>
+<div class="analysis-facts" aria-label="Project at a glance"><div><span>Project</span><strong>Independent personal application</strong></div><div><span>Implementation</span><strong>Next.js · React · TypeScript</strong></div><div><span>Evolution</span><strong>v0.1.0 + a separate feature branch</strong></div></div>
+</div>
+```
+
+A bank statement answers what happened in one account. Managing money across checking, savings, credit cards, and brokerage accounts requires a different view: **what is available, what is owed, where spending is accumulating, and which records explain the total?**
+
+I built Kellen Finance as an independent application around those questions. The work combines financial definitions, data integration, interface design, and local operations. A useful dashboard needs more than attractive charts: the same purchase should not become a second expense when I pay the credit card, and a balance should remain distinguishable from the transactions that moved it.
+
+## Start with the decisions
+
+The design centers on three jobs. First, establish a position across the accounts loaded into the application. Second, understand spending and cash movement over time. Third, move from a summary back to the transactions that need attention.
+
+This led to a deliberate separation of **balances, flows, and classifications**. Bank cash, investment value, and card debt have different meanings. A brokerage valuation is not immediately spendable bank cash. Transfers move money between accounts; they should not automatically increase consumption. A merchant total is useful only if I can inspect the underlying activity.
+
+```{=html}
+<figure class="analysis-figure finance-screen">
+<a href="assets/dashboard-overview.png"><img src="assets/dashboard-overview.png" alt="Real dashboard with synthetic data: bank cash, brokerage value, card debt, net position, monthly money flow, and balance snapshot trends." width="2160" height="1575" loading="lazy"></a>
+<figcaption>Figure 1. The actual feature-branch interface running with entirely fictional accounts, balances, and transactions. The displayed values demonstrate the workflow; they are not my finances or measured project outcomes. Click to enlarge.</figcaption>
+</figure>
+```
+
+The overview brings those questions together. Its net-position calculation combines cash and investment assets, then subtracts card balances. That is a view of the loaded accounts, not a complete household balance sheet or a liquidity forecast. The monthly summaries use the **latest month present in the transaction data**; an incomplete month remains incomplete.
+
+## Make each screen earn its place
+
+The feature branch has seven views. Each adds a different level of detail to the same underlying dataset.
+
+::: {.analysis-table}
+
+| View | Information displayed | Decision it supports |
+|:--|:--|:--|
+| Overview | Account totals, spending, money flow, balance trends | Identify which part of the financial picture needs attention |
+| Bank Accounts | Cash balances, inflows, expenses, card payments, fees | Separate operating cash movement from consumption |
+| Credit Cards | Balances, purchases, refunds, categories, activity | Review obligations and spending across cards |
+| Brokerage | Holdings, quantities, prices, values, asset mix, snapshots | Inspect investment exposure and account composition |
+| Transactions | Multi-select filters, search, source and classification detail | Investigate an amount instead of trusting a summary blindly |
+| Insights | Merchant rankings, category totals, large transactions, recurring candidates | Find spending patterns worth reviewing |
+| Manual Edit | Selected exclusions and saved monthly allocation totals | Keep a personal analytical view of shared expenses |
+
+:::
+
+The manual workflow saves a selection layer separately from imported transactions. It changes the analytical view without rewriting the source purchase. This distinction matters: excluding a shared expense from a personal summary does not change the amount legally owed to a card issuer.
+
+```{=html}
+<figure class="analysis-figure finance-screen">
+<a href="assets/dashboard-transactions.png"><img src="assets/dashboard-transactions.png" alt="Actual Transactions screen with fictional records, multi-select account and month filters, summary totals, and an inspected transaction's source." width="2160" height="1575" loading="lazy"></a>
+<figcaption>Figure 2. Summary-to-record inspection: account, month, and transaction-type filters narrow the list; selecting a row exposes its source and interpretation. All records are synthetic.</figcaption>
+</figure>
+```
+
+The product logic is to reduce the distance between a question and its evidence. A category total can prompt a merchant review; a surprising amount can prompt a source check. Multi-select filters make cross-account comparisons possible without repeatedly changing one dropdown at a time.
+
+## Build one model for several sources
+
+The application accepts supported CSV and PDF statement formats and includes a Plaid connection path. These inputs do not arrive in a common shape. Headers, debit signs, account names, posting dates, and categories vary.
+
+A normalization layer translates them into shared TypeScript types such as `Account`, `Transaction`, `InvestmentHolding`, and `BalanceHistoryPoint`. Transactions retain their source, account, date, amount, category, and transfer flag. Server routes handle import and synchronization; the local cache holds normalized records. The browser then prepares filtered analytics for React pages.
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" tabindex="0" role="region" aria-label="Application architecture; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/architecture-light.svg" alt="Plaid, CSV and PDF inputs pass through shared types, local JSON persistence, TypeScript analytics, and React screens." width="1000" height="580" loading="lazy">
+<img class="analysis-dark" src="assets/architecture-dark.svg" alt="Plaid, CSV and PDF inputs pass through shared types, local JSON persistence, TypeScript analytics, and React screens." width="1000" height="580" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 3. Architecture redrawn from the implementation. Source parsing, financial calculations, formatting, and rendering have distinct responsibilities.</figcaption>
+</figure>
+```
+
+### Overlapping imports need an explicit rule
+
+File hashes detect unchanged statement imports. Transaction matching checks identifiers and uses amount, date, account, and description heuristics to recognize overlap. When sources overlap, the following function establishes the preference order:[^normalization]
+
+::: {.analysis-code}
+
+```typescript
+export function getTransactionSourcePriority(transaction: Transaction) {
+  if (isPlaidTransaction(transaction)) {
+    return 3;
+  }
+  if (transaction.sourceFile.toLowerCase().endsWith(".csv")) {
+    return 2;
+  }
+  return 1;
+}
+```
+
+:::
+
+The order is **Plaid, then CSV, then other parsed sources**. It gives merging a consistent rule when the same activity arrives through multiple paths. It is not proof that the preferred record is correct: same-amount purchases near one another can be legitimate separate transactions. That makes inspectable sources and reconciliation checks as important as deduplication itself.
+
+### Define spending before drawing a chart
+
+The spending series starts with this short filter:[^analytics]
+
+::: {.analysis-code}
+
+```typescript
+const spendTransactions = transactions.filter(
+  (transaction) => getTransactionType(transaction) === "expense",
+);
+```
+
+:::
+
+The classifier distinguishes expenses from card payments, internal transfers, refunds, fees, and other transaction types. For a simple illustration, a **$120 card purchase followed by a $120 bank payment** creates two outgoing records across the accounts. Adding negative amounts would report $240; the expense filter keeps the purchase at $120 and treats the repayment separately. Fees have their own summaries, so “spending” here is not every possible economic cost.
+
+This is the connection between business reasoning and implementation: a financial definition becomes a reusable rule. The same analytical functions supply category totals, merchant rankings, and time-series views, reducing the risk of different pages inventing different definitions.
+
+### Preserve history as observations arrive
+
+Plaid synchronization processes added, modified, and removed transactions. The later branch also stores account balance snapshots and investment holdings. This enables a history of observed positions rather than reconstructing historical wealth from today's balance.
+
+```{=html}
+<figure class="analysis-figure finance-screen">
+<a href="assets/dashboard-brokerage.png"><img src="assets/dashboard-brokerage.png" alt="Brokerage screen with fictional investment holdings, allocation summaries, and saved balance history." width="2160" height="1575" loading="lazy"></a>
+<figcaption>Figure 4. The investment view extends account aggregation into holdings and exposure. Funds, quantities, prices, and history in this screenshot are fictional demonstration data.</figcaption>
+</figure>
+```
+
+Holdings availability depends on the connected institution and permitted data access. Prices and balances reflect the supplied observations; this is not a live market-data terminal. A change in the balance trend can include deposits and withdrawals as well as market movement, so it should not be labeled investment return.
+
+## Evolve the product without losing the baseline
+
+The repository records a small, concrete development history. There is **one tagged release, `v0.1.0`**. Later work sits on `ui-filters-and-merchant-logos`; it is not a second released version.[^history]
+
+::: {.finance-history}
+
+### May 28 · Application foundation
+
+`b80f863` establishes the Create Next App scaffold. This is the starting point of the repository, not evidence of a finished finance product.
+
+### June 2 · Stable baseline
+
+`a79b0d3` introduces the working dashboard, ingestion routes, shared financial model, local cache, Plaid synchronization, and architecture notes. Both `main` and the `v0.1.0` tag point to this checkpoint.
+
+### June 3 · Broader inspection and control
+
+`329ccda` adds multi-select filters and merchant identity cues, alongside brokerage holdings, balance-history views, and saved manual selections. It also narrows bank-fee aggregation to the relevant cash transactions and month, keeping that summary consistent with its scope.
+
+### June 3 · Repository cleanup
+
+`986e667` removes an accidentally included duplicate source file. This is the feature-branch snapshot shown in the screenshots above; it remains separate from `main` in the reviewed repository.
+
+:::
+
+The branch preserves a stable reference while the application expands. Commit hashes identify exactly which implementation a screenshot or issue refers to, and the tag gives the baseline a memorable name. The cache separately evolves from schema version 1 to version 2 to accommodate snapshots and holdings; that internal schema number is distinct from a product release.
+
+The repository includes scripts for smoke checks, linting, type checking, and builds, plus a dependency lockfile. These are tools for checking a checkpoint, not evidence of an automated release pipeline. The current build configuration skips TypeScript errors, so a successful build alone would not establish type correctness. Keeping explicit checks and documenting branch status are part of making an iteration reviewable.
+
+## What I would improve next
+
+This is a local personal tool with a focused scope. The next improvements follow from the decisions it needs to support:
+
+- **Reconciliation:** test duplicate matching and transaction classification against known statement totals, especially payments, refunds, and repeated same-amount purchases.
+- **Freshness:** distinguish the last transaction date from the last successful sync, and make partial-month coverage clearer.
+- **Scale:** move the JSON cache toward SQLite and query summaries on the server. The transaction view currently displays at most 200 matching rows while the application loads the broader dataset.
+- **Reliability:** add recoverable sync checkpoints and a repeatable validation gate before promoting feature work to the stable branch.
+
+Recurring-payment detection is currently a merchant-and-amount heuristic, not a billing forecast. Manual editing is a selected-exclusion workflow, not general category editing. Those boundaries help keep the interface's claims aligned with what the implementation can support.
+
+The strongest outcome of the project is the working connection between **a financial question, a data rule, and an inspectable interface**. It demonstrates how I approach an independent build: define what a number means, implement the path that produces it, and keep enough history to understand how the product changed.
+
+## Source and demonstration notes
+
+This article reviews the private `Dustin-Liv/kellen-finance` repository at `a79b0d3` (`main`, `v0.1.0`) and `986e667` (feature branch). Code excerpts are from that implementation, with whitespace normalized. The architecture diagram is explanatory; all screenshot data is synthetic. The demo was rendered from the actual application with its API responses intercepted, without connecting financial accounts or loading personal statements. No time savings, investment performance, or commercial adoption are claimed.
+
+[Demo fixture](assets/demo-data.json) · [Screenshot reproduction](../../scripts/finance/capture.py) · [Architecture figure code](../../scripts/finance/figures.py)
+
+[Explore business projects](../../business-projects.qmd)
+
+[^normalization]: `src/lib/finance.ts`, `getTransactionSourcePriority`; merging and file hashing in `src/lib/database.ts`, reviewed at `986e667`.
+[^analytics]: `src/lib/dashboard-analytics.ts`, `buildAnalytics` and `getTransactionType`. Page composition and filtering in `src/components/dashboard/pages.tsx` and `src/components/FinanceDashboard.tsx`.
+[^history]: Git commit graph, tag references, and diffs in `Dustin-Liv/kellen-finance`; dates shown in Pacific time. Repository architecture notes describe SQLite as future work, while the implemented cache remains JSON.

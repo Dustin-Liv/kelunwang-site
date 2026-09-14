@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-04-19">
 <meta name="description" content="A customer targeting case study that compares logistic regression and neural networks to optimize a wave-2 upgrade mailing for Intuit QuickBooks.">
 
-<title>Modeling QuickBooks Upgrade Response at Intuit – Kelun Wang</title>
+<title>Make the next mailing count – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -116,6 +116,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
+<link rel="stylesheet" href="../../files/analytics-case.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -315,8 +317,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -365,6 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#scaling-to-the-full-wave-2-population" id="toc-scaling-to-the-full-wave-2-population" class="nav-link" data-scroll-target="#scaling-to-the-full-wave-2-population">Scaling To The Full Wave-2 Population</a></li>
   <li><a href="#who-was-most-likely-to-upgrade" id="toc-who-was-most-likely-to-upgrade" class="nav-link" data-scroll-target="#who-was-most-likely-to-upgrade">Who Was Most Likely To Upgrade?</a></li>
   <li><a href="#my-interpretation" id="toc-my-interpretation" class="nav-link" data-scroll-target="#my-interpretation">My Interpretation</a></li>
+  <li><a href="#why-this-belongs-in-my-portfolio" id="toc-why-this-belongs-in-my-portfolio" class="nav-link" data-scroll-target="#why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</a></li>
   <li><a href="#scope-and-interpretation" id="toc-scope-and-interpretation" class="nav-link" data-scroll-target="#scope-and-interpretation">Scope and Interpretation</a></li>
   <li><a href="#technical-notes" id="toc-technical-notes" class="nav-link" data-scroll-target="#technical-notes">Technical Notes</a></li>
   </ul>
@@ -376,8 +383,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Modeling QuickBooks Upgrade Response at Intuit</h1>
-<p class="subtitle lead">Choosing whom to mail in a wave-2 upsell campaign</p>
+<h1 class="title">Make the next mailing count</h1>
+<p class="subtitle lead">Intuit QuickBooks · Upgrade response and mailing economics</p>
   <div class="quarto-categories">
     <div class="quarto-category">Customer Analytics</div>
     <div class="quarto-category">Machine Learning</div>
@@ -420,7 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="business-context">Business Context</h2>
 <p>This case focuses on Intuit’s effort to promote an upgrade to QuickBooks 3.0. The setting is historically old, but the analytics problem is still highly relevant: after a first mailing campaign, which small-business customers should receive a second mailing?</p>
 <p>The objective was not to maximize response rate in the abstract. It was to decide which non-responders from wave 1 were still worth contacting in wave 2 once direct-mail cost and contribution margin were taken into account.</p>
-<p>That makes the case a classic example of targeted lifecycle marketing: use customer history to decide where incremental outreach is likely to pay off.</p>
+<p>That makes the case a classic example of targeted lifecycle marketing: use customer history to decide where another mailing is expected to pay off under the case assumptions.</p>
 </section>
 <section id="the-decision-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-decision-problem">The Decision Problem</h2>
@@ -452,7 +459,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>a tax-product × prior-upgrade interaction</li>
 </ul>
 <p>That feature engineering step helped translate raw customer history into signals that are more useful for marketing response modeling.</p>
-<p>One simple exploratory result from the notebook was especially revealing: ZIP-code buckets had highly uneven response behavior. In the sample, the top ZIP bin was a dramatic outlier, which suggests there was real geographic structure in upgrade propensity rather than pure noise.</p>
+<p>One simple exploratory result from the notebook was especially revealing: ZIP-code buckets had highly uneven response behavior. In the sample, the top ZIP bin was a dramatic outlier, which makes geography worth checking. Bucket-level differences are descriptive; sample size and validation matter before treating them as a stable targeting signal.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="assets/intuit_zip_response.png" class="img-fluid figure-img"></p>
@@ -470,6 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>This comparison mattered because I did not want to assume that the most interpretable model would also be the most profitable. In targeting problems, a model with slightly better ranking quality can generate significantly different campaign economics.</p>
 <p>The feature engineering and model fitting stage looked roughly like this:</p>
+<div class="analysis-code">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>intuit <span class="op">=</span> intuit.with_columns(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    log_dollars<span class="op">=</span>pl.col(<span class="st">"dollars"</span>).log1p(),</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    log_numords<span class="op">=</span>pl.col(<span class="st">"numords"</span>).log1p(),</span>
@@ -485,6 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    evar<span class="op">=</span>model_features,</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    hidden_layer_sizes<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">8</span>),</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="key-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="key-assumptions">Key Assumptions</h2>
@@ -504,7 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>the <code>MLP</code> had slightly lower AUC at about <code>0.743</code></li>
 <li>but the <code>MLP</code> generated the highest expected test profit</li>
 </ul>
-<p>That result is a good reminder that the “best” model depends on the business objective. If the goal had been pure discrimination, I might have preferred the logistic models. But because the campaign decision depends on profit at a chosen targeting depth, the <code>MLP</code> became the operational winner.</p>
+<p>That result is a good reminder that the “best” model depends on the business objective. If the goal had been pure discrimination, I might have preferred the logistic models. But because the campaign decision depends on profit at a chosen targeting depth, the <code>MLP</code> became the leading candidate under the projection assumptions. Expected profit computed from each model’s own probabilities can favor an overconfident model; it is not an observed profit comparison.</p>
 <p>In the test sample, the best rule was:</p>
 <ul>
 <li>best model: <code>MLP</code></li>
@@ -515,12 +524,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <div class="table-responsive" role="region" tabindex="0" aria-label="Campaign comparison table">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Model</th>
 <th style="text-align: right;">Test AUC</th>
 <th style="text-align: right;">Selected Customers</th>
-<th style="text-align: right;">Expected Population Profit</th>
+<th style="text-align: right;">Expected Population Profit (USD)</th>
 </tr>
 </thead>
 <tbody>
@@ -585,7 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="my-interpretation" class="level2">
 <h2 class="anchored" data-anchor-id="my-interpretation">My Interpretation</h2>
 <p>What I find most interesting in this case is the tradeoff between interpretability and deployment performance.</p>
-<p>The feature-engineered logistic regression remained attractive because it was easier to explain, and its AUC was marginally better. But for operational targeting, the <code>MLP</code> produced the highest expected profit, which made it the better execution model in this specific setting.</p>
+<p>The feature-engineered logistic regression remained attractive because it was easier to explain, and its AUC was marginally better. But for operational targeting, the <code>MLP</code> produced the highest expected profit, which made it a candidate for a prospective mailing test in this setting.</p>
 <p>If I were presenting this to a CRM or growth team, I would frame the recommendation like this:</p>
 <ul>
 <li>use interpretable logistic models to understand the response drivers</li>
@@ -594,9 +609,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>That separation between “understanding” and “execution” is one of the most useful lessons in the project.</p>
 </section>
+<section id="why-this-belongs-in-my-portfolio" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</h2>
+<p>This case demonstrates several strengths I want my portfolio to show:</p>
+<ul>
+<li>translating campaign data into a targeting decision</li>
+<li>engineering features from customer purchase history</li>
+<li>comparing interpretable and non-linear models</li>
+<li>evaluating models using profit rather than only predictive accuracy</li>
+</ul>
+<p>It also fits well with the rest of my work because it extends a theme I care about: using analytics to make customer outreach more selective, more efficient, and more defensible.</p>
+</section>
 <section id="scope-and-interpretation" class="level2">
 <h2 class="anchored" data-anchor-id="scope-and-interpretation">Scope and Interpretation</h2>
-<p>The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. A future rollout would need to validate these assumptions against current customer behavior.</p>
+<p>The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. The 0.047 cutoff applies to the unadjusted wave-1 score: 1.41 / (60 × 0.50). There is no untreated group here to identify incremental response caused by the second mailing. A future rollout would need to check calibration, the response adjustment, and observed contribution against a randomized control.</p>
 </section>
 <section id="technical-notes" class="level2">
 <h2 class="anchored" data-anchor-id="technical-notes">Technical Notes</h2>
@@ -604,6 +630,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Tools: <code>Python</code>, <code>Polars</code>, <code>pyrsm</code></li>
 <li>Methods: logistic regression, feature engineering, neural networks, threshold-based targeting, profit scaling</li>
 </ul>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

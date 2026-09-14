@@ -1,0 +1,6 @@
+/* Both collections share the same existing card grid. */
+.work-collection-links { margin-top: 1.25rem; }
+.work-card .work-card-subtitle { font-family: var(--sans); font-size: .85rem; font-weight: 500; line-height: 1.5; color: var(--ink); margin: .55rem 0 .95rem; }
+.work-card h2 { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.work-card-body > p:not(.work-card-subtitle) { margin-top: 0; }
+.work-card-footer { margin-top: auto; padding-top: 1.5rem; }
