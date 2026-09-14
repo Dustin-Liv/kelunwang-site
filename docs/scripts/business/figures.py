@@ -1,6 +1,6 @@
 """Redraw selected historical report results and clearly labeled scenarios.
 
-Sources: Qualcomm team report (16 Nov 2023), pp. 6–11; Team Lotso,
+Sources: Qualcomm team report (16 Nov 2023), pp. 6–11; Kelun Wang & Team,
 Growth Strategy for Pagoda (2021 Bain Cup), slides 4, 13–17.
 Original files stay outside the public website. No source model is claimed.
 """
@@ -29,7 +29,7 @@ assert abs((qdata['operating_income']+qdata['lease_adjustment']+qdata['rd_adjust
 assert abs(sum(qdata['pv_explicit_flows'])+qdata['pv_terminal']-qdata['reported_operating_value'])<1e-6
 assert abs(qdata['reported_operating_value']+8.45-29.663-qdata['reported_equity_value'])<1e-6
 (Q/'results.json').write_text(json.dumps(qdata,indent=2)+'\n')
-bdata={'source':'Team Lotso, 2021 Bain Cup, slide 4',
+bdata={'source':'Kelun Wang & Team, 2021 Bain Cup, slide 4',
  'units':'RMB billions; approximate values transcribed from the slide',
  'years':['2015','2018','2019','2020','2021E','2023E'],
  'market':[750,950,1050,1000,1150,1500],
@@ -84,7 +84,7 @@ for mode in ['light','dark']:
  # Source-grounded store-format comparison, rendered as vectors.
  parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640"><title>Two store concepts with different customer occasions</title><rect width="1000" height="640" fill="{bg}"/>']
  def text(x,y,t,size=17,col=ink):parts.append(f'<text x="{x}" y="{y}" font-family="sans-serif" font-size="{size}" fill="{col}">{escape(t)}</text>')
- text(38,48,'Two store formats, two reasons to visit',27);text(38,80,'Redrawn from Team Lotso’s 2021 proposal • not implemented-store results',15,muted)
+ text(38,48,'Two store formats, two reasons to visit',27);text(38,80,'Redrawn from the 2021 proposal by Kelun Wang & Team • not implemented-store results',15,muted)
  for x,title,lines,color in [(38,'Fruit Lab',['Occasion / everyday exploration','DIY juice, workshops, premium fruit','Location / CBDs and urban complexes','7 priority cities','Shanghai · Beijing · Shenzhen','Guangzhou · Nanjing · Hangzhou · Wuhan','Original expansion proposal','~10 labs before 2024'],green),(514,'City Exclusive Store',['Occasion / travel and gifting','Local fruit, city themes, gift packaging','Location / landmarks and tourism hubs','3 priority cities','Changsha · Sanya · Chongqing','','Original expansion proposal','~8 stores before 2024'],coral)]:
   parts.append(f'<rect x="{x}" y="118" width="448" height="474" rx="14" fill="none" stroke="{line}" stroke-width="2"/><rect x="{x}" y="118" width="448" height="8" rx="4" fill="{color}"/>')
   text(x+22,170,title,26)

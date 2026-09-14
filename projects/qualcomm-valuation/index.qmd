@@ -5,6 +5,7 @@ author: "Kelun Wang"
 date: "2023-11-16"
 date-format: "YYYY"
 description: "Qualcomm DCF Valuation · A 2023 study by Kelun Wang & team"
+hide-description: true
 image: ../../files/project-art/qualcomm-cover.svg
 format:
   html:

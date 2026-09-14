@@ -24,6 +24,8 @@ project:
     - posts/hw3/index.qmd
     - posts/hw4/index.qmd
   resources:
+    - "!local/**"
+    - "!documentation/**"
     - CNAME
     - .nojekyll
     - files/Kelun_Wang_Resume.pdf
