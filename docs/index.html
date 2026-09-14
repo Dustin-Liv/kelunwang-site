@@ -28,8 +28,12 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./files/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./files/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -45,6 +49,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -246,6 +262,7 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
+            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -261,7 +278,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./portfolio.html"> 
-<span class="menu-text">Selected Work</span></a>
+<span class="menu-text">Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./contact.html"> 
@@ -320,47 +337,67 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="landing-canvas">
+<main class="landing-canvas">
 <section class="home-intro">
 <div class="intro-copy reveal">
-<p class="kicker">Investment Research | Strategy | Business Analytics</p>
-<h1 class="intro-greeting"><span class="soft">Hello, I’m</span> Kelun.</h1>
-<p class="intro-lede">I like getting up to speed on unfamiliar industries and figuring out what actually drives their economics. I usually start with the industry structure and key business variables, then test the initial view against company fundamentals, primary research, and data.</p>
+<p class="kicker">Kelun Wang · Investment research &amp; business analytics</p>
+<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋</h1>
+<p class="intro-lede">Welcome to my analytics notebook 📓 — a growing collection of experiments, models, and business questions I have enjoyed taking apart.</p>
+<p class="intro-note">Currently looking for <strong>investment research, strategy, and business analytics</strong> roles where technical work changes what a team does next.</p>
 <div class="intro-context">
-<p>I studied Finance at Peking University and am completing an MS in Business Analytics at UC San Diego. My experience includes sell-side research on the EV battery and materials value chain, on-site research of manufacturing companies, structured finance, asset-management research, and academic work on local-government debt and regional financial risk.</p>
-<p>Most recently, I worked on a sovereign-risk framework covering six countries and 20+ indicators, combining investment research with Python-based data pipelines, quantitative scoring, and AI-assisted research. I am especially interested in AI, technology, advanced manufacturing, and other industries where changes in technology can reshape business models and competitive dynamics.</p>
+<p class="intro-context-lede">Finance taught me to ask where value comes from. <span>Analytics lets me test the answer.</span></p>
+<p>I care about the bridge between a technically correct model and a useful decision: define the action first, choose a method that fits the evidence, and communicate the tradeoffs clearly.</p>
+<p>Outside the notebook, I am turning coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
 </div>
 <div class="text-links">
 <a href="portfolio.html">Explore selected work <span aria-hidden="true">↗</span></a>
-<a href="files/Kelun_Wang_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
-<a href="mailto:career@kelunwang.com">Email <span aria-hidden="true">↗</span></a>
+<a href="files/Kelun_Wang_Resume.pdf" target="_blank">Open resume <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div class="home-profile-panel reveal">
 <figure class="home-profile-photo figure">
 <img src="files/178478272200-249.WEBP" alt="Kelun Wang with a cat" class="figure-img">
-<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SHANGHAI, CHINA</span><span class="profile-status">OPEN TO RESEARCH, STRATEGY &amp; ANALYTICS ROLES</span></figcaption>
+<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SAN DIEGO &amp; SAN JOSE</span><span class="profile-status">OPEN TO ANALYTICS OPPORTUNITIES</span></figcaption>
 </figure>
 </div>
 </section>
-<section class="home-focus reveal" aria-labelledby="focus-heading">
-<p class="kicker">My approach</p>
-<h2 id="focus-heading" class="anchored">What I work on</h2>
-<div class="focus-grid">
-<article><span class="kicker">01 / Research</span><h3 class="anchored">Investment &amp; industry research</h3><p>Industry structure, company fundamentals, primary research, and investment-relevant synthesis.</p></article>
-<article><span class="kicker">02 / Strategy</span><h3 class="anchored">Strategy &amp; business analysis</h3><p>Turning ambiguous questions into structured analyses and decision frameworks.</p></article>
-<article><span class="kicker">03 / Analytics</span><h3 class="anchored">Analytics</h3><p>Python, SQL, experimentation, causal inference, forecasting, and data visualization when they improve the quality of a business decision.</p></article>
+<section class="home-skills reveal" aria-labelledby="home-skills-heading">
+<div class="skills-section-heading">
+<h2 id="home-skills-heading" class="anchored">Tools for turning evidence into action.</h2>
+</div>
+<div class="skill-groups" aria-label="Skills and tools">
+<section class="skill-group" aria-labelledby="technical-skills-heading">
+<h3 id="technical-skills-heading" class="anchored">Technical &amp; data</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><span class="skill-fallback">Py</span><span class="skill-tooltip">Python</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><span class="skill-fallback">SQL</span><span class="skill-tooltip">SQL</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
 </div>
 </section>
-<section class="home-selected reveal" aria-labelledby="selected-heading">
-<div class="section-heading-row"><div><p class="kicker">From questions to evidence</p><h2 id="selected-heading" class="anchored">Selected work</h2></div><a href="portfolio.html">View all five projects ↗</a></div>
-<div class="selected-links">
-<a href="projects/chessboard-sovereign-risk-index/index.html"><span class="kicker">01 / Sovereign risk</span><h3 class="anchored">Chessboard Sovereign Risk Index <span aria-hidden="true">↗</span></h3><p>A six-country framework connecting investment research, data, and quantitative scoring.</p></a>
-<a href="projects/local-government-debt-risk/index.html"><span class="kicker">02 / Financial research</span><h3 class="anchored">Local-government debt &amp; regional risk <span aria-hidden="true">↗</span></h3><p>Scenario-based research on off-balance-sheet debt and its growth dynamics.</p></a>
-<a href="projects/creative-gaming-uplift/index.html"><span class="kicker">03 / Causal inference</span><h3 class="anchored">Who should see the ad? <span aria-hidden="true">↗</span></h3><p>Using incremental effects to guide marketing-budget allocation at Creative Gaming.</p></a>
+<section class="skill-group" aria-labelledby="finance-skills-heading">
+<h3 id="finance-skills-heading" class="anchored">Analytics &amp; finance</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
+</div>
+</section>
+<section class="skill-group" aria-labelledby="language-skills-heading">
+<h3 id="language-skills-heading" class="anchored">Languages</h3>
+<div class="skill-logo-grid">
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt=""><span class="skill-fallback">EN</span><span class="skill-tooltip">English · Professional working proficiency</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1e8-1f1f3.svg" alt=""><span class="skill-fallback">中</span><span class="skill-tooltip">Chinese · Native proficiency</span></span>
 </div>
 </section>
 </div>
+</section>
+</main>
 
 
 

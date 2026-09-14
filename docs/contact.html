@@ -28,8 +28,12 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./files/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./files/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -45,6 +49,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -246,6 +262,7 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
+            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -261,7 +278,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./portfolio.html"> 
-<span class="menu-text">Selected Work</span></a>
+<span class="menu-text">Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./contact.html" aria-current="page"> 
@@ -320,11 +337,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="contact-canvas page-columns page-full">
+<main class="contact-canvas page-columns page-full">
 <header class="contact-page-header reveal">
-<p class="kicker">Contact · Shanghai, China</p>
+<p class="kicker">Contact · San Jose, California</p>
 <h1>Let’s make the next decision clearer.</h1>
-<p class="contact-page-dek">For investment research, strategy, or business analytics opportunities, send a note with a little context about the role or project.</p>
+<p class="contact-page-dek">For investment research, strategy, or analytics roles, project conversations, or a thoughtful question about the work, send a note and I’ll get back to you.</p>
 </header>
 
 <div class="contact-layout page-columns page-full">
@@ -332,27 +349,37 @@ ul.task-list li input[type="checkbox"] {
 <img class="contact-profile-photo" src="files/178478272200-249.WEBP" alt="Kelun Wang with a cat">
 <p class="kicker">Ways to reach me</p>
 <a class="contact-detail" href="mailto:career@kelunwang.com"><span class="contact-detail-icon" aria-hidden="true">@</span><span><small>Email</small><strong>career@kelunwang.com</strong></span></a>
-<a class="contact-detail" href="tel:+8615398010286"><span class="contact-detail-icon" aria-hidden="true">☎</span><span><small>Phone</small><strong>+86 153-9801-0286</strong></span></a>
+<a class="contact-detail" href="tel:+17023493708"><span class="contact-detail-icon" aria-hidden="true">☎</span><span><small>Phone</small><strong>(702) 349-3708</strong></span></a>
 <a class="contact-detail" href="https://www.linkedin.com/in/kelunwang" target="_blank" rel="noopener"><span class="contact-detail-icon" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>linkedin.com/in/kelunwang</strong></span></a>
 <a class="contact-detail" href="https://github.com/Dustin-Liv" target="_blank" rel="noopener"><span class="contact-detail-icon" aria-hidden="true">⌘</span><span><small>GitHub</small><strong>github.com/Dustin-Liv</strong></span></a>
-<div class="contact-detail contact-location"><span class="contact-detail-icon" aria-hidden="true">⌖</span><span><small>Based in</small><strong>Shanghai, China</strong></span></div>
-<div class="contact-availability"><span></span> Open to research, strategy &amp; analytics roles</div>
+<div class="contact-detail contact-location"><span class="contact-detail-icon" aria-hidden="true">⌖</span><span><small>Based in</small><strong>San Jose, California</strong></span></div>
+<div class="contact-availability"><span></span> Open to analytics opportunities</div>
 </aside>
 
 <div class="contact-main">
-<section class="contact-form-panel reveal" aria-labelledby="email-heading">
-<div class="contact-panel-heading"><div><p class="kicker">Start a conversation</p><h2 id="email-heading" class="anchored">Send a note.</h2></div></div>
-<p>Email is the best way to reach me. Include the opportunity, a little context, and the best way to get back to you.</p>
-<div class="text-links"><a href="mailto:career@kelunwang.com">career@kelunwang.com ↗</a></div>
+<section class="contact-map-panel reveal" aria-labelledby="map-heading">
+<div class="contact-panel-heading"><div><p class="kicker">Where I’m based</p><h2 id="map-heading" class="anchored">San Jose, CA</h2></div><a href="https://www.openstreetmap.org/?mlat=37.3382&amp;mlon=-121.8863#map=12/37.3382/-121.8863" target="_blank" rel="noopener">Open map ↗</a></div>
+<div class="contact-map-frame"><iframe title="Map showing San Jose, California" src="https://www.openstreetmap.org/export/embed.html?bbox=-122.02%2C37.27%2C-121.75%2C37.43&amp;layer=mapnik&amp;marker=37.3382%2C-121.8863" loading="lazy"></iframe></div>
 </section>
-<section class="contact-form-panel reveal" aria-labelledby="background-heading">
-<div class="contact-panel-heading"><div><p class="kicker">Background &amp; work</p><h2 id="background-heading" class="anchored">Get to know my work.</h2></div></div>
-<p>My resume brings together investment research, primary company research, structured finance, and business analytics. The selected projects show how I approach research and decision problems.</p>
-<div class="text-links"><a href="resume.html">View resume ↗</a><a href="portfolio.html">Explore selected work ↗</a></div>
+
+<section class="contact-form-panel reveal" aria-labelledby="form-heading">
+<div class="contact-panel-heading"><div><p class="kicker">Start a conversation</p><h2 id="form-heading" class="anchored">Send a note.</h2></div><span class="form-recipient">Replies go to my inbox</span></div>
+<form class="contact-form" action="https://formsubmit.co/kelun0925@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from kelunwang.com">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://kelunwang.com/contact.html?sent=1">
+<input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off">
+<div class="contact-form-row"><label><span>Name</span><input type="text" name="name" placeholder="Your name" required=""></label><label><span>Email</span><input type="email" name="_replyto" placeholder="you@example.com" required=""></label></div>
+<label><span>Subject</span><input type="text" name="subject" placeholder="What would you like to talk about?" required=""></label>
+<label><span>Message</span><textarea name="message" rows="6" placeholder="A little context goes a long way." required=""></textarea></label>
+<button type="submit" class="contact-submit">Send message <span aria-hidden="true">↗</span></button>
+</form>
+<p class="form-note">Prefer email? Write to <a href="mailto:career@kelunwang.com">career@kelunwang.com</a>.</p>
 </section>
 </div>
 </div>
-</div>
+</main>
 
 
 

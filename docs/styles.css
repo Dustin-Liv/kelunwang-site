@@ -4210,51 +4210,12 @@ body.quarto-dark .contact-profile-photo {
   }
 }
 
-/* Research portfolio refresh: retain the existing palette and typography. */
-.home-intro .intro-lede { font-size: 1.08rem; line-height: 1.7; }
-.intro-context > p:not(.intro-context-lede) { font-size: 1rem; line-height: 1.7; }
-.intro-context > p + p { margin-top: 1rem; }
-.intro-copy .kicker { max-width: 100%; line-height: 1.7; }
-.home-focus, .home-selected { padding: 2.8rem 0 3.5rem; border-top: 1px solid var(--line); }
-.home-focus h2, .home-selected h2 { margin: 0 0 1.4rem; font-size: clamp(2rem, 3vw, 2.7rem); }
-.focus-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.focus-grid h3 { margin: 0.7rem 0; font-size: 1.5rem; line-height: 1.15; }
-.focus-grid p, .selected-links p { font-size: 0.95rem; line-height: 1.65; }
-.section-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.section-heading-row > a { font-size: 0.85rem; }
-.selected-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-.selected-links > a { padding: 1.4rem 0; border-top: 1px solid var(--line); text-decoration: none; }
-.selected-links h3 { font-size: 1.45rem; line-height: 1.2; margin: 0.7rem 0; }
-.selected-links a:hover h3 { color: var(--blue); }
-.selected-links h3 span { white-space: nowrap; }
-.resume-page-header h1, .work-page-heading h1 { white-space: normal; }
-.resume-summary-grid strong { font-size: 1rem; line-height: 1.5; }
-.resume-summary-grid { margin-bottom: 2rem; }
-.resume-document { padding-bottom: 3.5rem; }
-.resume-document h2 { font-size: 2rem; }
-.resume-viewer-note { font-size: 0.9rem; }
-.resume-pdf { display: block; width: 100%; height: 1100px; min-height: 900px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.contact-availability { line-height: 1.5; }
-.contact-form-panel > p { line-height: 1.7; }
-.contact-details { overflow-wrap: anywhere; }
-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
-@media (max-width: 900px) {
-  .intro-copy .intro-greeting { white-space: normal; }
-  .focus-grid, .selected-links { grid-template-columns: 1fr; gap: 1rem; }
-}
-@media (max-width: 760px) {
-  .section-heading-row { align-items: flex-start; flex-direction: column; gap: 0; }
-  .section-heading-row > a { margin-bottom: 1rem; }
-  .resume-pdf { height: 900px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-/* Keep article navigation, formulas, and tables within narrow viewports. */
+/* Narrow-screen containment; the original visual design above is preserved. */
 #quarto-margin-sidebar { width: 100%; min-width: 0; }
 .page-layout-article main.content { min-width: 0; }
 .page-layout-article .table-responsive { max-width: 100%; overflow-x: auto; }
 .page-layout-article .math.display { display: block; max-width: 100%; overflow-x: auto; }
 .page-layout-article pre { overflow-x: auto; }
+@media (max-width: 1100px) {
+  .intro-copy .intro-greeting, .resume-page-header h1, .timeline-heading h2 { white-space: normal; }
+}

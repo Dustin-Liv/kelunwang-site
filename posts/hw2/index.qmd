@@ -42,6 +42,8 @@ fmt_num <- function(x, digits = 2) {
 
 find_data_path <- function() {
   candidates <- c(
+    "public.dat",
+    "posts/hw2/public.dat",
     "HW2/njmin/public.dat",
     "../HW2/njmin/public.dat",
     "../../HW2/njmin/public.dat"
@@ -50,7 +52,7 @@ find_data_path <- function() {
   hit <- candidates[file.exists(candidates)][1]
 
   if (is.na(hit)) {
-    stop("Could not find HW2/njmin/public.dat from this Quarto document.")
+    stop("Could not find posts/hw2/public.dat from this Quarto document.")
   }
 
   normalizePath(hit)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+  <rect width="900" height="520" rx="24" fill="none"/>
+  <g transform="translate(48 54)">
+    <rect width="318" height="270" rx="18" fill="#0f3f77"/>
+    <path d="M28 48h262M28 94h112M28 140h262M28 186h170M28 232h220" stroke="#70c7ff" stroke-width="3" opacity=".8"/>
+    <path d="M74 28v218M156 28v218M238 28v218" stroke="#70c7ff" stroke-width="2" opacity=".32"/>
+    <circle cx="239" cy="115" r="46" fill="none" stroke="#ffcf5a" stroke-width="8"/>
+    <path d="m270 148 40 40" stroke="#ffcf5a" stroke-width="10" stroke-linecap="round"/>
+    <text x="28" y="302" fill="#0f3f77" font-family="monospace" font-size="18">BLUEPRINTY · SOFTWARE</text>
+  </g>
+  <g transform="translate(474 40) rotate(5 165 195)">
+    <rect width="330" height="390" rx="18" fill="#fff" stroke="#d6dce4" stroke-width="4"/>
+    <path d="M256 0v76h74" fill="#dcecff"/>
+    <text x="38" y="72" fill="#141820" font-family="serif" font-size="38" font-weight="700">PATENT</text>
+    <text x="38" y="105" fill="#55708f" font-family="monospace" font-size="15">COUNT MODEL · 06</text>
+    <path d="M42 145h242M42 174h210M42 203h242" stroke="#9aa7b5" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(50 250)">
+      <path d="M0 90V42M56 90V10M112 90V58M168 90V28M224 90V0" stroke="#2478c5" stroke-width="22"/>
+      <path d="M-12 92h260" stroke="#141820" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(344 350)">
+    <rect width="220" height="112" rx="56" fill="#ff6e54"/>
+    <text x="110" y="48" text-anchor="middle" fill="#fff" font-family="monospace" font-size="16">POISSON GLM</text>
+    <text x="110" y="76" text-anchor="middle" fill="#fff" font-family="serif" font-size="24" font-weight="700">software → awards</text>
+  </g>
+</svg>
