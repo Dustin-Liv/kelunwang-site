@@ -116,6 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/analytics-case.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -364,8 +365,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#why-the-9-rmb-cost-matters" id="toc-why-the-9-rmb-cost-matters" class="nav-link" data-scroll-target="#why-the-9-rmb-cost-matters">Why The 9 RMB Cost Matters</a></li>
   <li><a href="#what-happens-if-tuango-targets-everyone" id="toc-what-happens-if-tuango-targets-everyone" class="nav-link" data-scroll-target="#what-happens-if-tuango-targets-everyone">What Happens If Tuango Targets Everyone?</a></li>
   <li><a href="#what-happens-under-model-based-targeting" id="toc-what-happens-under-model-based-targeting" class="nav-link" data-scroll-target="#what-happens-under-model-based-targeting">What Happens Under Model-Based Targeting?</a></li>
-  <li><a href="#rollout-evaluation-on-post-data" id="toc-rollout-evaluation-on-post-data" class="nav-link" data-scroll-target="#rollout-evaluation-on-post-data">Rollout Evaluation On Post Data</a></li>
+  <li><a href="#retrospective-policy-evaluation" id="toc-retrospective-policy-evaluation" class="nav-link" data-scroll-target="#retrospective-policy-evaluation">Retrospective Policy Evaluation</a></li>
   <li><a href="#my-interpretation" id="toc-my-interpretation" class="nav-link" data-scroll-target="#my-interpretation">My Interpretation</a></li>
+  <li><a href="#why-this-belongs-in-my-portfolio" id="toc-why-this-belongs-in-my-portfolio" class="nav-link" data-scroll-target="#why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</a></li>
   <li><a href="#scope-and-interpretation" id="toc-scope-and-interpretation" class="nav-link" data-scroll-target="#scope-and-interpretation">Scope and Interpretation</a></li>
   <li><a href="#technical-notes" id="toc-technical-notes" class="nav-link" data-scroll-target="#technical-notes">Technical Notes</a></li>
   </ul>
@@ -447,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="data-and-features" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-features">Data And Features</h2>
-<p>I used <code>Polars</code> and <code>pyrsm</code> to build the workflow and work with the case data efficiently.</p>
+<p>The response and rollout workflow uses <code>pandas</code> and <code>statsmodels</code>, with supporting model interpretation in the course notebook.</p>
 <p>The customer history variables included:</p>
 <ul>
 <li><code>recency</code></li>
@@ -458,23 +460,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>music</code></li>
 </ul>
 <p>I first converted purchase response into a binary modeling target:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tuango <span class="op">=</span> tuango.with_columns(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    pl.when(pl.col(<span class="st">"buyer"</span>) <span class="op">==</span> <span class="st">"yes"</span>).then(<span class="dv">1</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>      .when(pl.col(<span class="st">"buyer"</span>) <span class="op">==</span> <span class="st">"no"</span>).then(<span class="dv">0</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      .otherwise(<span class="va">None</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>      .alias(<span class="st">"buyer_yes"</span>)</span>
+<div class="analysis-code">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tuango[<span class="st">"buyer_yes"</span>] <span class="op">=</span> np.where(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    tuango[<span class="st">"buyer"</span>] <span class="op">==</span> <span class="st">"yes"</span>, <span class="dv">1</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    np.where(tuango[<span class="st">"buyer"</span>] <span class="op">==</span> <span class="st">"no"</span>, <span class="dv">0</span>, np.nan)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>In the modeling sample, the average purchase rate was about <code>9.66%</code>, and among buyers the average order size was about <code>3.94</code> karaoke sessions.</p>
 </section>
 <section id="modeling-response" class="level2">
 <h2 class="anchored" data-anchor-id="modeling-response">Modeling Response</h2>
 <p>I used logistic regression to estimate purchase propensity for the offer:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>clf <span class="op">=</span> rsm.model.logistic(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"tuango"</span>: df_model},</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    rvar<span class="op">=</span><span class="st">"buyer"</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    lev<span class="op">=</span><span class="st">"yes"</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    evar<span class="op">=</span>[<span class="st">"recency"</span>, <span class="st">"frequency"</span>, <span class="st">"monetary"</span>, <span class="st">"age"</span>, <span class="st">"gender"</span>, <span class="st">"music"</span>],</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="analysis-code">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df_model <span class="op">=</span> tuango.loc[tuango[<span class="st">"test"</span>] <span class="op">==</span> <span class="dv">1</span>].copy()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>formula <span class="op">=</span> (</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"buyer_yes ~ recency + frequency + monetary + age "</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"+ C(gender) + C(music)"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>clf <span class="op">=</span> smf.logit(formula<span class="op">=</span>formula, data<span class="op">=</span>df_model).fit()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>One useful outcome from the model interpretation stage was that <code>monetary</code> and <code>music</code> emerged as the most important predictors of purchase behavior. That finding is intuitive: customers with stronger historical spend and clear category affinity were more likely to respond to the karaoke promotion. By contrast, <code>recency</code> added relatively little once the richer customer history variables were already in the model.</p>
 <p>I also estimated a linear regression for order size among buyers, but that second model turned out to be much weaker. In practical terms, I found that predicting <em>whether</em> someone would buy was far easier than predicting <em>how much</em> they would buy conditional on response. That asymmetry shaped my interpretation of the case: purchase incidence was where the strongest business signal lived.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -489,11 +497,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The case background explains why Tuango treated <code>9 RMB</code> as the marginal cost of sending one additional message. That figure was not just an operational messaging fee. It reflected the expected long-run cost of customer fatigue and opt-out behavior in the mobile channel.</p>
 <p>This is the most important strategic insight in the case. Once messaging has a real economic cost, the correct decision rule is not “contact everyone with nonzero probability.” Instead, the campaign should contact only customers whose expected profit exceeds that marginal cost.</p>
 <p>Using the observed mean order size and Tuango’s fee structure, I calculated a breakeven response rate of about <code>9.32%</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cost <span class="op">=</span> MESSAGE_COST</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>avg_ordersize_yes <span class="op">=</span> q2.<span class="bu">filter</span>(pl.col(<span class="st">"buyer"</span>) <span class="op">==</span> <span class="st">"yes"</span>).select(<span class="st">"mean_ordersize"</span>).item()</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>margin <span class="op">=</span> TUANGO_FEE <span class="op">*</span> PRICE_PER_SESSION <span class="op">*</span> avg_ordersize_yes</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>breakeven <span class="op">=</span> cost <span class="op">/</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="analysis-code">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalent expression of the case economics.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>avg_ordersize_yes <span class="op">=</span> df_model.loc[df_model[<span class="st">"buyer"</span>] <span class="op">==</span> <span class="st">"yes"</span>, <span class="st">"ordersize"</span>].mean()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>margin <span class="op">=</span> <span class="fl">0.50</span> <span class="op">*</span> <span class="dv">49</span> <span class="op">*</span> avg_ordersize_yes</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>breakeven <span class="op">=</span> <span class="dv">9</span> <span class="op">/</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>That threshold became the operational cutoff for the rollout.</p>
 <p>The table below is the key decision summary I would show to a marketing manager before launch:</p>
 <div class="table-responsive" role="region" tabindex="0" aria-label="Campaign comparison table">
@@ -548,13 +557,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="what-happens-under-model-based-targeting">What Happens Under Model-Based Targeting?</h2>
 <p>I then used the logistic model to target only customers whose predicted response probability exceeded the breakeven threshold. That reduced the outreach list to <code>174,126</code> customers.</p>
 <p>The targeting step itself was straightforward: score the rollout audience, compare each score with the breakeven rate, and keep only the customers whose expected response exceeded the economic hurdle.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rollout_scored <span class="op">=</span> clf.predict(data<span class="op">=</span>{<span class="st">"rollout"</span>: tuango_rollout})[<span class="st">"rollout"</span>]</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>targeted_rollout <span class="op">=</span> (</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    rollout_scored</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    .with_columns((pl.col(<span class="st">"pred_yes"</span>) <span class="op">&gt;=</span> breakeven).alias(<span class="st">"target"</span>))</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">"target"</span>))</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="analysis-code">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply the fitted model; keep the training categorical encodings.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rollout_scored <span class="op">=</span> tuango.loc[tuango[<span class="st">"test"</span>] <span class="op">==</span> <span class="dv">0</span>].copy()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>rollout_scored[<span class="st">"pred_yes"</span>] <span class="op">=</span> clf.predict(rollout_scored)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>targeted_rollout <span class="op">=</span> rollout_scored.loc[rollout_scored[<span class="st">"pred_yes"</span>] <span class="op">&gt;</span> breakeven]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>The model-based targeting policy produced much stronger projected economics:</p>
 <ul>
 <li>messages sent: <code>174,126</code></li>
@@ -562,25 +570,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>projected profit: about <code>810,139 RMB</code></li>
 <li>projected return on marketing expenditure: about <code>51.7%</code></li>
 </ul>
+<p>The notebook uses two different order-size summaries here. The <strong>9.32% cutoff</strong> uses the mean of 3.941 sessions across all pre-test buyers. The <strong>810,139 RMB projection</strong> uses about 3.970 sessions among pre-test buyers who also meet the targeting rule. Keeping the overall buyer mean for both policies would instead project about <strong>792,885 RMB</strong> for targeting. The selection remains the same; the revenue assumption changes.</p>
+<div class="analysis-code">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>eligible_buyers <span class="op">=</span> (df_model[<span class="st">"buyer"</span>] <span class="op">==</span> <span class="st">"yes"</span>) <span class="op">&amp;</span> (clf.predict(df_model) <span class="op">&gt;</span> breakeven)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>selected_order_mean <span class="op">=</span> df_model.loc[eligible_buyers, <span class="st">"ordersize"</span>].mean()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>expected_profit <span class="op">=</span> (</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    targeted_rollout[<span class="st">"pred_yes"</span>].<span class="bu">sum</span>() <span class="op">*</span> <span class="fl">0.50</span> <span class="op">*</span> <span class="dv">49</span> <span class="op">*</span> selected_order_mean</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span> <span class="bu">len</span>(targeted_rollout) <span class="op">*</span> <span class="dv">9</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>The business logic is straightforward: send fewer messages, but send them to people who are much more likely to respond profitably.</p>
 </section>
-<section id="rollout-evaluation-on-post-data" class="level2">
-<h2 class="anchored" data-anchor-id="rollout-evaluation-on-post-data">Rollout Evaluation On Post Data</h2>
-<p>A strong portfolio case should go beyond projected model performance, so I also paid close attention to the post-rollout evaluation. In the notebook, I re-created the targeting logic on <code>tuango_post.parquet</code> and compared “target all” with logit-based targeting using actual outcomes.</p>
+<section id="retrospective-policy-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="retrospective-policy-evaluation">Retrospective Policy Evaluation</h2>
+<p>The case supplied outcomes for all remaining customers because everyone received the offer. I applied the previously fitted targeting rule to <code>tuango_post.parquet</code>, restricted evaluation to <code>test = 0</code>, and compared full-audience economics with the revenue and assumed contact cost for the subset the rule would have selected. This is retrospective policy accounting on observed case outcomes.</p>
 <p>That comparison is the most convincing result in the project:</p>
+<div class="analysis-code">
 <pre class="text"><code>Target All      profit ≈ 111,712.5 RMB   rome ≈ 0.031
 Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566</code></pre>
-<p>So even after moving from the planning stage to realized rollout results, the selective targeting policy dramatically outperformed the naive strategy of contacting everyone.</p>
+</div>
+<p>The selected subset has stronger economics in these data. This supports the targeting rule under the case assumptions; it is not a separate trial in which customers were randomized between the two rollout policies.</p>
 <p>Two numbers summarize the difference:</p>
 <ul>
-<li>profit rose from roughly <code>112k RMB</code> to <code>887k RMB</code></li>
-<li>marketing return increased from about <code>3.1%</code> to <code>56.6%</code></li>
+<li>calculated policy profit: roughly <code>112k RMB</code> for everyone versus <code>887k RMB</code> for the selected subset</li>
+<li>calculated marketing return: about <code>3.1%</code> versus <code>56.6%</code></li>
 </ul>
 <p>That is the kind of lift that makes a targeting model operationally worthwhile.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="assets/tuango_profit_comparison.png" class="img-fluid figure-img"></p>
-<figcaption>Projected and realized campaign economics both favor selective targeting over sending the offer to everyone.</figcaption>
+<figcaption>Planning projections and retrospective accounting on supplied post data both favor the selected subset; the latter is not an independently deployed targeting experiment.</figcaption>
 </figure>
 </div>
 </section>
@@ -595,14 +614,19 @@ Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566</code></pre>
 </ul>
 <p>If I were communicating this to a growth or CRM team, my recommendation would be clear: keep the mobile channel selective, use the model to filter the audience, and treat irrelevant messaging as a real cost because it degrades long-term customer contactability.</p>
 </section>
+<section id="why-this-belongs-in-my-portfolio" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</h2>
+<p>This project reflects the kind of analytics work I enjoy most: turning a real business constraint into a decision rule that improves profit. It sits at the intersection of marketing analytics, experimentation, customer targeting, and model interpretation.</p>
+<p>It also reflects an approach I want my portfolio to show consistently: not just building a model, but asking whether the model changes what the business should do.</p>
+</section>
 <section id="scope-and-interpretation" class="level2">
 <h2 class="anchored" data-anchor-id="scope-and-interpretation">Scope and Interpretation</h2>
-<p>The projected figures use the case’s 9 RMB messaging-cost assumption. The realized comparison is an evaluation on the supplied post-rollout case data, not a claim of independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.</p>
+<p>The projected figures use the case’s 9 RMB messaging-cost assumption. The post-data comparison uses observed purchases and the assumed 9 RMB economic cost per contact, which includes estimated channel fatigue rather than only cash expenditure. It does not measure the causal effect of withholding messages or independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.</p>
 </section>
 <section id="technical-notes" class="level2">
 <h2 class="anchored" data-anchor-id="technical-notes">Technical Notes</h2>
 <ul>
-<li>Tools: <code>Python</code>, <code>Polars</code>, <code>pyrsm</code>, <code>plotnine</code></li>
+<li>Tools: <code>Python</code>, <code>pandas</code>, <code>statsmodels</code>, <code>pyrsm</code>, plotting libraries</li>
 <li>Methods: logistic regression, permutation importance, threshold optimization, rollout evaluation</li>
 </ul>
 

@@ -400,7 +400,7 @@ The counts method ranks `r top_counts` highest and `r bottom_counts` lowest. The
 
 ## From MaxDiff Data to MNL Choices
 
-For the MNL model, each task becomes two choice observations. First, the respondent chooses the best class from the four shown. If the shown set is \(\{a,b,c,d\}\), the probability of choosing class \(b\) as best is:
+I use a sequential best-then-worst MNL specification: each task becomes two conditional choices. This is a modeling assumption, distinct from a joint best–worst pair model. First, the respondent chooses the best class from the four shown. If the shown set is \(\{a,b,c,d\}\), the probability of choosing class \(b\) as best is:
 
 $$
 P(\text{best}=b) =
@@ -439,7 +439,7 @@ $$
 \hat{s}_j = \frac{\exp(\hat{\beta}_j)}{\sum_{k=1}^{10}\exp(\hat{\beta}_k)}
 $$
 
-These shares answer a simple hypothetical question: if all 10 classes appeared on one screen, what share of choices would each class receive?
+These are model-implied best-choice shares in a hypothetical set containing all 10 classes. They are not observed enrollment shares.
 
 ```{r}
 #| label: mle-table
@@ -573,7 +573,7 @@ ggplot(
   )
 ```
 
-The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.
+The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. These are model-conditional intervals from a single chain; an acceptance rate and visual trace are not sufficient evidence of convergence. Multiple chains, effective sample sizes, and respondent-level dependence checks would strengthen the uncertainty analysis. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.
 
 ## Comparing the Three Methods
 

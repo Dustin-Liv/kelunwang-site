@@ -355,7 +355,7 @@ window.Quarto = {
   <li><a href="#replicating-table-2" id="toc-replicating-table-2" class="nav-link" data-scroll-target="#replicating-table-2">Replicating Table 2</a></li>
   <li><a href="#replicating-table-3" id="toc-replicating-table-3" class="nav-link" data-scroll-target="#replicating-table-3">Replicating Table 3</a></li>
   <li><a href="#replicating-table-4-column-i" id="toc-replicating-table-4-column-i" class="nav-link" data-scroll-target="#replicating-table-4-column-i">Replicating Table 4, Column (i)</a></li>
-  <li><a href="#why-this-supports-a-causal-conclusion" id="toc-why-this-supports-a-causal-conclusion" class="nav-link" data-scroll-target="#why-this-supports-a-causal-conclusion">Why This Supports a Causal Conclusion</a></li>
+  <li><a href="#what-a-causal-interpretation-requires" id="toc-what-a-causal-interpretation-requires" class="nav-link" data-scroll-target="#what-a-causal-interpretation-requires">What a Causal Interpretation Requires</a></li>
   <li><a href="#one-additional-thing-visualizing-the-main-difference-in-differences-result" id="toc-one-additional-thing-visualizing-the-main-difference-in-differences-result" class="nav-link" data-scroll-target="#one-additional-thing-visualizing-the-main-difference-in-differences-result">One Additional Thing: Visualizing the Main Difference-in-Differences Result</a></li>
   <li><a href="#comparison-with-the-published-values" id="toc-comparison-with-the-published-values" class="nav-link" data-scroll-target="#comparison-with-the-published-values">Comparison with the Published Values</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
@@ -615,17 +615,17 @@ window.Quarto = {
 </div>
 </div>
 <p>My estimated coefficient on the New Jersey dummy is 2.713 with a standard error of 1.200. This closely matches Card and Krueger’s reported coefficient of <code>2.33</code> in Table 4, column (i).</p>
-<p>In this simple specification, the regression is just a compact statistical version of the comparison from Table 3. The positive coefficient says that employment changed more favorably in New Jersey than in Pennsylvania over the same period.</p>
+<p>The regression uses the same difference-in-differences logic, but a narrower sample: it excludes open stores without a reported follow-up starting wage. That sample restriction explains why its coefficient is about 2.33 rather than the 2.75 change comparison in Table 3. The positive coefficient says that employment changed more favorably in New Jersey than in Pennsylvania over the same period.</p>
 </section>
-<section id="why-this-supports-a-causal-conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-supports-a-causal-conclusion">Why This Supports a Causal Conclusion</h2>
+<section id="what-a-causal-interpretation-requires" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-causal-interpretation-requires">What a Causal Interpretation Requires</h2>
 <p>The paper is often taught as a causal inference example because the policy change creates treatment variation across place and time. New Jersey is the treated group, Pennsylvania is the control group, and the before-after comparison is observed for both.</p>
-<p>The key identifying assumption is the parallel-trends idea: in the absence of the policy change, employment in New Jersey fast-food restaurants would have moved similarly to employment in comparable Pennsylvania restaurants. That assumption cannot be proven perfectly with two survey waves, but the research design makes it much more believable than a simple before-after comparison in only one state.</p>
+<p>The key identifying assumption is the parallel-trends idea: in the absence of the policy change, employment in New Jersey fast-food restaurants would have moved similarly to employment in comparable Pennsylvania restaurants. With only one pre-policy wave, these data cannot test parallel pre-trends. The interpretation also requires no differential contemporaneous shocks or material spillovers between the two labor markets.</p>
 <p>This is why the Pennsylvania comparison matters so much. It helps difference out regional shocks that hit both areas, such as local business conditions or broader macroeconomic weakness. Under that assumption, the relative change of about 2.75 FTE workers can be interpreted as the causal effect of the minimum-wage increase on fast-food employment in this setting.</p>
 </section>
 <section id="one-additional-thing-visualizing-the-main-difference-in-differences-result" class="level2">
 <h2 class="anchored" data-anchor-id="one-additional-thing-visualizing-the-main-difference-in-differences-result">One Additional Thing: Visualizing the Main Difference-in-Differences Result</h2>
-<p>The paper presents its main result in a table. A visual makes the logic easier to absorb. The figure below traces average FTE employment in each state before and after the policy change and labels the post-policy averages directly.</p>
+<p>The paper presents its main result in a table. A visual makes the logic easier to absorb. The figure below uses stores with employment observed in both waves, so the plotted change matches the change-score estimate. Its means can differ from the all-available-observation means in Table 3; missing responses change the latter’s sample between waves.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>

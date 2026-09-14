@@ -202,15 +202,15 @@ paper_compare <- tibble(
 ) |>
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
-plot_df <- table3_replication |>
-  filter(Statistic %in% c("FTE employment before", "FTE employment after")) |>
-  mutate(period = c("Before minimum-wage increase", "After minimum-wage increase")) |>
-  select(period, Pennsylvania, `New Jersey`) |>
-  tidyr::pivot_longer(
-    cols = c(Pennsylvania, `New Jersey`),
-    names_to = "state_name",
-    values_to = "fte"
-  )
+# Use the same stores in both waves so the plotted change matches mean(demp).
+plot_df <- stores |>
+  filter(!is.na(emptot), !is.na(emptot2)) |>
+  group_by(state_name) |>
+  summarise(before = mean(emptot), after = mean(emptot2), .groups = "drop") |>
+  tidyr::pivot_longer(c(before, after), names_to = "period", values_to = "fte") |>
+  mutate(period = if_else(period == "before",
+    "Before minimum-wage increase", "After minimum-wage increase"),
+    period = factor(period, levels = c("Before minimum-wage increase", "After minimum-wage increase")))
 
 did_value <- table3_replication$`NJ - PA`[3]
 nj_wave1_fte <- table2_wave1 |>
@@ -231,8 +231,9 @@ nj_change <- table3_replication |>
 
 nj_coef <- unname(coef(model_1)[["state"]])
 nj_coef_se <- unname(model_1_summary["state", "Std. Error"])
-nj_wave2_fte    <- nj_wave1_fte + nj_change          # actual NJ wave-2 mean
-nj_counterfactual_fte <- nj_wave1_fte + pa_change    # NJ if it had followed PA's trend
+nj_plot_before <- plot_df |> filter(state_name == "New Jersey", grepl("^Before", period)) |> pull(fte)
+nj_wave2_fte <- plot_df |> filter(state_name == "New Jersey", grepl("^After", period)) |> pull(fte)
+nj_counterfactual_fte <- nj_plot_before + pa_change
 
 plot_labels <- plot_df |>
   group_by(state_name) |>
@@ -337,19 +338,19 @@ kable(
 
 My estimated coefficient on the New Jersey dummy is `r fmt_num(nj_coef, 3)` with a standard error of `r fmt_num(nj_coef_se, 3)`. This closely matches Card and Krueger's reported coefficient of `2.33` in Table 4, column (i).
 
-In this simple specification, the regression is just a compact statistical version of the comparison from Table 3. The positive coefficient says that employment changed more favorably in New Jersey than in Pennsylvania over the same period.
+The regression uses the same difference-in-differences logic, but a narrower sample: it excludes open stores without a reported follow-up starting wage. That sample restriction explains why its coefficient is about 2.33 rather than the 2.75 change comparison in Table 3. The positive coefficient says that employment changed more favorably in New Jersey than in Pennsylvania over the same period.
 
-## Why This Supports a Causal Conclusion
+## What a Causal Interpretation Requires
 
 The paper is often taught as a causal inference example because the policy change creates treatment variation across place and time. New Jersey is the treated group, Pennsylvania is the control group, and the before-after comparison is observed for both.
 
-The key identifying assumption is the parallel-trends idea: in the absence of the policy change, employment in New Jersey fast-food restaurants would have moved similarly to employment in comparable Pennsylvania restaurants. That assumption cannot be proven perfectly with two survey waves, but the research design makes it much more believable than a simple before-after comparison in only one state.
+The key identifying assumption is the parallel-trends idea: in the absence of the policy change, employment in New Jersey fast-food restaurants would have moved similarly to employment in comparable Pennsylvania restaurants. With only one pre-policy wave, these data cannot test parallel pre-trends. The interpretation also requires no differential contemporaneous shocks or material spillovers between the two labor markets.
 
 This is why the Pennsylvania comparison matters so much. It helps difference out regional shocks that hit both areas, such as local business conditions or broader macroeconomic weakness. Under that assumption, the relative change of about `r fmt_num(did_value, 2)` FTE workers can be interpreted as the causal effect of the minimum-wage increase on fast-food employment in this setting.
 
 ## One Additional Thing: Visualizing the Main Difference-in-Differences Result
 
-The paper presents its main result in a table. A visual makes the logic easier to absorb. The figure below traces average FTE employment in each state before and after the policy change and labels the post-policy averages directly.
+The paper presents its main result in a table. A visual makes the logic easier to absorb. The figure below uses stores with employment observed in both waves, so the plotted change matches the change-score estimate. Its means can differ from the all-available-observation means in Table 3; missing responses change the latter’s sample between waves.
 
 ```{r}
 #| label: did-plot
@@ -377,8 +378,8 @@ ggplot(plot_df, aes(x = period, y = fte, group = state_name, colour = state_name
   ) +
   scale_colour_manual(values = c("New Jersey" = "#0f766e", "Pennsylvania" = "#b45309")) +
   scale_y_continuous(
-    limits = c(19.5, 24.5),
-    breaks = seq(20, 24, by = 1)
+    limits = c(17.5, 24.5),
+    breaks = seq(18, 24, by = 1)
   ) +
   coord_cartesian(clip = "off") +
   labs(
@@ -391,13 +392,13 @@ ggplot(plot_df, aes(x = period, y = fte, group = state_name, colour = state_name
     x = NULL,
     y = "Average FTE employment",
     colour = NULL,
-    caption = "Shaded region marks the post-policy period. FTE counts each part-time worker as 0.5."
+    caption = "Same stores in both waves. Shading marks the post-policy period; part-time workers count as 0.5 FTE."
   ) +
   # dashed counterfactual line for NJ
   annotate(
     "segment",
     x = 1, xend = 2,
-    y = nj_wave1_fte, yend = nj_counterfactual_fte,
+    y = nj_plot_before, yend = nj_counterfactual_fte,
     colour = "#0f766e", linetype = "dashed", linewidth = 0.9, alpha = 0.5
   ) +
   # double-headed arrow marking the DiD gap

@@ -2024,7 +2024,7 @@ window.Quarto = {
 </section>
 <section id="from-maxdiff-data-to-mnl-choices" class="level2">
 <h2 class="anchored" data-anchor-id="from-maxdiff-data-to-mnl-choices">From MaxDiff Data to MNL Choices</h2>
-<p>For the MNL model, each task becomes two choice observations. First, the respondent chooses the best class from the four shown. If the shown set is ({a,b,c,d}), the probability of choosing class (b) as best is:</p>
+<p>I use a sequential best-then-worst MNL specification: each task becomes two conditional choices. This is a modeling assumption, distinct from a joint best–worst pair model. First, the respondent chooses the best class from the four shown. If the shown set is ({a,b,c,d}), the probability of choosing class (b) as best is:</p>
 <p><span class="math display">\[
 P(\text{best}=b) =
 \frac{\exp(\beta_b)}
@@ -2055,7 +2055,7 @@ P(\text{worst}=c \mid \text{best}=b) =
 <p><span class="math display">\[
 \hat{s}_j = \frac{\exp(\hat{\beta}_j)}{\sum_{k=1}^{10}\exp(\hat{\beta}_k)}
 \]</span></p>
-<p>These shares answer a simple hypothetical question: if all 10 classes appeared on one screen, what share of choices would each class receive?</p>
+<p>These are model-implied best-choice shares in a hypothetical set containing all 10 classes. They are not observed enrollment shares.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="izmylootsw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -3176,7 +3176,7 @@ P(\text{worst}=c \mid \text{best}=b) =
 </div>
 </div>
 </div>
-<p>The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.</p>
+<p>The Bayesian estimates are very close to the MLE estimates, which is reassuring because the prior is weak and the dataset is fairly large. These are model-conditional intervals from a single chain; an acceptance rate and visual trace are not sufficient evidence of convergence. Multiple chains, effective sample sizes, and respondent-level dependence checks would strengthen the uncertainty analysis. The main advantage is interpretability of uncertainty: once I have posterior draws, credible intervals for shares are easy to calculate directly.</p>
 </section>
 <section id="comparing-the-three-methods" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-the-three-methods">Comparing the Three Methods</h2>

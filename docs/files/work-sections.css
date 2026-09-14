@@ -1,0 +1,14 @@
+/* Two collections using the existing Work cards and responsive grid. */
+.work-collection { margin-top: 1rem; }
+.work-collection + .work-collection { border-top: 1px solid var(--line); padding-top: 2rem; }
+.work-collection-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 1.6rem; }
+.work-collection-heading .kicker { margin: 0 0 .6rem; }
+.work-collection-heading h2 { font-family: var(--serif); font-size: clamp(1.65rem, 2.5vw, 2.4rem); letter-spacing: -.04em; border: 0; padding: 0; margin: 0; }
+.work-collection-heading > p { max-width: 360px; margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.6; }
+@media (max-width: 700px) {
+  .work-collection-heading { display: block; }
+  .work-collection-heading > p { margin-top: .8rem; }
+}
+@media (min-width: 900px) {
+  .work-collection[aria-labelledby="personal-projects"] .work-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

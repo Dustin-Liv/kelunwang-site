@@ -9,6 +9,9 @@ execute:
   echo: false
   warning: false
   message: false
+format:
+  html:
+    css: ../../files/analytics-case.css
 ---
 
 ## Business Context
@@ -44,7 +47,7 @@ This framing matters because a prediction is only useful when it changes a decis
 
 ## Data And Features
 
-I used `Polars` and `pyrsm` to build the workflow and work with the case data efficiently.
+The response and rollout workflow uses `pandas` and `statsmodels`, with supporting model interpretation in the course notebook.
 
 The customer history variables included:
 
@@ -57,14 +60,18 @@ The customer history variables included:
 
 I first converted purchase response into a binary modeling target:
 
+::: {.analysis-code}
+
 ```python
-tuango = tuango.with_columns(
-    pl.when(pl.col("buyer") == "yes").then(1)
-      .when(pl.col("buyer") == "no").then(0)
-      .otherwise(None)
-      .alias("buyer_yes")
+import numpy as np
+
+tuango["buyer_yes"] = np.where(
+    tuango["buyer"] == "yes", 1,
+    np.where(tuango["buyer"] == "no", 0, np.nan)
 )
 ```
+
+:::
 
 In the modeling sample, the average purchase rate was about `9.66%`, and among buyers the average order size was about `3.94` karaoke sessions.
 
@@ -72,14 +79,20 @@ In the modeling sample, the average purchase rate was about `9.66%`, and among b
 
 I used logistic regression to estimate purchase propensity for the offer:
 
+::: {.analysis-code}
+
 ```python
-clf = rsm.model.logistic(
-    {"tuango": df_model},
-    rvar="buyer",
-    lev="yes",
-    evar=["recency", "frequency", "monetary", "age", "gender", "music"],
+import statsmodels.formula.api as smf
+
+df_model = tuango.loc[tuango["test"] == 1].copy()
+formula = (
+    "buyer_yes ~ recency + frequency + monetary + age "
+    "+ C(gender) + C(music)"
 )
+clf = smf.logit(formula=formula, data=df_model).fit()
 ```
+
+:::
 
 One useful outcome from the model interpretation stage was that `monetary` and `music` emerged as the most important predictors of purchase behavior. That finding is intuitive: customers with stronger historical spend and clear category affinity were more likely to respond to the karaoke promotion. By contrast, `recency` added relatively little once the richer customer history variables were already in the model.
 
@@ -95,13 +108,16 @@ This is the most important strategic insight in the case. Once messaging has a r
 
 Using the observed mean order size and Tuango's fee structure, I calculated a breakeven response rate of about `9.32%`.
 
-```python
-cost = MESSAGE_COST
-avg_ordersize_yes = q2.filter(pl.col("buyer") == "yes").select("mean_ordersize").item()
-margin = TUANGO_FEE * PRICE_PER_SESSION * avg_ordersize_yes
+::: {.analysis-code}
 
-breakeven = cost / margin
+```python
+# Equivalent expression of the case economics.
+avg_ordersize_yes = df_model.loc[df_model["buyer"] == "yes", "ordersize"].mean()
+margin = 0.50 * 49 * avg_ordersize_yes
+breakeven = 9 / margin
 ```
+
+:::
 
 That threshold became the operational cutoff for the rollout.
 
@@ -134,15 +150,16 @@ I then used the logistic model to target only customers whose predicted response
 
 The targeting step itself was straightforward: score the rollout audience, compare each score with the breakeven rate, and keep only the customers whose expected response exceeded the economic hurdle.
 
-```python
-rollout_scored = clf.predict(data={"rollout": tuango_rollout})["rollout"]
+::: {.analysis-code}
 
-targeted_rollout = (
-    rollout_scored
-    .with_columns((pl.col("pred_yes") >= breakeven).alias("target"))
-    .filter(pl.col("target"))
-)
+```python
+# Apply the fitted model; keep the training categorical encodings.
+rollout_scored = tuango.loc[tuango["test"] == 0].copy()
+rollout_scored["pred_yes"] = clf.predict(rollout_scored)
+targeted_rollout = rollout_scored.loc[rollout_scored["pred_yes"] > breakeven]
 ```
+
+:::
 
 The model-based targeting policy produced much stronger projected economics:
 
@@ -151,29 +168,48 @@ The model-based targeting policy produced much stronger projected economics:
 - projected profit: about `810,139 RMB`
 - projected return on marketing expenditure: about `51.7%`
 
+The notebook uses two different order-size summaries here. The **9.32% cutoff** uses the mean of 3.941 sessions across all pre-test buyers. The **810,139 RMB projection** uses about 3.970 sessions among pre-test buyers who also meet the targeting rule. Keeping the overall buyer mean for both policies would instead project about **792,885 RMB** for targeting. The selection remains the same; the revenue assumption changes.
+
+::: {.analysis-code}
+
+```python
+eligible_buyers = (df_model["buyer"] == "yes") & (clf.predict(df_model) > breakeven)
+selected_order_mean = df_model.loc[eligible_buyers, "ordersize"].mean()
+expected_profit = (
+    targeted_rollout["pred_yes"].sum() * 0.50 * 49 * selected_order_mean
+    - len(targeted_rollout) * 9
+)
+```
+
+:::
+
 The business logic is straightforward: send fewer messages, but send them to people who are much more likely to respond profitably.
 
-## Rollout Evaluation On Post Data
+## Retrospective Policy Evaluation
 
-A strong portfolio case should go beyond projected model performance, so I also paid close attention to the post-rollout evaluation. In the notebook, I re-created the targeting logic on `tuango_post.parquet` and compared "target all" with logit-based targeting using actual outcomes.
+The case supplied outcomes for all remaining customers because everyone received the offer. I applied the previously fitted targeting rule to `tuango_post.parquet`, restricted evaluation to `test = 0`, and compared full-audience economics with the revenue and assumed contact cost for the subset the rule would have selected. This is retrospective policy accounting on observed case outcomes.
 
 That comparison is the most convincing result in the project:
+
+::: {.analysis-code}
 
 ```text
 Target All      profit ≈ 111,712.5 RMB   rome ≈ 0.031
 Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566
 ```
 
-So even after moving from the planning stage to realized rollout results, the selective targeting policy dramatically outperformed the naive strategy of contacting everyone.
+:::
+
+The selected subset has stronger economics in these data. This supports the targeting rule under the case assumptions; it is not a separate trial in which customers were randomized between the two rollout policies.
 
 Two numbers summarize the difference:
 
-- profit rose from roughly `112k RMB` to `887k RMB`
-- marketing return increased from about `3.1%` to `56.6%`
+- calculated policy profit: roughly `112k RMB` for everyone versus `887k RMB` for the selected subset
+- calculated marketing return: about `3.1%` versus `56.6%`
 
 That is the kind of lift that makes a targeting model operationally worthwhile.
 
-![Projected and realized campaign economics both favor selective targeting over sending the offer to everyone.](assets/tuango_profit_comparison.png)
+![Planning projections and retrospective accounting on supplied post data both favor the selected subset; the latter is not an independently deployed targeting experiment.](assets/tuango_profit_comparison.png)
 
 ## My Interpretation
 
@@ -195,9 +231,9 @@ It also reflects an approach I want my portfolio to show consistently: not just 
 
 ## Scope and Interpretation
 
-The projected figures use the case’s 9 RMB messaging-cost assumption. The realized comparison is an evaluation on the supplied post-rollout case data, not a claim of independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.
+The projected figures use the case’s 9 RMB messaging-cost assumption. The post-data comparison uses observed purchases and the assumed 9 RMB economic cost per contact, which includes estimated channel fatigue rather than only cash expenditure. It does not measure the causal effect of withholding messages or independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.
 
 ## Technical Notes
 
-- Tools: `Python`, `Polars`, `pyrsm`, `plotnine`
+- Tools: `Python`, `pandas`, `statsmodels`, `pyrsm`, plotting libraries
 - Methods: logistic regression, permutation importance, threshold optimization, rollout evaluation
