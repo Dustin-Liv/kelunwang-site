@@ -7,64 +7,45 @@ format:
 ---
 
 ```{=html}
-<main class="landing-canvas">
+<div class="landing-canvas">
 <section class="home-intro">
 <div class="intro-copy reveal">
-<p class="kicker">Kelun Wang · Analytics &amp; decision science</p>
-<h1 class="intro-greeting"><span class="soft">Hey there, I’m</span> Kelun 👋</h1>
-<p class="intro-lede">Welcome to my analytics notebook 📓 — a growing collection of experiments, models, and business questions I have enjoyed taking apart.</p>
-<p class="intro-note">Currently looking for <strong>data, product analytics, and business analytics</strong> roles where technical work changes what a team does next.</p>
+<p class="kicker">Investment Research | Strategy | Business Analytics</p>
+<h1 class="intro-greeting"><span class="soft">Hello, I’m</span> Kelun.</h1>
+<p class="intro-lede">I like getting up to speed on unfamiliar industries and figuring out what actually drives their economics. I usually start with the industry structure and key business variables, then test the initial view against company fundamentals, primary research, and data.</p>
 <div class="intro-context">
-<p class="intro-context-lede">Finance taught me to ask where value comes from. <span>Analytics lets me test the answer.</span></p>
-<p>I care about the bridge between a technically correct model and a useful decision: define the action first, choose a method that fits the evidence, and communicate the tradeoffs clearly.</p>
-<p>Outside the notebook, I am turning coursework into durable portfolio work and learning how strong analytics teams turn uncertainty into momentum.</p>
+<p>I studied Finance at Peking University and am completing an MS in Business Analytics at UC San Diego. My experience includes sell-side research on the EV battery and materials value chain, on-site research of manufacturing companies, structured finance, asset-management research, and academic work on local-government debt and regional financial risk.</p>
+<p>Most recently, I worked on a sovereign-risk framework covering six countries and 20+ indicators, combining investment research with Python-based data pipelines, quantitative scoring, and AI-assisted research. I am especially interested in AI, technology, advanced manufacturing, and other industries where changes in technology can reshape business models and competitive dynamics.</p>
 </div>
 <div class="text-links">
 <a href="portfolio.html">Explore selected work <span aria-hidden="true">↗</span></a>
-<a href="files/resume.pdf" target="_blank">Open resume <span aria-hidden="true">↗</span></a>
+<a href="files/Kelun_Wang_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+<a href="mailto:career@kelunwang.com">Email <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div class="home-profile-panel reveal">
 <figure class="home-profile-photo">
 <img src="files/178478272200-249.WEBP" alt="Kelun Wang with a cat">
-<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SAN DIEGO &amp; SAN JOSE</span><span class="profile-status">OPEN TO ANALYTICS OPPORTUNITIES</span></figcaption>
+<figcaption><span class="availability-dot" aria-hidden="true"></span><span class="profile-location">SHANGHAI, CHINA</span><span class="profile-status">OPEN TO RESEARCH, STRATEGY &amp; ANALYTICS ROLES</span></figcaption>
 </figure>
 </div>
 </section>
-<section class="home-skills reveal" aria-labelledby="home-skills-heading">
-<div class="skills-section-heading">
-<h2 id="home-skills-heading">Tools for turning evidence into action.</h2>
-</div>
-<div class="skill-groups" aria-label="Skills and tools">
-<section class="skill-group" aria-labelledby="technical-skills-heading">
-<h3 id="technical-skills-heading">Technical &amp; data</h3>
-<div class="skill-logo-grid">
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""><span class="skill-fallback">Py</span><span class="skill-tooltip">Python</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt=""><span class="skill-fallback">SQL</span><span class="skill-tooltip">SQL</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
+<section class="home-focus reveal" aria-labelledby="focus-heading">
+<p class="kicker">My approach</p>
+<h2 id="focus-heading">What I work on</h2>
+<div class="focus-grid">
+<article><span class="kicker">01 / Research</span><h3>Investment &amp; industry research</h3><p>Industry structure, company fundamentals, primary research, and investment-relevant synthesis.</p></article>
+<article><span class="kicker">02 / Strategy</span><h3>Strategy &amp; business analysis</h3><p>Turning ambiguous questions into structured analyses and decision frameworks.</p></article>
+<article><span class="kicker">03 / Analytics</span><h3>Analytics</h3><p>Python, SQL, experimentation, causal inference, forecasting, and data visualization when they improve the quality of a business decision.</p></article>
 </div>
 </section>
-<section class="skill-group" aria-labelledby="finance-skills-heading">
-<h3 id="finance-skills-heading">Analytics &amp; finance</h3>
-<div class="skill-logo-grid">
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
-<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
-<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
+<section class="home-selected reveal" aria-labelledby="selected-heading">
+<div class="section-heading-row"><div><p class="kicker">From questions to evidence</p><h2 id="selected-heading">Selected work</h2></div><a href="portfolio.html">View all five projects ↗</a></div>
+<div class="selected-links">
+<a href="projects/chessboard-sovereign-risk-index/index.html"><span class="kicker">01 / Sovereign risk</span><h3>Chessboard Sovereign Risk Index <span aria-hidden="true">↗</span></h3><p>A six-country framework connecting investment research, data, and quantitative scoring.</p></a>
+<a href="projects/local-government-debt-risk/index.html"><span class="kicker">02 / Financial research</span><h3>Local-government debt &amp; regional risk <span aria-hidden="true">↗</span></h3><p>Scenario-based research on off-balance-sheet debt and its growth dynamics.</p></a>
+<a href="projects/creative-gaming-uplift/index.html"><span class="kicker">03 / Causal inference</span><h3>Who should see the ad? <span aria-hidden="true">↗</span></h3><p>Using incremental effects to guide marketing-budget allocation at Creative Gaming.</p></a>
 </div>
 </section>
-<section class="skill-group" aria-labelledby="language-skills-heading">
-<h3 id="language-skills-heading">Languages</h3>
-<div class="skill-logo-grid">
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1fa-1f1f8.svg" alt=""><span class="skill-fallback">EN</span><span class="skill-tooltip">English · Professional working proficiency</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1e8-1f1f3.svg" alt=""><span class="skill-fallback">中</span><span class="skill-tooltip">Chinese · Native proficiency</span></span>
 </div>
-</section>
-</section>
-</main>
 ```

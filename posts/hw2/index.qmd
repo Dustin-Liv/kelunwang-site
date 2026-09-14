@@ -44,9 +44,7 @@ find_data_path <- function() {
   candidates <- c(
     "HW2/njmin/public.dat",
     "../HW2/njmin/public.dat",
-    "../../HW2/njmin/public.dat",
-    "../../../HW2/njmin/public.dat",
-    "/Users/dustinwang/git/MGTA 495 Marketing/HW2/njmin/public.dat"
+    "../../HW2/njmin/public.dat"
   )
 
   hit <- candidates[file.exists(candidates)][1]

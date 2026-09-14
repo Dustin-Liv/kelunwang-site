@@ -1,0 +1,42 @@
+---
+title: "Chessboard Sovereign Risk Index"
+subtitle: "A six-country framework combining investment research, structured data, and AI-assisted research"
+author: "Kelun Wang"
+date: "2026-06-01"
+categories: [Investment Research, Sovereign Risk, Decision Modeling]
+description: "A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring."
+---
+
+## The research question
+
+How can a broad question about sovereign competitiveness and risk become a consistent framework for comparing countries? The Chessboard Sovereign Risk Index (CSI), a Gramercy Funds × UC San Diego Rady project, brought together economic, infrastructure, resource, and governance signals in an investment-oriented research framework.
+
+The project ran from January to June 2026 and covered **six countries and 20+ indicators**. The aim was to make the evidence and assumptions behind a cross-country comparison more consistent and reviewable.
+
+## My role
+
+As project lead, I coordinated framework design, workstream alignment, deliverable reviews, and client communication. I primarily owned the **Substrate Demand** and **Compute Infrastructure** workstreams, including indicator design, data processing, and interpretation, and reviewed the other workstreams.
+
+My work also included standardized scoring, model and code reviews, and the final client presentation.
+
+## Data and research approach
+
+The framework drew on more than 10 public data sources and APIs. Python-based pipelines supported data collection and preparation, while standardized scoring and adjustable weights enabled consistent comparison across indicators.
+
+Structured APIs were the primary source. Where information was missing or unstructured, AI-assisted research supported evidence gathering, followed by human review and source verification before incorporation.
+
+## Reliability and validation
+
+Cross-source checks helped assess the consistency of the evidence. I contributed to Cohen’s Kappa inter-rater reliability testing for subjective scoring, alongside framework and model reviews. These checks supported reproducibility and auditability; they did not remove the need for investment judgment.
+
+## Output
+
+The project produced a composite scoring framework and an investment-oriented set of signals. I presented the methodology and findings to the client and led delivery of the model, code, and research package in June 2026 for the client’s deployment.
+
+## Public scope
+
+This page is a high-level project overview. Source code and selected underlying materials are not public due to project confidentiality.
+
+<!-- TODO: add sanitized CSI deck after owner approval -->
+
+[Explore selected work](../../portfolio.qmd)

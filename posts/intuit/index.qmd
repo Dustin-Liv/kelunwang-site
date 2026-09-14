@@ -2,6 +2,7 @@
 title: "Modeling QuickBooks Upgrade Response at Intuit"
 subtitle: "Choosing whom to mail in a wave-2 upsell campaign"
 author: "Kelun Wang"
+categories: [Customer Analytics, Machine Learning, Profit Optimization]
 date: "2026-04-19"
 description: "A customer targeting case study that compares logistic regression and neural networks to optimize a wave-2 upgrade mailing for Intuit QuickBooks."
 execute:
@@ -114,11 +115,15 @@ In the test sample, the best rule was:
 - expected test profit: about `10,578`
 - expected test responders: about `309`
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
+
 | Model | Test AUC | Selected Customers | Expected Population Profit |
 |---|---:|---:|---:|
 | Baseline Logistic | 0.754 | 6,188 | 312,086 |
 | Feature Logistic | 0.754 | 6,212 | 311,855 |
 | MLP | 0.743 | 5,643 | 377,367 |
+
+:::
 
 ![The MLP does not win on AUC, but it produces the highest projected campaign profit and therefore the best mailing rule.](assets/intuit_model_comparison.png)
 
@@ -164,16 +169,9 @@ If I were presenting this to a CRM or growth team, I would frame the recommendat
 
 That separation between "understanding" and "execution" is one of the most useful lessons in the project.
 
-## Why This Belongs In My Portfolio
+## Scope and Interpretation
 
-This case demonstrates several strengths I want my portfolio to show:
-
-- translating campaign data into a targeting decision
-- engineering features from customer purchase history
-- comparing interpretable and non-linear models
-- evaluating models using profit rather than only predictive accuracy
-
-It also fits well with the rest of my work because it extends a theme I care about: using analytics to make customer outreach more selective, more efficient, and more defensible.
+The population results are projections for this historical case, conditional on the sample being representative and on the stated mailing cost, margin, and 50% wave-2 response adjustment. They are not observed company-wide campaign results. A future rollout would need to validate these assumptions against current customer behavior.
 
 ## Technical Notes
 

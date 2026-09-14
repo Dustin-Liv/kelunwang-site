@@ -1,19 +1,29 @@
 project:
   type: website
-  output-dir: docs  # <-- add this
+  output-dir: docs
   render:
-    - "*.qmd"
-    - "posts/**/*.qmd"
-    - "projects/**/*.qmd"
-    - "!HW*/"
-    - "!Class*/"
-    - "!mgta495s-site-stan/"
+    - index.qmd
+    - resume.qmd
+    - portfolio.qmd
+    - contact.qmd
+    - projects/chessboard-sovereign-risk-index/index.qmd
+    - projects/local-government-debt-risk/index.qmd
+    - projects/creative-gaming-uplift/index.qmd
+    - posts/intuit/index.qmd
+    - posts/tuango/index.qmd
+  resources:
+    - CNAME
+    - .nojekyll
+    - files/Kelun_Wang_Resume.pdf
+    - files/resume.pdf
 
 
 website:
   title: "Kelun Wang"
   favicon: files/favicon.svg
-  search: true
+  site-url: "https://kelunwang.com"
+  description: "Kelun Wang - investment research, strategy, and business analytics."
+  search: false
   navbar:
     left:
       - href: index.qmd
@@ -21,7 +31,7 @@ website:
       - href: resume.qmd
         text: Resume
       - href: portfolio.qmd
-        text: Work
+        text: Selected Work
       - href: contact.qmd
         text: Contact
     right:
@@ -30,10 +40,10 @@ website:
       - icon: github
         href: https://github.com/Dustin-Liv
       - icon: envelope
-        href: mailto:kelun0925@gmail.com
+        href: mailto:career@kelunwang.com
   page-footer:
     left: "Kelun Wang"
-    center: "Technical portfolio for analytics, experimentation, and product-minded data work."
+    center: "Investment Research | Strategy | Business Analytics"
     right: "[LinkedIn](https://www.linkedin.com/in/kelunwang) · [GitHub](https://github.com/Dustin-Liv)"
 
 format:

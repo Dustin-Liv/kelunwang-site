@@ -66,12 +66,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
 <link href="../../files/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -87,18 +83,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -329,7 +313,6 @@ window.Quarto = {
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -345,7 +328,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+<span class="menu-text">Selected Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -364,7 +347,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:kelun0925@gmail.com"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:career@kelunwang.com"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -393,7 +376,7 @@ window.Quarto = {
   <li><a href="#what-the-tree-model-added" id="toc-what-the-tree-model-added" class="nav-link" data-scroll-target="#what-the-tree-model-added">What The Tree Model Added</a></li>
   <li><a href="#what-a-persuadable-player-looked-like" id="toc-what-a-persuadable-player-looked-like" class="nav-link" data-scroll-target="#what-a-persuadable-player-looked-like">What A Persuadable Player Looked Like</a></li>
   <li><a href="#what-i-would-tell-a-growth-team" id="toc-what-i-would-tell-a-growth-team" class="nav-link" data-scroll-target="#what-i-would-tell-a-growth-team">What I Would Tell A Growth Team</a></li>
-  <li><a href="#why-i-kept-this-in-my-portfolio" id="toc-why-i-kept-this-in-my-portfolio" class="nav-link" data-scroll-target="#why-i-kept-this-in-my-portfolio">Why I Kept This In My Portfolio</a></li>
+  <li><a href="#scope-and-interpretation" id="toc-scope-and-interpretation" class="nav-link" data-scroll-target="#scope-and-interpretation">Scope and Interpretation</a></li>
   <li><a href="#technical-footnote" id="toc-technical-footnote" class="nav-link" data-scroll-target="#technical-footnote">Technical Footnote</a></li>
   </ul>
 </nav>
@@ -406,7 +389,12 @@ window.Quarto = {
 <div class="quarto-title">
 <h1 class="title">Who Should See the Ad? Uplift Modeling at Creative Gaming</h1>
 <p class="subtitle lead">A causal targeting case for the Zalon campaign</p>
-</div>
+  <div class="quarto-categories">
+    <div class="quarto-category">Causal Inference</div>
+    <div class="quarto-category">Marketing Analytics</div>
+    <div class="quarto-category">Decision Modeling</div>
+  </div>
+  </div>
 
 <div>
   <div class="description">
@@ -439,12 +427,12 @@ window.Quarto = {
 </header>
 
 
-<p>Creative Gaming was one of the most useful cases in my MSBA coursework because it forced me to answer a better question than the usual “who is likely to buy?” In this campaign, the real goal was to figure out <strong>who is likely to buy because of the ad</strong>.</p>
+<p>This Creative Gaming case asks where advertising creates incremental value. The goal is to identify <strong>who is likely to buy because of the ad</strong>, then use that evidence to allocate the campaign budget.</p>
 <p>That difference sounds subtle, but it changes the entire modeling strategy. A standard response model can easily overvalue users who were already going to convert on their own. An uplift model tries to isolate the incremental effect of outreach and spend money only where the ad actually moves behavior.</p>
 <section id="why-this-case-was-different" class="level2">
 <h2 class="anchored" data-anchor-id="why-this-case-was-different">Why This Case Was Different</h2>
 <p>The business setup was centered on a campaign for <strong>Zalon</strong>, a paid in-game offer. Haruki, the decision-maker in the case, wanted to choose whom to target using experimental evidence rather than intuition.</p>
-<p>The assignment provided a rare and valuable structure:</p>
+<p>The case data provided a treatment-control structure:</p>
 <ul>
 <li>a <code>30,000</code>-user organic control group that did <strong>not</strong> receive an ad</li>
 <li>a <code>30,000</code>-user randomized ad group that <strong>did</strong> receive an ad</li>
@@ -502,6 +490,7 @@ The teal line is the better causal alternative: rank users by the difference bet
 </div>
 <p>What I like about this chart is that it shows the business mistake very clearly. The propensity model still finds responsive users, but the uplift model does a better job concentrating truly persuadable users near the top of the list. That is exactly where paid acquisition and CRM teams make money.</p>
 <p>At a fixed rollout depth of <code>25%</code> of the <code>120,000</code>-user deployment population, the notebook estimated:</p>
+<div class="table-responsive" role="region" tabindex="0" aria-label="Campaign comparison table">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
@@ -536,6 +525,7 @@ The teal line is the better causal alternative: rank users by the difference bet
 </tr>
 </tbody>
 </table>
+</div>
 <p>So even before tuning the optimal cutoff, uplift modeling generated about <strong>$3,461</strong> more incremental profit than the comparable propensity rule.</p>
 </section>
 <section id="the-more-important-question-was-how-deep-should-we-go" class="level2">
@@ -561,6 +551,7 @@ The teal line is the better causal alternative: rank users by the difference bet
 </figure>
 </div>
 <p>The optimal rules from the notebook were:</p>
+<div class="table-responsive" role="region" tabindex="0" aria-label="Campaign comparison table">
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -592,6 +583,7 @@ The teal line is the better causal alternative: rank users by the difference bet
 </tr>
 </tbody>
 </table>
+</div>
 <p>That table is the real punchline of the case. The uplift model did not just reorder the same audience a little better. It changed the recommended budget allocation and the optimal size of the campaign.</p>
 </section>
 <section id="what-the-tree-model-added" class="level2">
@@ -647,16 +639,9 @@ The teal line is the better causal alternative: rank users by the difference bet
 </ul>
 <p>That recommendation is what makes this project portfolio-worthy for me. It moves beyond model fitting and into resource allocation.</p>
 </section>
-<section id="why-i-kept-this-in-my-portfolio" class="level2">
-<h2 class="anchored" data-anchor-id="why-i-kept-this-in-my-portfolio">Why I Kept This In My Portfolio</h2>
-<p>This case shows several things I want employers to see:</p>
-<ul>
-<li>I can work from randomized treatment-control data rather than only observational data</li>
-<li>I understand the difference between prediction and causation in targeting problems</li>
-<li>I can connect model outputs to rollout depth, cost assumptions, and profit</li>
-<li>I can turn a classroom notebook into a business-facing recommendation</li>
-</ul>
-<p>It is one of the clearest examples in my coursework of using analytics to answer not just “who will respond?” but “where does the ad create value?”</p>
+<section id="scope-and-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="scope-and-interpretation">Scope and Interpretation</h2>
+<p>This is an analytics case study. Profit figures are estimates under the case’s audience, revenue, and advertising-cost assumptions, rather than audited results from a live campaign. The comparison illustrates how causal targeting can change resource allocation; a production rollout would need prospective validation.</p>
 </section>
 <section id="technical-footnote" class="level2">
 <h2 class="anchored" data-anchor-id="technical-footnote">Technical Footnote</h2>
@@ -755,7 +740,7 @@ The teal line is the better causal alternative: rank users by the difference bet
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kelunwang\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1089,7 +1074,7 @@ The teal line is the better causal alternative: rank users by the difference bet
 <p>Kelun Wang</p>
 </div>   
     <div class="nav-footer-center">
-<p>Technical portfolio for analytics, experimentation, and product-minded data work.</p>
+<p>Investment Research | Strategy | Business Analytics</p>
 </div>
     <div class="nav-footer-right">
 <p><a href="https://www.linkedin.com/in/kelunwang">LinkedIn</a> · <a href="https://github.com/Dustin-Liv">GitHub</a></p>
