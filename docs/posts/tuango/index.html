@@ -66,12 +66,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
 <link href="../../files/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -87,18 +83,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -300,7 +284,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -316,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+<span class="menu-text">Selected Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -335,7 +318,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:kelun0925@gmail.com"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:career@kelunwang.com"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -366,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-happens-under-model-based-targeting" id="toc-what-happens-under-model-based-targeting" class="nav-link" data-scroll-target="#what-happens-under-model-based-targeting">What Happens Under Model-Based Targeting?</a></li>
   <li><a href="#rollout-evaluation-on-post-data" id="toc-rollout-evaluation-on-post-data" class="nav-link" data-scroll-target="#rollout-evaluation-on-post-data">Rollout Evaluation On Post Data</a></li>
   <li><a href="#my-interpretation" id="toc-my-interpretation" class="nav-link" data-scroll-target="#my-interpretation">My Interpretation</a></li>
-  <li><a href="#why-this-belongs-in-my-portfolio" id="toc-why-this-belongs-in-my-portfolio" class="nav-link" data-scroll-target="#why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</a></li>
+  <li><a href="#scope-and-interpretation" id="toc-scope-and-interpretation" class="nav-link" data-scroll-target="#scope-and-interpretation">Scope and Interpretation</a></li>
   <li><a href="#technical-notes" id="toc-technical-notes" class="nav-link" data-scroll-target="#technical-notes">Technical Notes</a></li>
   </ul>
 </nav>
@@ -379,7 +362,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-title">
 <h1 class="title">Targeting Mobile App Messages at Tuango</h1>
 <p class="subtitle lead">A profit-based targeting case for mobile deal offers</p>
-</div>
+  <div class="quarto-categories">
+    <div class="quarto-category">Customer Analytics</div>
+    <div class="quarto-category">Targeting</div>
+    <div class="quarto-category">Campaign Economics</div>
+  </div>
+  </div>
 
 <div>
   <div class="description">
@@ -491,6 +479,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>breakeven <span class="op">=</span> cost <span class="op">/</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>That threshold became the operational cutoff for the rollout.</p>
 <p>The table below is the key decision summary I would show to a marketing manager before launch:</p>
+<div class="table-responsive" role="region" tabindex="0" aria-label="Campaign comparison table">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -525,6 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="what-happens-if-tuango-targets-everyone" class="level2">
 <h2 class="anchored" data-anchor-id="what-happens-if-tuango-targets-everyone">What Happens If Tuango Targets Everyone?</h2>
@@ -588,10 +578,9 @@ Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566</code></pre>
 </ul>
 <p>If I were communicating this to a growth or CRM team, my recommendation would be clear: keep the mobile channel selective, use the model to filter the audience, and treat irrelevant messaging as a real cost because it degrades long-term customer contactability.</p>
 </section>
-<section id="why-this-belongs-in-my-portfolio" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-belongs-in-my-portfolio">Why This Belongs In My Portfolio</h2>
-<p>This project reflects the kind of analytics work I enjoy most: turning a real business constraint into a decision rule that improves profit. It sits at the intersection of marketing analytics, experimentation, customer targeting, and model interpretation.</p>
-<p>It also reflects an approach I want my portfolio to show consistently: not just building a model, but asking whether the model changes what the business should do.</p>
+<section id="scope-and-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="scope-and-interpretation">Scope and Interpretation</h2>
+<p>The projected figures use the case’s 9 RMB messaging-cost assumption. The realized comparison is an evaluation on the supplied post-rollout case data, not a claim of independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.</p>
 </section>
 <section id="technical-notes" class="level2">
 <h2 class="anchored" data-anchor-id="technical-notes">Technical Notes</h2>
@@ -690,7 +679,7 @@ Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kelunwang\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1024,7 +1013,7 @@ Logit Targeting profit ≈ 887,423.0 RMB   rome ≈ 0.566</code></pre>
 <p>Kelun Wang</p>
 </div>   
     <div class="nav-footer-center">
-<p>Technical portfolio for analytics, experimentation, and product-minded data work.</p>
+<p>Investment Research | Strategy | Business Analytics</p>
 </div>
     <div class="nav-footer-right">
 <p><a href="https://www.linkedin.com/in/kelunwang">LinkedIn</a> · <a href="https://github.com/Dustin-Liv">GitHub</a></p>

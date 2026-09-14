@@ -2,11 +2,12 @@
 title: "Who Should See the Ad? Uplift Modeling at Creative Gaming"
 subtitle: "A causal targeting case for the Zalon campaign"
 author: "Kelun Wang"
+categories: [Causal Inference, Marketing Analytics, Decision Modeling]
 date: "2026-04-19"
 description: "A marketing analytics case study that uses treatment-control data to rank persuadable users, compare uplift against propensity targeting, and turn model scores into campaign profit."
 ---
 
-Creative Gaming was one of the most useful cases in my MSBA coursework because it forced me to answer a better question than the usual "who is likely to buy?" In this campaign, the real goal was to figure out **who is likely to buy because of the ad**.
+This Creative Gaming case asks where advertising creates incremental value. The goal is to identify **who is likely to buy because of the ad**, then use that evidence to allocate the campaign budget.
 
 That difference sounds subtle, but it changes the entire modeling strategy. A standard response model can easily overvalue users who were already going to convert on their own. An uplift model tries to isolate the incremental effect of outreach and spend money only where the ad actually moves behavior.
 
@@ -14,7 +15,7 @@ That difference sounds subtle, but it changes the entire modeling strategy. A st
 
 The business setup was centered on a campaign for **Zalon**, a paid in-game offer. Haruki, the decision-maker in the case, wanted to choose whom to target using experimental evidence rather than intuition.
 
-The assignment provided a rare and valuable structure:
+The case data provided a treatment-control structure:
 
 - a `30,000`-user organic control group that did **not** receive an ad
 - a `30,000`-user randomized ad group that **did** receive an ad
@@ -84,10 +85,14 @@ What I like about this chart is that it shows the business mistake very clearly.
 
 At a fixed rollout depth of `25%` of the `120,000`-user deployment population, the notebook estimated:
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
+
 | Model family | Ranking rule | Targeted share | Customers targeted | Net incremental profit |
 |---|---|---:|---:|---:|
 | Logistic Regression | Propensity | 25% | 30,000 | $19,266 |
 | Logistic Regression | Uplift | 25% | 30,000 | $22,727 |
+
+:::
 
 So even before tuning the optimal cutoff, uplift modeling generated about **$3,461** more incremental profit than the comparable propensity rule.
 
@@ -116,12 +121,16 @@ This is where the uplift framing became much more valuable. The best rollout rul
 
 The optimal rules from the notebook were:
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
+
 | Strategy | Best targeting depth | Net incremental profit |
 |---|---:|---:|
 | Logistic Propensity | 15% | $32,213 |
 | Logistic Uplift | 25% | $45,908 |
 | XGBoost Propensity | 20% | $41,414 |
 | XGBoost Uplift | 30% | $59,161 |
+
+:::
 
 That table is the real punchline of the case. The uplift model did not just reorder the same audience a little better. It changed the recommended budget allocation and the optimal size of the campaign.
 
@@ -178,16 +187,9 @@ If I were presenting this case to a marketing or growth lead, my recommendation 
 
 That recommendation is what makes this project portfolio-worthy for me. It moves beyond model fitting and into resource allocation.
 
-## Why I Kept This In My Portfolio
+## Scope and Interpretation
 
-This case shows several things I want employers to see:
-
-- I can work from randomized treatment-control data rather than only observational data
-- I understand the difference between prediction and causation in targeting problems
-- I can connect model outputs to rollout depth, cost assumptions, and profit
-- I can turn a classroom notebook into a business-facing recommendation
-
-It is one of the clearest examples in my coursework of using analytics to answer not just "who will respond?" but "where does the ad create value?"
+This is an analytics case study. Profit figures are estimates under the case’s audience, revenue, and advertising-cost assumptions, rather than audited results from a live campaign. The comparison illustrates how causal targeting can change resource allocation; a production rollout would need prospective validation.
 
 ## Technical Footnote
 

@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kelun Wang">
-<meta name="dcterms.date" content="2026-05-13">
-<meta name="description" content="A replication of selected results from Card and Krueger (1994), including summary statistics, a difference-in-differences comparison, and a reduced-form regression.">
+<meta name="dcterms.date" content="2026-06-01">
+<meta name="description" content="A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring.">
 
-<title>Replicating Card and Krueger (1994) – Kelun Wang</title>
+<title>Chessboard Sovereign Risk Index – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,12 +31,8 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
 <link href="../../files/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -52,18 +48,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/bootstrap/bootstrap-dark-4ee3db49c2535a8f187f0d04f590a1ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-09bcd2438ddda8166a810b4ec224e0a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -79,35 +63,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -294,7 +249,6 @@ window.Quarto = {
     <span class="navbar-title">Kelun Wang</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -310,7 +264,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+<span class="menu-text">Selected Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -329,7 +283,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:kelun0925@gmail.com"> <i class="bi bi-envelope" role="img">
+    <a class="nav-link" href="mailto:career@kelunwang.com"> <i class="bi bi-envelope" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -350,15 +304,12 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#data-and-variable-construction" id="toc-data-and-variable-construction" class="nav-link" data-scroll-target="#data-and-variable-construction">Data and Variable Construction</a></li>
-  <li><a href="#replicating-table-2" id="toc-replicating-table-2" class="nav-link" data-scroll-target="#replicating-table-2">Replicating Table 2</a></li>
-  <li><a href="#replicating-table-3" id="toc-replicating-table-3" class="nav-link" data-scroll-target="#replicating-table-3">Replicating Table 3</a></li>
-  <li><a href="#replicating-table-4-column-i" id="toc-replicating-table-4-column-i" class="nav-link" data-scroll-target="#replicating-table-4-column-i">Replicating Table 4, Column (i)</a></li>
-  <li><a href="#why-this-supports-a-causal-conclusion" id="toc-why-this-supports-a-causal-conclusion" class="nav-link" data-scroll-target="#why-this-supports-a-causal-conclusion">Why This Supports a Causal Conclusion</a></li>
-  <li><a href="#one-additional-thing-visualizing-the-main-difference-in-differences-result" id="toc-one-additional-thing-visualizing-the-main-difference-in-differences-result" class="nav-link" data-scroll-target="#one-additional-thing-visualizing-the-main-difference-in-differences-result">One Additional Thing: Visualizing the Main Difference-in-Differences Result</a></li>
-  <li><a href="#comparison-with-the-published-values" id="toc-comparison-with-the-published-values" class="nav-link" data-scroll-target="#comparison-with-the-published-values">Comparison with the Published Values</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#the-research-question" id="toc-the-research-question" class="nav-link active" data-scroll-target="#the-research-question">The research question</a></li>
+  <li><a href="#my-role" id="toc-my-role" class="nav-link" data-scroll-target="#my-role">My role</a></li>
+  <li><a href="#data-and-research-approach" id="toc-data-and-research-approach" class="nav-link" data-scroll-target="#data-and-research-approach">Data and research approach</a></li>
+  <li><a href="#reliability-and-validation" id="toc-reliability-and-validation" class="nav-link" data-scroll-target="#reliability-and-validation">Reliability and validation</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">Output</a></li>
+  <li><a href="#public-scope" id="toc-public-scope" class="nav-link" data-scroll-target="#public-scope">Public scope</a></li>
   </ul>
 </nav>
     </div>
@@ -368,13 +319,18 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Replicating Card and Krueger (1994)</h1>
-<p class="subtitle lead">Minimum Wages and Employment in New Jersey and Pennsylvania Fast-Food Restaurants</p>
-</div>
+<h1 class="title">Chessboard Sovereign Risk Index</h1>
+<p class="subtitle lead">A six-country framework combining investment research, structured data, and AI-assisted research</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Investment Research</div>
+    <div class="quarto-category">Sovereign Risk</div>
+    <div class="quarto-category">Decision Modeling</div>
+  </div>
+  </div>
 
 <div>
   <div class="description">
-    A replication of selected results from Card and Krueger (1994), including summary statistics, a difference-in-differences comparison, and a reduced-form regression.
+    A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring.
   </div>
 </div>
 
@@ -391,7 +347,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 13, 2026</p>
+      <p class="date">June 1, 2026</p>
     </div>
   </div>
   
@@ -403,300 +359,34 @@ window.Quarto = {
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Minimum-wage debates usually sound simple: if wages are forced up, employment should fall. Card and Krueger’s 1994 paper became so influential because it tested that prediction with a clean real-world policy change rather than with theory alone. Their setting is especially intuitive. New Jersey raised its minimum wage from <code>$4.25</code> to <code>$5.05</code> on April 1, 1992, while nearby fast-food restaurants in eastern Pennsylvania were not exposed to the same increase.</p>
-<p>This post replicates selected results from David Card and Alan Krueger’s <em>Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania</em>. The paper asks a straightforward empirical question: after the New Jersey wage hike, did employment at fast-food restaurants fall relative to similar restaurants in Pennsylvania?</p>
-<p>The design is a classic difference-in-differences comparison. The authors observed stores in both states before and after the policy change, then compared the change in employment across the two groups. That is the core idea I focus on here, because it is both the paper’s main statistical finding and the part that most directly supports a causal interpretation.</p>
-<p>For this homework I replicate:</p>
-<ol type="1">
-<li>part of Table 2 with summary statistics,</li>
-<li>the first three rows and first three columns of Table 3, and</li>
-<li>Table 4, column (i), a reduced-form regression of the change in employment on a New Jersey indicator.</li>
-</ol>
-<p>As an extra step, I also turn the Table 3 comparison into a cleaner visual, since the original paper presents the main result mostly in table form.</p>
+<section id="the-research-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-research-question">The research question</h2>
+<p>How can a broad question about sovereign competitiveness and risk become a consistent framework for comparing countries? The Chessboard Sovereign Risk Index (CSI), a Gramercy Funds × UC San Diego Rady project, brought together economic, infrastructure, resource, and governance signals in an investment-oriented research framework.</p>
+<p>The project ran from January to June 2026 and covered <strong>six countries and 20+ indicators</strong>. The aim was to make the evidence and assumptions behind a cross-country comparison more consistent and reviewable.</p>
 </section>
-<section id="data-and-variable-construction" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-variable-construction">Data and Variable Construction</h2>
-<p>The data come from the <code>njmin/public.dat</code> file distributed with the New Jersey-Pennsylvania fast-food survey. Each observation is a restaurant. Following the original codebook and the sample SAS file, I construct the paper’s key employment variable as:</p>
-<p><span class="math display">\[
-\text{FTE employment} = \text{full-time workers} + \text{managers} + 0.5 \times \text{part-time workers}
-\]</span></p>
-<p>The main outcome for the regression section is the change in FTE employment between wave 1 and wave 2:</p>
-<p><span class="math display">\[
-\Delta \text{Employment} = \text{FTE}_{\text{after}} - \text{FTE}_{\text{before}}
-\]</span></p>
-<p>This setup follows the authors’ original replication materials closely.</p>
-<p>One reason this dataset is so useful for causal analysis is that it includes the same kinds of restaurants in two nearby labor markets at nearly the same moment in time. That does not guarantee perfect comparability, but it gives the authors a plausible control group rather than forcing them to compare New Jersey stores only to themselves over time.</p>
+<section id="my-role" class="level2">
+<h2 class="anchored" data-anchor-id="my-role">My role</h2>
+<p>As project lead, I coordinated framework design, workstream alignment, deliverable reviews, and client communication. I primarily owned the <strong>Substrate Demand</strong> and <strong>Compute Infrastructure</strong> workstreams, including indicator design, data processing, and interpretation, and reviewed the other workstreams.</p>
+<p>My work also included standardized scoring, model and code reviews, and the final client presentation.</p>
 </section>
-<section id="replicating-table-2" class="level2">
-<h2 class="anchored" data-anchor-id="replicating-table-2">Replicating Table 2</h2>
-<p>The first table below reproduces a subset of Table 2 for wave 1, before the minimum-wage increase.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Replication of selected Wave 1 summary statistics from Table 2</caption>
-<colgroup>
-<col style="width: 8%">
-<col style="width: 9%">
-<col style="width: 19%">
-<col style="width: 8%">
-<col style="width: 16%">
-<col style="width: 12%">
-<col style="width: 13%">
-<col style="width: 10%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">state_name</th>
-<th style="text-align: right;">FTE employment</th>
-<th style="text-align: right;">Percentage full-time employees</th>
-<th style="text-align: right;">Starting wage</th>
-<th style="text-align: right;">Wage = $4.25 (percentage)</th>
-<th style="text-align: right;">Price of full meal</th>
-<th style="text-align: right;">Hours open (weekday)</th>
-<th style="text-align: right;">Recruiting bonus</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">New Jersey</td>
-<td style="text-align: right;">20.44</td>
-<td style="text-align: right;">32.85</td>
-<td style="text-align: right;">4.61</td>
-<td style="text-align: right;">32.17</td>
-<td style="text-align: right;">3.35</td>
-<td style="text-align: right;">14.42</td>
-<td style="text-align: right;">23.56</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Pennsylvania</td>
-<td style="text-align: right;">23.33</td>
-<td style="text-align: right;">35.04</td>
-<td style="text-align: right;">4.63</td>
-<td style="text-align: right;">34.21</td>
-<td style="text-align: right;">3.04</td>
-<td style="text-align: right;">14.53</td>
-<td style="text-align: right;">29.11</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>The next table shows comparable wave 2 statistics after the policy change.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Replication of selected Wave 2 summary statistics from Table 2</caption>
-<colgroup>
-<col style="width: 7%">
-<col style="width: 8%">
-<col style="width: 17%">
-<col style="width: 8%">
-<col style="width: 14%">
-<col style="width: 10%">
-<col style="width: 12%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">state_name</th>
-<th style="text-align: right;">FTE employment</th>
-<th style="text-align: right;">Percentage full-time employees</th>
-<th style="text-align: right;">Starting wage</th>
-<th style="text-align: right;">Wage = $5.05 (percentage)</th>
-<th style="text-align: right;">Price of full meal</th>
-<th style="text-align: right;">Hours open (weekday)</th>
-<th style="text-align: right;">Recruiting bonus / special program</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">New Jersey</td>
-<td style="text-align: right;">21.03</td>
-<td style="text-align: right;">35.87</td>
-<td style="text-align: right;">5.08</td>
-<td style="text-align: right;">88.99</td>
-<td style="text-align: right;">3.41</td>
-<td style="text-align: right;">14.42</td>
-<td style="text-align: right;">20.32</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Pennsylvania</td>
-<td style="text-align: right;">21.17</td>
-<td style="text-align: right;">30.38</td>
-<td style="text-align: right;">4.62</td>
-<td style="text-align: right;">1.41</td>
-<td style="text-align: right;">3.03</td>
-<td style="text-align: right;">14.65</td>
-<td style="text-align: right;">23.38</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>These numbers line up closely with the paper. For example, my wave 1 average FTE employment is 20.44 in New Jersey and 23.33 in Pennsylvania, which matches the paper’s reported values of about <code>20.4</code> and <code>23.3</code>. I also recover the sharp rise in starting wages in New Jersey between the two waves.</p>
+<section id="data-and-research-approach" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-research-approach">Data and research approach</h2>
+<p>The framework drew on more than 10 public data sources and APIs. Python-based pipelines supported data collection and preparation, while standardized scoring and adjustable weights enabled consistent comparison across indicators.</p>
+<p>Structured APIs were the primary source. Where information was missing or unstructured, AI-assisted research supported evidence gathering, followed by human review and source verification before incorporation.</p>
 </section>
-<section id="replicating-table-3" class="level2">
-<h2 class="anchored" data-anchor-id="replicating-table-3">Replicating Table 3</h2>
-<p>The core difference-in-differences result appears in Table 3. Below I replicate the first three rows and first three columns requested in the assignment.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Replication of Table 3, rows 1-3 and columns 1-3</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Statistic</th>
-<th style="text-align: right;">Pennsylvania</th>
-<th style="text-align: right;">New Jersey</th>
-<th style="text-align: right;">NJ - PA</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">FTE employment before</td>
-<td style="text-align: right;">23.33</td>
-<td style="text-align: right;">20.44</td>
-<td style="text-align: right;">-2.89</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">FTE employment after</td>
-<td style="text-align: right;">21.17</td>
-<td style="text-align: right;">21.03</td>
-<td style="text-align: right;">-0.14</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Change in mean FTE employment</td>
-<td style="text-align: right;">-2.28</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">2.75</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>The key result is the bottom-right number. Employment fell by about 2.28 FTE workers in Pennsylvania but rose by about 0.47 FTE workers in New Jersey. The resulting difference-in-differences estimate is 2.75 FTE workers, almost identical to the paper’s reported estimate of <code>2.76</code>.</p>
-<p>This is the single most important result in the assignment. If I looked only at New Jersey before and after the law, I might worry that any change was driven by the broader economy, seasonality, or regional demand shocks. The Pennsylvania stores help absorb those common influences. The difference-in-differences estimate therefore asks a narrower and more credible question: how much more did employment change in New Jersey than in a nearby comparison market over the same period?</p>
+<section id="reliability-and-validation" class="level2">
+<h2 class="anchored" data-anchor-id="reliability-and-validation">Reliability and validation</h2>
+<p>Cross-source checks helped assess the consistency of the evidence. I contributed to Cohen’s Kappa inter-rater reliability testing for subjective scoring, alongside framework and model reviews. These checks supported reproducibility and auditability; they did not remove the need for investment judgment.</p>
 </section>
-<section id="replicating-table-4-column-i" class="level2">
-<h2 class="anchored" data-anchor-id="replicating-table-4-column-i">Replicating Table 4, Column (i)</h2>
-<p>Table 4 estimates reduced-form regressions where the dependent variable is the change in FTE employment. Column (i) is the simplest model:</p>
-<p><span class="math display">\[
-\Delta Employment_i = \alpha + \beta \cdot NewJersey_i + \varepsilon_i
-\]</span></p>
-<p>Here, the coefficient on the New Jersey dummy is the same idea as the difference-in-differences comparison above, with the sample restricted in the same way as the authors’ regression setup.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Replication of Table 4, column (i)</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">term</th>
-<th style="text-align: right;">estimate</th>
-<th style="text-align: right;">std_error</th>
-<th style="text-align: left;">p_value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">New Jersey dummy</td>
-<td style="text-align: right;">2.713</td>
-<td style="text-align: right;">1.200</td>
-<td style="text-align: left;">0.024</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Intercept</td>
-<td style="text-align: right;">-2.275</td>
-<td style="text-align: right;">1.082</td>
-<td style="text-align: left;">0.036</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>My estimated coefficient on the New Jersey dummy is 2.713 with a standard error of 1.200. This closely matches Card and Krueger’s reported coefficient of <code>2.33</code> in Table 4, column (i).</p>
-<p>In this simple specification, the regression is just a compact statistical version of the comparison from Table 3. The positive coefficient says that employment changed more favorably in New Jersey than in Pennsylvania over the same period.</p>
+<section id="output" class="level2">
+<h2 class="anchored" data-anchor-id="output">Output</h2>
+<p>The project produced a composite scoring framework and an investment-oriented set of signals. I presented the methodology and findings to the client and led delivery of the model, code, and research package in June 2026 for the client’s deployment.</p>
 </section>
-<section id="why-this-supports-a-causal-conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-supports-a-causal-conclusion">Why This Supports a Causal Conclusion</h2>
-<p>The paper is often taught as a causal inference example because the policy change creates treatment variation across place and time. New Jersey is the treated group, Pennsylvania is the control group, and the before-after comparison is observed for both.</p>
-<p>The key identifying assumption is the parallel-trends idea: in the absence of the policy change, employment in New Jersey fast-food restaurants would have moved similarly to employment in comparable Pennsylvania restaurants. That assumption cannot be proven perfectly with two survey waves, but the research design makes it much more believable than a simple before-after comparison in only one state.</p>
-<p>This is why the Pennsylvania comparison matters so much. It helps difference out regional shocks that hit both areas, such as local business conditions or broader macroeconomic weakness. Under that assumption, the relative change of about 2.75 FTE workers can be interpreted as the causal effect of the minimum-wage increase on fast-food employment in this setting.</p>
-</section>
-<section id="one-additional-thing-visualizing-the-main-difference-in-differences-result" class="level2">
-<h2 class="anchored" data-anchor-id="one-additional-thing-visualizing-the-main-difference-in-differences-result">One Additional Thing: Visualizing the Main Difference-in-Differences Result</h2>
-<p>The paper presents its main result in a table. A visual makes the logic easier to absorb. The figure below traces average FTE employment in each state before and after the policy change and labels the post-policy averages directly.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/did-plot-1.png" class="img-fluid figure-img" width="768"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The picture makes the paper’s main point easier to see than the table alone. Pennsylvania stores experienced a clear decline in average employment, while New Jersey stores moved slightly upward. The vertical gap between those two changes is exactly the difference-in-differences estimate.</p>
-</section>
-<section id="comparison-with-the-published-values" class="level2">
-<h2 class="anchored" data-anchor-id="comparison-with-the-published-values">Comparison with the Published Values</h2>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Replication values versus the published paper</caption>
-<colgroup>
-<col style="width: 65%">
-<col style="width: 14%">
-<col style="width: 19%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Result</th>
-<th style="text-align: right;">Replication</th>
-<th style="text-align: right;">Paper (approx.)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">NJ wave 1 FTE employment</td>
-<td style="text-align: right;">20.44</td>
-<td style="text-align: right;">20.40</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">PA wave 1 FTE employment</td>
-<td style="text-align: right;">23.33</td>
-<td style="text-align: right;">23.30</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NJ wave 2 FTE employment</td>
-<td style="text-align: right;">21.03</td>
-<td style="text-align: right;">21.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">PA wave 2 FTE employment</td>
-<td style="text-align: right;">21.17</td>
-<td style="text-align: right;">21.20</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Difference-in-differences in employment change</td>
-<td style="text-align: right;">2.75</td>
-<td style="text-align: right;">2.76</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Table 4, column (i): coefficient on New Jersey dummy</td>
-<td style="text-align: right;">2.71</td>
-<td style="text-align: right;">2.33</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Overall, the replication is very close. The main employment means, the difference-in-differences estimate, and the Table 4 regression coefficient all line up with the published results.</p>
-</section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>This replication supports Card and Krueger’s headline result: employment in New Jersey fast-food restaurants did not fall relative to Pennsylvania after the minimum wage increased. In my reproduction, the estimated relative employment change is about 2.75 FTE workers, and the simplest reduced-form regression delivers a New Jersey coefficient of 2.71.</p>
-<p>What makes the paper memorable is not just the coefficient itself, but what it challenged. A simple competitive model would have led many readers to expect lower employment after a binding minimum-wage increase. Instead, this case study finds no evidence of the predicted decline in fast-food employment, at least in this setting.</p>
-<p>My main takeaway is that careful research design matters as much as statistical technique. The result is persuasive because the authors compare treated and untreated stores across the same period rather than relying on a raw before-after change in one place. That is what allows a relatively simple difference-in-differences setup to speak to a causal question.</p>
+<section id="public-scope" class="level2">
+<h2 class="anchored" data-anchor-id="public-scope">Public scope</h2>
+<p>This page is a high-level project overview. Source code and selected underlying materials are not public due to project confidentiality.</p>
+<!-- TODO: add sanitized CSI deck after owner approval -->
+<p><a href="../../portfolio.html">Explore selected work</a></p>
 
 
 </section>
@@ -788,7 +478,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/kelunwang\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1122,7 +812,7 @@ window.Quarto = {
 <p>Kelun Wang</p>
 </div>   
     <div class="nav-footer-center">
-<p>Technical portfolio for analytics, experimentation, and product-minded data work.</p>
+<p>Investment Research | Strategy | Business Analytics</p>
 </div>
     <div class="nav-footer-right">
 <p><a href="https://www.linkedin.com/in/kelunwang">LinkedIn</a> · <a href="https://github.com/Dustin-Liv">GitHub</a></p>

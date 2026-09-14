@@ -2,6 +2,7 @@
 title: "Targeting Mobile App Messages at Tuango"
 subtitle: "A profit-based targeting case for mobile deal offers"
 author: "Kelun Wang"
+categories: [Customer Analytics, Targeting, Campaign Economics]
 date: "2026-04-18"
 description: "A case study on customer targeting for a mobile karaoke offer, combining response modeling, campaign economics, and rollout evaluation to improve profit."
 execute:
@@ -106,10 +107,14 @@ That threshold became the operational cutoff for the rollout.
 
 The table below is the key decision summary I would show to a marketing manager before launch:
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Campaign comparison table"}
+
 | Strategy | Customers Messaged | Expected Response Rate | Expected Profit (RMB) | ROME |
 |---|---:|---:|---:|---:|
 | Message Everyone | 397,252 | 9.66% | 130,019 | 3.6% |
 | Logistic Targeting | 174,126 | 14.04% | 810,139 | 51.7% |
+
+:::
 
 ## What Happens If Tuango Targets Everyone?
 
@@ -182,11 +187,9 @@ In this case, three ideas mattered:
 
 If I were communicating this to a growth or CRM team, my recommendation would be clear: keep the mobile channel selective, use the model to filter the audience, and treat irrelevant messaging as a real cost because it degrades long-term customer contactability.
 
-## Why This Belongs In My Portfolio
+## Scope and Interpretation
 
-This project reflects the kind of analytics work I enjoy most: turning a real business constraint into a decision rule that improves profit. It sits at the intersection of marketing analytics, experimentation, customer targeting, and model interpretation.
-
-It also reflects an approach I want my portfolio to show consistently: not just building a model, but asking whether the model changes what the business should do.
+The projected figures use the case’s 9 RMB messaging-cost assumption. The realized comparison is an evaluation on the supplied post-rollout case data, not a claim of independently deployed commercial results. Its relevance to another campaign depends on customer behavior and channel economics remaining comparable.
 
 ## Technical Notes
 

@@ -1,3 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
 .DS_Store
+
+# Local handoff inputs; publish only the approved copy under files/.
+/CODEX_WEBSITE_REFRESH_PLAN_v2.md
+/Kelun_Wang_Resume.pdf
