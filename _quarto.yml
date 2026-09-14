@@ -7,6 +7,9 @@ project:
     - portfolio.qmd
     - contact.qmd
     - projects/chessboard-sovereign-risk-index/index.qmd
+    - projects/s-mobile-churn/index.qmd
+    - projects/fitech-offer-design/index.qmd
+    - projects/pentathlon-next-product/index.qmd
     - projects/local-government-debt-risk/index.qmd
     - projects/creative-gaming-uplift/index.qmd
     - posts/intuit/index.qmd

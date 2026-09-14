@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+<title>S-Mobile customer churn research</title>
+<path d="M306 343h160m286 0h145" stroke="#b6c5c6" stroke-width="4" stroke-dasharray="8 12"/>
+<g transform="translate(433 75) rotate(-5 160 270)">
+<rect width="325" height="545" rx="38" fill="#d6e2e4" stroke="#94a9b0" stroke-width="5"/>
+<rect x="20" y="35" width="285" height="462" rx="20" fill="#faf9f2"/>
+<path d="M119 17h90" stroke="#829ba4" stroke-width="6" stroke-linecap="round"/>
+<circle cx="162" cy="520" r="11" fill="#a0b2b6"/>
+<g fill="#a7c0bb"><rect x="48" y="99" width="32" height="38" rx="5"/><rect x="94" y="80" width="32" height="57" rx="5"/><rect x="140" y="58" width="32" height="79" rx="5"/></g>
+<path d="M48 214h228M48 312h228M48 411h228" stroke="#e1ded3" stroke-width="3"/>
+<g fill="#b2c4d0"><circle cx="74" cy="179" r="17"/><circle cx="74" cy="276" r="17"/><circle cx="74" cy="376" r="17"/></g>
+<path d="M111 179h104M111 276h69M111 376h123" stroke="#a3b7c7" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(99 230)"><path d="m76 205 36-165 36 165M90 140h44M98 105h28" stroke="#b1a792" stroke-width="6"/>
+<circle cx="112" cy="26" r="13" fill="#c4ad7d"/><path d="M77 5a44 44 0 0 0 0 47m70-47a44 44 0 0 1 0 47M53-15a75 75 0 0 0 0 88m118-88a75 75 0 0 1 0 88" stroke="#b4c6c5" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(881 190) rotate(8)"><rect width="210" height="256" rx="14" fill="#ebe7d9" stroke="#c1b8a3" stroke-width="3"/>
+<circle cx="105" cy="80" r="32" fill="#b4c5b5"/><path d="M48 159a57 57 0 0 1 114 0" fill="#b4c5b5"/>
+<path d="m137 204 20 19 31-44" stroke="#91aa98" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
