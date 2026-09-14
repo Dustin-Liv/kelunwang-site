@@ -1,6 +1,6 @@
 ---
-title: "Pentathlon: Choosing the next product by expected value"
-subtitle: "Predict both the chance of a purchase and the value of the order."
+title: "Choose the next product by value"
+subtitle: "Pentathlon · Next-product recommendations using expected contribution"
 author: "Kelun Wang"
 date: "2026-02-25"
 date-format: "MMMM YYYY"
@@ -126,4 +126,4 @@ The reproduction exports aggregate results only. The data files remain in the or
 
 [Aggregate results](assets/results.json) · [Reproduction code](../../scripts/analytics/reproduce.py) · [Figure code](../../scripts/analytics/figures.py) · [Environment requirements](../../scripts/analytics/requirements.txt)
 
-[Explore selected work](../../portfolio.qmd)
+[Explore data analysis projects](../../data-analysis.qmd)

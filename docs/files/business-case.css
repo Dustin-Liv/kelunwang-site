@@ -1,0 +1,9 @@
+.business-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.business-principles > div { padding: 1.3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.business-principles span, .business-journey span { display: block; font-family: var(--mono); text-transform: uppercase; font-size: .72rem; color: var(--muted); margin-bottom: .7rem; }
+.business-principles h3 { font-size: 1.25rem; margin: .5rem 0 .75rem; }
+.business-principles p, .business-journey p { font-size: .87rem; margin-bottom: 0; }
+.business-journey { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.business-journey li { border-top: 3px solid var(--blue); border-bottom: 1px solid var(--line); padding: 1rem .3rem; }
+.business-journey strong { display: block; font-weight: 500; margin-bottom: .75rem; }
+@media(max-width:650px) { .business-principles, .business-journey { grid-template-columns: 1fr; } }

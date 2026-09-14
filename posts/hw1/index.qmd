@@ -1,6 +1,6 @@
 ---
-title: A/B Testing a Call to Action
-subtitle: "Simulating Key Ideas from Classical Frequentist Statistics"
+title: "Know when an experiment has an answer"
+subtitle: "A/B Testing · Conversion estimates, uncertainty, and peeking risk"
 author: "Kelun Wang"
 date: "2026-05-13"
 description: "A simulation-based walkthrough of A/B testing, uncertainty, and hypothesis testing using a simple homepage CTA experiment."
@@ -507,3 +507,5 @@ For real A/B testing, the lesson is simple. If I want valid classical inference,
 This simple CTA experiment shows how a familiar product question maps directly onto the main tools of classical frequentist statistics. The difference in sign-up rates gives a natural estimator, the Law of Large Numbers explains why it stabilizes, the bootstrap and analytical formulas quantify uncertainty, the Central Limit Theorem supports large-sample inference, and regression provides an equivalent and more flexible way to estimate the same effect.
 
 Just as importantly, the peeking example shows that good statistical practice is not only about formulas. Experimental design decisions shape what our p-values and confidence intervals actually mean. In that sense, A/B testing is not just a technical exercise in comparing two buttons or two phrases. It is a disciplined way of learning from data while being honest about uncertainty.
+
+[Explore data analysis projects](../../data-analysis.qmd)

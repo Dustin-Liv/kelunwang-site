@@ -1,6 +1,6 @@
 ---
-title: "Poisson Regression and Maximum Likelihood Estimation"
-subtitle: "A case study of Blueprinty's software and patent awards"
+title: "Look beyond the patent count"
+subtitle: "Blueprinty · Poisson regression and adjusted customer associations"
 author: "Kelun Wang"
 date: "2026-05-13"
 description: "Estimating whether Blueprinty's patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression."
@@ -564,3 +564,5 @@ management_summary |>
 ```
 
 The careful wording is important. This analysis is evidence consistent with Blueprinty's claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.
+
+[Explore data analysis projects](../../data-analysis.qmd)

@@ -1,6 +1,6 @@
 ---
-title: "Targeting Mobile App Messages at Tuango"
-subtitle: "A profit-based targeting case for mobile deal offers"
+title: "Send fewer messages. Earn more."
+subtitle: "Tuango · Mobile offer targeting and campaign profitability"
 author: "Kelun Wang"
 categories: [Customer Analytics, Targeting, Campaign Economics]
 date: "2026-04-18"
@@ -237,3 +237,5 @@ The projected figures use the case’s 9 RMB messaging-cost assumption. The post
 
 - Tools: `Python`, `pandas`, `statsmodels`, `pyrsm`, plotting libraries
 - Methods: logistic regression, permutation importance, threshold optimization, rollout evaluation
+
+[Explore data analysis projects](../../data-analysis.qmd)

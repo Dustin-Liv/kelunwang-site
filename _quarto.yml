@@ -5,9 +5,13 @@ project:
     - index.qmd
     - resume.qmd
     - portfolio.qmd
+    - data-analysis.qmd
+    - business-projects.qmd
     - contact.qmd
     - projects/chessboard-sovereign-risk-index/index.qmd
     - projects/finance-dashboard/index.qmd
+    - projects/qualcomm-valuation/index.qmd
+    - projects/bain-cup-pagoda/index.qmd
     - projects/s-mobile-churn/index.qmd
     - projects/fitech-offer-design/index.qmd
     - projects/pentathlon-next-product/index.qmd
@@ -38,8 +42,10 @@ website:
         text: Home
       - href: resume.qmd
         text: Resume
-      - href: portfolio.qmd
-        text: Work
+      - href: data-analysis.qmd
+        text: Data Analysis
+      - href: business-projects.qmd
+        text: Business Projects
       - href: contact.qmd
         text: Contact
     right:
@@ -61,7 +67,7 @@ format:
         - cosmo
         - brand
       dark: darkly
-    css: styles.css
+    css: [styles.css, files/project-titles.css]
     toc: true
     respect-user-color-scheme: true
     syntax-highlighting: github

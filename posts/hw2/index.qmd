@@ -1,6 +1,6 @@
 ---
-title: Replicating Card and Krueger (1994)
-subtitle: "Minimum Wages and Employment in New Jersey and Pennsylvania Fast-Food Restaurants"
+title: "What changes when the minimum wage rises?"
+subtitle: "Card–Krueger Replication · Difference-in-differences in employment"
 author: "Kelun Wang"
 date: "2026-05-13"
 description: "A replication of selected results from Card and Krueger (1994), including summary statistics, a difference-in-differences comparison, and a reduced-form regression."
@@ -442,3 +442,5 @@ This replication supports Card and Krueger's headline result: employment in New 
 What makes the paper memorable is not just the coefficient itself, but what it challenged. A simple competitive model would have led many readers to expect lower employment after a binding minimum-wage increase. Instead, this case study finds no evidence of the predicted decline in fast-food employment, at least in this setting.
 
 My main takeaway is that careful research design matters as much as statistical technique. The result is persuasive because the authors compare treated and untreated stores across the same period rather than relying on a raw before-after change in one place. That is what allows a relatively simple difference-in-differences setup to speak to a causal question.
+
+[Explore data analysis projects](../../data-analysis.qmd)

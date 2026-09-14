@@ -9,7 +9,7 @@
 <meta name="author" content="Kelun Wang">
 <meta name="description" content="A next-product case combining purchase probability and conditional order value to choose among six department emails and a no-message option.">
 
-<title>Pentathlon: Choosing the next product by expected value – Kelun Wang</title>
+<title>Choose the next product by value – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
 <link rel="stylesheet" href="../../files/analytics-case.css">
 </head>
 
@@ -315,8 +316,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -371,8 +376,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Pentathlon: Choosing the next product by expected value</h1>
-<p class="subtitle lead">Predict both the chance of a purchase and the value of the order.</p>
+<h1 class="title">Choose the next product by value</h1>
+<p class="subtitle lead">Pentathlon · Next-product recommendations using expected contribution</p>
   <div class="quarto-categories">
     <div class="quarto-category">Recommendation</div>
     <div class="quarto-category">Customer Analytics</div>
@@ -488,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The separate message-specific logistic and conditional OLS fits reproduce the original fully interacted models: expected contribution is <strong>€0.704499</strong> for value targeting and <strong>€0.626940</strong> for the uniform endurance message. Best-uniform selection uses training predictions; the original notebook selects it on held-out predictions, with the same winner here. The random baseline retains seed 455. This article focuses on the interpretable two-stage analysis rather than the later neural-network, random-forest, and boosted-model search.</p>
 <p>The reproduction exports aggregate results only. The data files remain in the original course repository. The downloadable script accepts a local repository path; it does not require the original Docker environment. The website itself uses the generated SVGs and does not retrain models during a build.</p>
 <p><a href="assets/results.json">Aggregate results</a> · <a href="../../scripts/analytics/reproduce.py">Reproduction code</a> · <a href="../../scripts/analytics/figures.py">Figure code</a> · <a href="../../scripts/analytics/requirements.txt">Environment requirements</a></p>
-<p><a href="../../portfolio.html">Explore selected work</a></p>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

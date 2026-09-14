@@ -9,7 +9,7 @@
 <meta name="author" content="Kelun Wang">
 <meta name="description" content="A churn study combining gradient boosting, prior correction, and independent validation to identify a useful retention shortlist.">
 
-<title>S-Mobile: From churn scores to a retention shortlist – Kelun Wang</title>
+<title>Build a better retention shortlist – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
 <link rel="stylesheet" href="../../files/analytics-case.css">
 </head>
 
@@ -315,8 +316,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -371,8 +376,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">S-Mobile: From churn scores to a retention shortlist</h1>
-<p class="subtitle lead">Correct the base rate before using a prediction to make a decision.</p>
+<h1 class="title">Build a better retention shortlist</h1>
+<p class="subtitle lead">S-Mobile · Churn prediction and probability calibration</p>
   <div class="quarto-categories">
     <div class="quarto-category">Customer Analytics</div>
     <div class="quarto-category">Machine Learning</div>
@@ -526,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The reproduction retains the original split and boosting settings. It removes an unsupported <code>freq_weights</code> argument from statsmodels <code>Logit</code> and applies the prior correction once. The local boosting AUC differs from the saved notebook output by about 0.0002; displayed results use the new run. Permutation importance uses three repeats rather than the notebook’s ten. The dataset contains observed churn, but no randomized retention-treatment outcome.</p>
 <p>The reproduction exports aggregate results only. The data files remain in the original course repository. The downloadable script accepts a local repository path; it does not require the original Docker environment. The website itself uses the generated SVGs and does not retrain models during a build.</p>
 <p><a href="assets/results.json">Aggregate results</a> · <a href="../../scripts/analytics/reproduce.py">Reproduction code</a> · <a href="../../scripts/analytics/figures.py">Figure code</a> · <a href="../../scripts/analytics/requirements.txt">Environment requirements</a></p>
-<p><a href="../../portfolio.html">Explore selected work</a></p>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

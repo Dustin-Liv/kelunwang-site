@@ -1,6 +1,6 @@
 ---
-title: "Who Should See the Ad? Uplift Modeling at Creative Gaming"
-subtitle: "A causal targeting case for the Zalon campaign"
+title: "Who should see the ad?"
+subtitle: "Creative Gaming · Uplift modeling for the Zalon campaign"
 author: "Kelun Wang"
 categories: [Causal Inference, Marketing Analytics, Decision Modeling]
 date: "2026-04-19"
@@ -227,3 +227,5 @@ This is an analytics case study. Profit figures are estimates under the case’s
 
 - Tools: `Python`, `Polars`, `pyrsm`, `plotnine`, `scikit-learn`
 - Methods: uplift modeling, treatment/control scoring, cumulative profit optimization, model comparison
+
+[Explore data analysis projects](../../data-analysis.qmd)

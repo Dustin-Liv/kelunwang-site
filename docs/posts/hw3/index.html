@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-05-13">
 <meta name="description" content="Estimating whether Blueprinty’s patent-application software is associated with more awarded patents using maximum likelihood and Poisson regression.">
 
-<title>Poisson Regression and Maximum Likelihood Estimation – Kelun Wang</title>
+<title>Look beyond the patent count – Kelun Wang</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -145,6 +145,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../files/project-titles.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -344,8 +345,12 @@ window.Quarto = {
 <span class="menu-text">Resume</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../portfolio.html"> 
-<span class="menu-text">Work</span></a>
+    <a class="nav-link" href="../../data-analysis.html"> 
+<span class="menu-text">Data Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business-projects.html"> 
+<span class="menu-text">Business Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../contact.html"> 
@@ -399,8 +404,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Poisson Regression and Maximum Likelihood Estimation</h1>
-<p class="subtitle lead">A case study of Blueprinty’s software and patent awards</p>
+<h1 class="title">Look beyond the patent count</h1>
+<p class="subtitle lead">Blueprinty · Poisson regression and adjusted customer associations</p>
 </div>
 
 <div>
@@ -469,23 +474,23 @@ window.Quarto = {
 <p>The distributions overlap heavily, which is important: this is not a case where every customer outperforms every non-customer. Still, the customer distribution is shifted to the right. Customers appear more frequently in the middle and upper patent-count bins, suggesting a positive association before any adjustment.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="nrwtsnizzr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nrwtsnizzr table {
+<div id="ghcavoujua" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ghcavoujua table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nrwtsnizzr thead, #nrwtsnizzr tbody, #nrwtsnizzr tfoot, #nrwtsnizzr tr, #nrwtsnizzr td, #nrwtsnizzr th {
+#ghcavoujua thead, #ghcavoujua tbody, #ghcavoujua tfoot, #ghcavoujua tr, #ghcavoujua td, #ghcavoujua th {
   border-style: none;
 }
 
-#nrwtsnizzr p {
+#ghcavoujua p {
   margin: 0;
   padding: 0;
 }
 
-#nrwtsnizzr .gt_table {
+#ghcavoujua .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -511,12 +516,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_caption {
+#ghcavoujua .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nrwtsnizzr .gt_title {
+#ghcavoujua .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -528,7 +533,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#nrwtsnizzr .gt_subtitle {
+#ghcavoujua .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -540,7 +545,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#nrwtsnizzr .gt_heading {
+#ghcavoujua .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -552,13 +557,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_bottom_border {
+#ghcavoujua .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_col_headings {
+#ghcavoujua .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -573,7 +578,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_col_heading {
+#ghcavoujua .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -593,7 +598,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#nrwtsnizzr .gt_column_spanner_outer {
+#ghcavoujua .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -605,15 +610,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#nrwtsnizzr .gt_column_spanner_outer:first-child {
+#ghcavoujua .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nrwtsnizzr .gt_column_spanner_outer:last-child {
+#ghcavoujua .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nrwtsnizzr .gt_column_spanner {
+#ghcavoujua .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -625,11 +630,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#nrwtsnizzr .gt_spanner_row {
+#ghcavoujua .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nrwtsnizzr .gt_group_heading {
+#ghcavoujua .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -655,7 +660,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#nrwtsnizzr .gt_empty_group_heading {
+#ghcavoujua .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -670,15 +675,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#nrwtsnizzr .gt_from_md > :first-child {
+#ghcavoujua .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nrwtsnizzr .gt_from_md > :last-child {
+#ghcavoujua .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nrwtsnizzr .gt_row {
+#ghcavoujua .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -697,7 +702,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#nrwtsnizzr .gt_stub {
+#ghcavoujua .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -710,7 +715,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#nrwtsnizzr .gt_stub_row_group {
+#ghcavoujua .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -724,15 +729,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#nrwtsnizzr .gt_row_group_first td {
+#ghcavoujua .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nrwtsnizzr .gt_row_group_first th {
+#ghcavoujua .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nrwtsnizzr .gt_summary_row {
+#ghcavoujua .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -742,16 +747,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#nrwtsnizzr .gt_first_summary_row {
+#ghcavoujua .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_first_summary_row.thick {
+#ghcavoujua .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nrwtsnizzr .gt_last_summary_row {
+#ghcavoujua .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -761,7 +766,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_grand_summary_row {
+#ghcavoujua .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -771,7 +776,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#nrwtsnizzr .gt_first_grand_summary_row {
+#ghcavoujua .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -781,7 +786,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_last_grand_summary_row_top {
+#ghcavoujua .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -791,11 +796,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_striped {
+#ghcavoujua .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nrwtsnizzr .gt_table_body {
+#ghcavoujua .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -804,7 +809,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_footnotes {
+#ghcavoujua .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -818,7 +823,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_footnote {
+#ghcavoujua .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -827,7 +832,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#nrwtsnizzr .gt_sourcenotes {
+#ghcavoujua .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -841,7 +846,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#nrwtsnizzr .gt_sourcenote {
+#ghcavoujua .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -849,72 +854,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#nrwtsnizzr .gt_left {
+#ghcavoujua .gt_left {
   text-align: left;
 }
 
-#nrwtsnizzr .gt_center {
+#ghcavoujua .gt_center {
   text-align: center;
 }
 
-#nrwtsnizzr .gt_right {
+#ghcavoujua .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nrwtsnizzr .gt_font_normal {
+#ghcavoujua .gt_font_normal {
   font-weight: normal;
 }
 
-#nrwtsnizzr .gt_font_bold {
+#ghcavoujua .gt_font_bold {
   font-weight: bold;
 }
 
-#nrwtsnizzr .gt_font_italic {
+#ghcavoujua .gt_font_italic {
   font-style: italic;
 }
 
-#nrwtsnizzr .gt_super {
+#ghcavoujua .gt_super {
   font-size: 65%;
 }
 
-#nrwtsnizzr .gt_footnote_marks {
+#ghcavoujua .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nrwtsnizzr .gt_asterisk {
+#ghcavoujua .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nrwtsnizzr .gt_indent_1 {
+#ghcavoujua .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nrwtsnizzr .gt_indent_2 {
+#ghcavoujua .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nrwtsnizzr .gt_indent_3 {
+#ghcavoujua .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nrwtsnizzr .gt_indent_4 {
+#ghcavoujua .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nrwtsnizzr .gt_indent_5 {
+#ghcavoujua .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nrwtsnizzr .katex-display {
+#ghcavoujua .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nrwtsnizzr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ghcavoujua div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1122,23 +1127,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="gdnvlmwxew" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gdnvlmwxew table {
+<div id="azswpugdld" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#azswpugdld table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gdnvlmwxew thead, #gdnvlmwxew tbody, #gdnvlmwxew tfoot, #gdnvlmwxew tr, #gdnvlmwxew td, #gdnvlmwxew th {
+#azswpugdld thead, #azswpugdld tbody, #azswpugdld tfoot, #azswpugdld tr, #azswpugdld td, #azswpugdld th {
   border-style: none;
 }
 
-#gdnvlmwxew p {
+#azswpugdld p {
   margin: 0;
   padding: 0;
 }
 
-#gdnvlmwxew .gt_table {
+#azswpugdld .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1164,12 +1169,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_caption {
+#azswpugdld .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gdnvlmwxew .gt_title {
+#azswpugdld .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1181,7 +1186,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#gdnvlmwxew .gt_subtitle {
+#azswpugdld .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1193,7 +1198,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#gdnvlmwxew .gt_heading {
+#azswpugdld .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1205,13 +1210,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_bottom_border {
+#azswpugdld .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_col_headings {
+#azswpugdld .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1226,7 +1231,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_col_heading {
+#azswpugdld .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1246,7 +1251,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#gdnvlmwxew .gt_column_spanner_outer {
+#azswpugdld .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1258,15 +1263,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#gdnvlmwxew .gt_column_spanner_outer:first-child {
+#azswpugdld .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gdnvlmwxew .gt_column_spanner_outer:last-child {
+#azswpugdld .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gdnvlmwxew .gt_column_spanner {
+#azswpugdld .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1278,11 +1283,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#gdnvlmwxew .gt_spanner_row {
+#azswpugdld .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gdnvlmwxew .gt_group_heading {
+#azswpugdld .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1308,7 +1313,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#gdnvlmwxew .gt_empty_group_heading {
+#azswpugdld .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1323,15 +1328,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#gdnvlmwxew .gt_from_md > :first-child {
+#azswpugdld .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gdnvlmwxew .gt_from_md > :last-child {
+#azswpugdld .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gdnvlmwxew .gt_row {
+#azswpugdld .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1350,7 +1355,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#gdnvlmwxew .gt_stub {
+#azswpugdld .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1363,7 +1368,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#gdnvlmwxew .gt_stub_row_group {
+#azswpugdld .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1377,15 +1382,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#gdnvlmwxew .gt_row_group_first td {
+#azswpugdld .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gdnvlmwxew .gt_row_group_first th {
+#azswpugdld .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gdnvlmwxew .gt_summary_row {
+#azswpugdld .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1395,16 +1400,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#gdnvlmwxew .gt_first_summary_row {
+#azswpugdld .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_first_summary_row.thick {
+#azswpugdld .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gdnvlmwxew .gt_last_summary_row {
+#azswpugdld .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1414,7 +1419,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_grand_summary_row {
+#azswpugdld .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1424,7 +1429,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#gdnvlmwxew .gt_first_grand_summary_row {
+#azswpugdld .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1434,7 +1439,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_last_grand_summary_row_top {
+#azswpugdld .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1444,11 +1449,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_striped {
+#azswpugdld .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gdnvlmwxew .gt_table_body {
+#azswpugdld .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1457,7 +1462,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_footnotes {
+#azswpugdld .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1471,7 +1476,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_footnote {
+#azswpugdld .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1480,7 +1485,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#gdnvlmwxew .gt_sourcenotes {
+#azswpugdld .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1494,7 +1499,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#gdnvlmwxew .gt_sourcenote {
+#azswpugdld .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1502,72 +1507,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#gdnvlmwxew .gt_left {
+#azswpugdld .gt_left {
   text-align: left;
 }
 
-#gdnvlmwxew .gt_center {
+#azswpugdld .gt_center {
   text-align: center;
 }
 
-#gdnvlmwxew .gt_right {
+#azswpugdld .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gdnvlmwxew .gt_font_normal {
+#azswpugdld .gt_font_normal {
   font-weight: normal;
 }
 
-#gdnvlmwxew .gt_font_bold {
+#azswpugdld .gt_font_bold {
   font-weight: bold;
 }
 
-#gdnvlmwxew .gt_font_italic {
+#azswpugdld .gt_font_italic {
   font-style: italic;
 }
 
-#gdnvlmwxew .gt_super {
+#azswpugdld .gt_super {
   font-size: 65%;
 }
 
-#gdnvlmwxew .gt_footnote_marks {
+#azswpugdld .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gdnvlmwxew .gt_asterisk {
+#azswpugdld .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gdnvlmwxew .gt_indent_1 {
+#azswpugdld .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gdnvlmwxew .gt_indent_2 {
+#azswpugdld .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gdnvlmwxew .gt_indent_3 {
+#azswpugdld .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gdnvlmwxew .gt_indent_4 {
+#azswpugdld .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gdnvlmwxew .gt_indent_5 {
+#azswpugdld .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gdnvlmwxew .katex-display {
+#azswpugdld .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gdnvlmwxew div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#azswpugdld div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1676,23 +1681,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The difference between the predicted counts, (_1 - _0), estimates how many additional patents the model associates with Blueprinty customer status for each firm, holding the observed age and region profile fixed.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="errdmeovgk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#errdmeovgk table {
+<div id="uunetazzrp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uunetazzrp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#errdmeovgk thead, #errdmeovgk tbody, #errdmeovgk tfoot, #errdmeovgk tr, #errdmeovgk td, #errdmeovgk th {
+#uunetazzrp thead, #uunetazzrp tbody, #uunetazzrp tfoot, #uunetazzrp tr, #uunetazzrp td, #uunetazzrp th {
   border-style: none;
 }
 
-#errdmeovgk p {
+#uunetazzrp p {
   margin: 0;
   padding: 0;
 }
 
-#errdmeovgk .gt_table {
+#uunetazzrp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1718,12 +1723,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_caption {
+#uunetazzrp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#errdmeovgk .gt_title {
+#uunetazzrp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1735,7 +1740,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#errdmeovgk .gt_subtitle {
+#uunetazzrp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1747,7 +1752,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#errdmeovgk .gt_heading {
+#uunetazzrp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1759,13 +1764,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_bottom_border {
+#uunetazzrp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_col_headings {
+#uunetazzrp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1780,7 +1785,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_col_heading {
+#uunetazzrp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1800,7 +1805,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#errdmeovgk .gt_column_spanner_outer {
+#uunetazzrp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1812,15 +1817,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#errdmeovgk .gt_column_spanner_outer:first-child {
+#uunetazzrp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#errdmeovgk .gt_column_spanner_outer:last-child {
+#uunetazzrp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#errdmeovgk .gt_column_spanner {
+#uunetazzrp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1832,11 +1837,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#errdmeovgk .gt_spanner_row {
+#uunetazzrp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#errdmeovgk .gt_group_heading {
+#uunetazzrp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1862,7 +1867,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#errdmeovgk .gt_empty_group_heading {
+#uunetazzrp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1877,15 +1882,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#errdmeovgk .gt_from_md > :first-child {
+#uunetazzrp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#errdmeovgk .gt_from_md > :last-child {
+#uunetazzrp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#errdmeovgk .gt_row {
+#uunetazzrp .gt_row {
   padding-top: 6px;
   padding-bottom: 6px;
   padding-left: 5px;
@@ -1904,7 +1909,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#errdmeovgk .gt_stub {
+#uunetazzrp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1917,7 +1922,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#errdmeovgk .gt_stub_row_group {
+#uunetazzrp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1931,15 +1936,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#errdmeovgk .gt_row_group_first td {
+#uunetazzrp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#errdmeovgk .gt_row_group_first th {
+#uunetazzrp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#errdmeovgk .gt_summary_row {
+#uunetazzrp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1949,16 +1954,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#errdmeovgk .gt_first_summary_row {
+#uunetazzrp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_first_summary_row.thick {
+#uunetazzrp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#errdmeovgk .gt_last_summary_row {
+#uunetazzrp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1968,7 +1973,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_grand_summary_row {
+#uunetazzrp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1978,7 +1983,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#errdmeovgk .gt_first_grand_summary_row {
+#uunetazzrp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1988,7 +1993,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_last_grand_summary_row_top {
+#uunetazzrp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1998,11 +2003,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_striped {
+#uunetazzrp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#errdmeovgk .gt_table_body {
+#uunetazzrp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2011,7 +2016,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_footnotes {
+#uunetazzrp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2025,7 +2030,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_footnote {
+#uunetazzrp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2034,7 +2039,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#errdmeovgk .gt_sourcenotes {
+#uunetazzrp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2048,7 +2053,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#errdmeovgk .gt_sourcenote {
+#uunetazzrp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2056,72 +2061,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#errdmeovgk .gt_left {
+#uunetazzrp .gt_left {
   text-align: left;
 }
 
-#errdmeovgk .gt_center {
+#uunetazzrp .gt_center {
   text-align: center;
 }
 
-#errdmeovgk .gt_right {
+#uunetazzrp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#errdmeovgk .gt_font_normal {
+#uunetazzrp .gt_font_normal {
   font-weight: normal;
 }
 
-#errdmeovgk .gt_font_bold {
+#uunetazzrp .gt_font_bold {
   font-weight: bold;
 }
 
-#errdmeovgk .gt_font_italic {
+#uunetazzrp .gt_font_italic {
   font-style: italic;
 }
 
-#errdmeovgk .gt_super {
+#uunetazzrp .gt_super {
   font-size: 65%;
 }
 
-#errdmeovgk .gt_footnote_marks {
+#uunetazzrp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#errdmeovgk .gt_asterisk {
+#uunetazzrp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#errdmeovgk .gt_indent_1 {
+#uunetazzrp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#errdmeovgk .gt_indent_2 {
+#uunetazzrp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#errdmeovgk .gt_indent_3 {
+#uunetazzrp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#errdmeovgk .gt_indent_4 {
+#uunetazzrp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#errdmeovgk .gt_indent_5 {
+#uunetazzrp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#errdmeovgk .katex-display {
+#uunetazzrp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#errdmeovgk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uunetazzrp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2170,23 +2175,23 @@ Y_i \sim \text{Poisson}(\lambda_i)
 <p>The model estimates that Blueprinty customer status is associated with an average increase of about 0.79 patents over five years, holding each firm’s age and region fixed. This is an adjusted association that can inform further research. It does not establish that using the software causes additional patent awards.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="nmyfidahjw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nmyfidahjw table {
+<div id="ieydkvilzq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ieydkvilzq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nmyfidahjw thead, #nmyfidahjw tbody, #nmyfidahjw tfoot, #nmyfidahjw tr, #nmyfidahjw td, #nmyfidahjw th {
+#ieydkvilzq thead, #ieydkvilzq tbody, #ieydkvilzq tfoot, #ieydkvilzq tr, #ieydkvilzq td, #ieydkvilzq th {
   border-style: none;
 }
 
-#nmyfidahjw p {
+#ieydkvilzq p {
   margin: 0;
   padding: 0;
 }
 
-#nmyfidahjw .gt_table {
+#ieydkvilzq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2212,12 +2217,12 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-left-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_caption {
+#ieydkvilzq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nmyfidahjw .gt_title {
+#ieydkvilzq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2229,7 +2234,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-width: 0;
 }
 
-#nmyfidahjw .gt_subtitle {
+#ieydkvilzq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2241,7 +2246,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-width: 0;
 }
 
-#nmyfidahjw .gt_heading {
+#ieydkvilzq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2253,13 +2258,13 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_bottom_border {
+#ieydkvilzq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_col_headings {
+#ieydkvilzq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2274,7 +2279,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_col_heading {
+#ieydkvilzq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2294,7 +2299,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#nmyfidahjw .gt_column_spanner_outer {
+#ieydkvilzq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2306,15 +2311,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 4px;
 }
 
-#nmyfidahjw .gt_column_spanner_outer:first-child {
+#ieydkvilzq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nmyfidahjw .gt_column_spanner_outer:last-child {
+#ieydkvilzq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nmyfidahjw .gt_column_spanner {
+#ieydkvilzq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2326,11 +2331,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   width: 100%;
 }
 
-#nmyfidahjw .gt_spanner_row {
+#ieydkvilzq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nmyfidahjw .gt_group_heading {
+#ieydkvilzq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2356,7 +2361,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   text-align: left;
 }
 
-#nmyfidahjw .gt_empty_group_heading {
+#ieydkvilzq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2371,15 +2376,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: middle;
 }
 
-#nmyfidahjw .gt_from_md > :first-child {
+#ieydkvilzq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nmyfidahjw .gt_from_md > :last-child {
+#ieydkvilzq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nmyfidahjw .gt_row {
+#ieydkvilzq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2398,7 +2403,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   overflow-x: hidden;
 }
 
-#nmyfidahjw .gt_stub {
+#ieydkvilzq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2411,7 +2416,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#nmyfidahjw .gt_stub_row_group {
+#ieydkvilzq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2425,15 +2430,15 @@ Y_i \sim \text{Poisson}(\lambda_i)
   vertical-align: top;
 }
 
-#nmyfidahjw .gt_row_group_first td {
+#ieydkvilzq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nmyfidahjw .gt_row_group_first th {
+#ieydkvilzq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nmyfidahjw .gt_summary_row {
+#ieydkvilzq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2443,16 +2448,16 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#nmyfidahjw .gt_first_summary_row {
+#ieydkvilzq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_first_summary_row.thick {
+#ieydkvilzq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nmyfidahjw .gt_last_summary_row {
+#ieydkvilzq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2462,7 +2467,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_grand_summary_row {
+#ieydkvilzq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2472,7 +2477,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#nmyfidahjw .gt_first_grand_summary_row {
+#ieydkvilzq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2482,7 +2487,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-top-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_last_grand_summary_row_top {
+#ieydkvilzq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2492,11 +2497,11 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_striped {
+#ieydkvilzq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nmyfidahjw .gt_table_body {
+#ieydkvilzq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2505,7 +2510,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-bottom-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_footnotes {
+#ieydkvilzq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2519,7 +2524,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_footnote {
+#ieydkvilzq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2528,7 +2533,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#nmyfidahjw .gt_sourcenotes {
+#ieydkvilzq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2542,7 +2547,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
   border-right-color: #D3D3D3;
 }
 
-#nmyfidahjw .gt_sourcenote {
+#ieydkvilzq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2550,72 +2555,72 @@ Y_i \sim \text{Poisson}(\lambda_i)
   padding-right: 5px;
 }
 
-#nmyfidahjw .gt_left {
+#ieydkvilzq .gt_left {
   text-align: left;
 }
 
-#nmyfidahjw .gt_center {
+#ieydkvilzq .gt_center {
   text-align: center;
 }
 
-#nmyfidahjw .gt_right {
+#ieydkvilzq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nmyfidahjw .gt_font_normal {
+#ieydkvilzq .gt_font_normal {
   font-weight: normal;
 }
 
-#nmyfidahjw .gt_font_bold {
+#ieydkvilzq .gt_font_bold {
   font-weight: bold;
 }
 
-#nmyfidahjw .gt_font_italic {
+#ieydkvilzq .gt_font_italic {
   font-style: italic;
 }
 
-#nmyfidahjw .gt_super {
+#ieydkvilzq .gt_super {
   font-size: 65%;
 }
 
-#nmyfidahjw .gt_footnote_marks {
+#ieydkvilzq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nmyfidahjw .gt_asterisk {
+#ieydkvilzq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nmyfidahjw .gt_indent_1 {
+#ieydkvilzq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nmyfidahjw .gt_indent_2 {
+#ieydkvilzq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nmyfidahjw .gt_indent_3 {
+#ieydkvilzq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nmyfidahjw .gt_indent_4 {
+#ieydkvilzq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nmyfidahjw .gt_indent_5 {
+#ieydkvilzq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nmyfidahjw .katex-display {
+#ieydkvilzq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nmyfidahjw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ieydkvilzq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2654,6 +2659,7 @@ Y_i \sim \text{Poisson}(\lambda_i)
 </div>
 </div>
 <p>The careful wording is important. This analysis is evidence consistent with Blueprinty’s claim, not definitive causal proof. The data are observational, so unobserved differences may remain. For example, firms that choose Blueprinty may already be more patent-focused, have stronger legal teams, or produce more patentable engineering work. With the available data, the best conclusion is that Blueprinty customers have higher expected patent counts even after controlling for age and region, but a randomized experiment or richer before-and-after data would be needed to make a stronger causal claim.</p>
+<p><a href="../../data-analysis.html">Explore data analysis projects</a></p>
 
 
 </section>

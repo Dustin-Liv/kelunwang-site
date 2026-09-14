@@ -1,6 +1,6 @@
 ---
-title: "Kellen Finance: A personal financial control dashboard"
-subtitle: "Turn fragmented account activity into a financial picture I can inspect."
+title: "Build a clearer financial picture"
+subtitle: "Kellen Finance Dashboard · An independent application by Kelun Wang"
 author: "Kelun Wang"
 date: "2026-06-03"
 date-format: "MMMM YYYY"
@@ -185,7 +185,7 @@ This article reviews the private `Dustin-Liv/kellen-finance` repository at `a79b
 
 [Demo fixture](assets/demo-data.json) · [Screenshot reproduction](../../scripts/finance/capture.py) · [Architecture figure code](../../scripts/finance/figures.py)
 
-[Explore selected work](../../portfolio.qmd)
+[Explore business projects](../../business-projects.qmd)
 
 [^normalization]: `src/lib/finance.ts`, `getTransactionSourcePriority`; merging and file hashing in `src/lib/database.ts`, reviewed at `986e667`.
 [^analytics]: `src/lib/dashboard-analytics.ts`, `buildAnalytics` and `getTransactionType`. Page composition and filtering in `src/components/dashboard/pages.tsx` and `src/components/FinanceDashboard.tsx`.

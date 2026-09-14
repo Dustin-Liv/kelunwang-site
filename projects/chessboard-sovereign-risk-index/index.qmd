@@ -1,6 +1,6 @@
 ---
-title: "Chessboard Sovereign Risk Index"
-subtitle: "How does AI reshape a country's investment outlook?"
+title: "How does AI reshape sovereign risk?"
+subtitle: "Chessboard Sovereign Risk Index (CSI) · Kelun Wang & team"
 author: "Kelun Wang"
 date: "2026-06-01"
 date-format: "MMMM YYYY"
@@ -203,7 +203,7 @@ This case study includes selected qualitative results and business-case assumpti
 
 **Tools and methods:** Python, PostgreSQL, structured data collection, AI-assisted research, comparative analysis, sensitivity analysis, and inter-rater reliability assessment.
 
-[Explore selected work](../../portfolio.qmd) · [View my resume](../../resume.qmd)
+[Explore business projects](../../business-projects.qmd) · [View my resume](../../resume.qmd)
 
 
 [^pilot]: *Chessboard Sovereign Index — Capstone Final Review*, June 2026, slide 9, “Results & Validation.” The slide describes a pilot-scale, qualitative assessment. Its categories are reproduced here; the accompanying analysis interprets them. The illustrative dashboard values on slide 8 are not treated as measured results.

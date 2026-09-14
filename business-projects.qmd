@@ -1,0 +1,40 @@
+---
+title: "Business Projects"
+page-layout: full
+format:
+  html:
+    toc: false
+    css: files/work-sections.css
+---
+
+```{=html}
+<main class="work-canvas">
+<header class="work-page-header reveal">
+<div class="work-page-heading">
+<p class="kicker">Business Projects</p>
+<h1>Ideas shaped by <span>business questions.</span></h1>
+<p class="work-page-dek">Research collaborations, an independent finance application, a team valuation study, and a strategy competition. Four projects connecting business judgment with practical analysis.</p>
+<div class="text-links work-collection-links"><a href="data-analysis.html">Explore data analysis projects <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="work-metrics" aria-label="Collection summary"><div><strong>04</strong><span>projects</span></div><div><strong>2021–2026</strong><span>project years</span></div><div><strong>Research · Strategy</strong><span>focus</span></div></div>
+</header>
+<section class="work-index work-index-dense" aria-label="Business Projects project index">
+<a class="work-card tone-blue reveal" href="projects/chessboard-sovereign-risk-index/index.html">
+<div class="work-card-visual"><span class="work-card-number">01</span><img src="files/project-art/csi-cover.svg" alt="Chessboard, globe, natural resources, and servers illustrating AI and sovereign risk"></div>
+<div class="work-card-body"><h2>How does AI reshape sovereign risk?</h2><p class="work-card-subtitle">Chessboard Sovereign Risk Index (CSI) · Kelun Wang &amp; team</p><p>The Chessboard Sovereign Risk Index connects resources, compute, labor, and governance in a research framework for Gramercy Funds.</p><div class="work-card-footer"><span>CSI · Gramercy × UCSD</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-mint reveal" href="projects/finance-dashboard/index.html">
+<div class="work-card-visual"><span class="work-card-number">02</span><img src="files/project-art/finance-cover.svg" alt="Connected account card, financial dashboard, and mobile view"></div>
+<div class="work-card-body"><h2>Build a clearer financial picture</h2><p class="work-card-subtitle">Kellen Finance Dashboard · An independent application by Kelun Wang</p><p>Connect accounts, spending, and investment holdings in a personal dashboard with inspectable data and a traceable version history.</p><div class="work-card-footer"><span>Kellen Finance · Next.js · TypeScript</span><b>Project story ↗</b></div></div>
+</a>
+<a class="work-card tone-sand reveal" href="projects/qualcomm-valuation/index.html">
+<div class="work-card-visual"><span class="work-card-number">03</span><img src="files/project-art/qualcomm-cover.svg" alt="Qualcomm DCF Valuation · A 2023 study by Kelun Wang &amp; team — conceptual project illustration"></div>
+<div class="work-card-body"><h2>What must a growth story earn?</h2><p class="work-card-subtitle">Qualcomm DCF Valuation · A 2023 study by Kelun Wang &amp; team</p><p>Connect research investment, operating cash flow, and long-run reinvestment to a two-stage valuation.</p><div class="work-card-footer"><span>Qualcomm · FCFF · valuation</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-coral reveal" href="projects/bain-cup-pagoda/index.html">
+<div class="work-card-visual"><span class="work-card-number">04</span><img src="files/project-art/bain-pagoda-cover.svg" alt="Bain Cup 2021 · Pagoda growth strategy by Team Lotso — conceptual project illustration"></div>
+<div class="work-card-body"><h2>Give customers a reason to come back</h2><p class="work-card-subtitle">Bain Cup 2021 · Pagoda growth strategy by Team Lotso</p><p>Turn customer and channel research into new store formats, city priorities, and a membership journey.</p><div class="work-card-footer"><span>Bain Cup · Pagoda · growth strategy</span><b>Case study ↗</b></div></div>
+</a>
+</section>
+</main>
+```

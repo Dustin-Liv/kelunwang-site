@@ -1,0 +1,167 @@
+---
+title: "Give customers a reason to come back"
+subtitle: "Bain Cup 2021 · Pagoda growth strategy by Team Lotso"
+author: "Kelun Wang"
+date: "2021-01-01"
+date-format: "YYYY"
+description: "Bain Cup 2021 · Pagoda growth strategy by Team Lotso"
+image: ../../files/project-art/bain-pagoda-cover.svg
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    css: [../../files/analytics-case.css, ../../files/business-case.css]
+---
+
+```{=html}
+<div class="analysis-hero">
+<div class="analysis-hero-art"><img src="../../files/project-art/bain-pagoda-cover.svg" alt="Bain Cup 2021 · Pagoda growth strategy by Team Lotso — conceptual project illustration" width="1200" height="700"></div>
+<div class="analysis-facts"><div><span>Project</span><strong>2021 Bain Cup · Team Lotso</strong></div><div><span>Business</span><strong>Pagoda / 百果园</strong></div><div><span>Focus</span><strong>Retail growth and customer experience</strong></div></div>
+</div>
+```
+
+A fruit retailer can add stores and still struggle to distinguish itself. If competitors also offer convenience, delivery, and attractive prices, **what gives customers a reason to choose the brand—and return?**
+
+Our Team Lotso submission to the **2021 Bain Cup Case Competition** approached that question for Pagoda, the Chinese fruit-specialty chain. We connected market and customer research to store formats, city selection, sourcing, and membership design. The result was a growth proposal built around **Fresh, Fashion, and Fun**.[^deck]
+
+This is a historical competition case, not a record of a commissioned Bain or Pagoda engagement. Store openings and future-year figures below are proposals and forecasts from the 2021 deck, not claims that those outcomes occurred.
+
+## Diagnose the opportunity before choosing a format
+
+The presentation framed fruit retail as a growing market in which modern channels were gaining ground. Its approximate market estimates rose from RMB 750B in 2015 to RMB 1,000B in 2020, followed by a forecast of roughly RMB 1,500B in 2023.[^market]
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" role="region" tabindex="0" aria-label="Approximate China fresh-fruit retail values from the 2021 deck, with 2021 and 2023 clearly marked as forecasts.; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/market-context-light.svg" alt="Approximate China fresh-fruit retail values from the 2021 deck, with 2021 and 2023 clearly marked as forecasts." width="1000" height="580" loading="lazy">
+<img class="analysis-dark" src="assets/market-context-dark.svg" alt="Approximate China fresh-fruit retail values from the 2021 deck, with 2021 and 2023 clearly marked as forecasts." width="1000" height="580" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 1. Redrawn from slide 4. Values are approximate and retain the deck’s historical forecast labels. The underlying market sources have not been re-estimated for this article.</figcaption>
+</figure>
+```
+
+The strategic insight was about channels as much as market size. Online ordering offered convenience, while physical stores let customers inspect a product whose freshness and quality matter immediately. Our thesis was that an **online-to-offline experience** could combine those strengths rather than treating the store and the app as separate businesses.
+
+A larger market does not automatically make an expansion profitable. Rent, labor, cold-chain costs, and spoilage can consume the benefit. The market analysis identified where to investigate; the store concept still had to earn its economics.
+
+## Compete for an occasion, not just a transaction
+
+Customer research in the deck emphasized quality, freshness, and shopping experience. The purchase occasions ranged from everyday snacking and nutrition to gifting and lifestyle experiences. The materials cite surveys, interviews, expert input, public sources, and team analysis, but do not provide a full sampling protocol. I treat the profiles as directional research rather than population estimates.[^customer]
+
+The competition analysis also distinguished national scale from local strength. Pagoda's broad footprint did not remove the threat of regional chains. Meanwhile, fresh-food platforms and new-retail formats competed for the same customer's convenience and attention. Being ahead of another fruit-specialty chain was therefore an incomplete definition of success.
+
+That diagnosis led to a more specific positioning question: **which customer occasions could Pagoda serve in a way that drew on its fruit expertise?**
+
+```{=html}
+<figure class="analysis-figure">
+<div class="business-principles">
+<div><span>Fresh</span><h3>Make quality credible</h3><p>Fruit standards, sourcing, freshness, and reliable handling support the promise.</p></div>
+<div><span>Fashion</span><h3>Make the visit distinctive</h3><p>Store design, presentation, and products fit lifestyle and gifting occasions.</p></div>
+<div><span>Fun</span><h3>Give participation a purpose</h3><p>Workshops, customization, and membership experiences encourage engagement.</p></div>
+</div>
+<figcaption>Figure 2. The deck’s 3F positioning, translated into the operating choices behind each promise. This is a strategy framework, not a measured brand-effect model.</figcaption>
+</figure>
+```
+
+## Design two stores for different jobs
+
+The recommendation added two concepts alongside standard neighborhood stores. The **Fruit Lab** would make fruit expertise tangible through fresh juice, customization, workshops, and membership events. The **City Exclusive Store** would connect local fruit, city culture, distinctive packaging, and tourism.[^formats]
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" role="region" tabindex="0" aria-label="Fruit Labs target seven cities and everyday exploration; City Exclusive Stores target three tourism cities and travel or gifting occasions.; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/store-formats-light.svg" alt="Fruit Labs target seven cities and everyday exploration; City Exclusive Stores target three tourism cities and travel or gifting occasions." width="1000" height="640" loading="lazy">
+<img class="analysis-dark" src="assets/store-formats-dark.svg" alt="Fruit Labs target seven cities and everyday exploration; City Exclusive Stores target three tourism cities and travel or gifting occasions." width="1000" height="640" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 3. The two concepts and their original city shortlists, redrawn from slides 13–15. Expansion counts were proposed targets before 2024, not realized store counts.</figcaption>
+</figure>
+```
+
+These concepts solve different problems. A Fruit Lab has to create repeat local demand; a tourist-oriented store has to convert a visit into a memorable purchase. Treating them as one generic premium format would hide differences in assortment, staffing, seasonality, and success metrics.
+
+The deck proposed Shanghai and Changsha as initial testing locations, with approximately ten Fruit Labs and eight City Exclusive Stores before 2024. Its wider positioning included a RMB 60–80 selling-price range. These were design choices to test, not evidence of achieved prices or profitable expansion.
+
+## Separate city selection from site selection
+
+A promising city is not automatically a promising storefront. Our proposal used two levels of screening.
+
+::: {.analysis-table}
+
+| Decision | Fruit Lab | City Exclusive Store |
+|:--|:--|:--|
+| City characteristics | Disposable income, economic scale, existing coverage | Tourist volume, destination appeal, social-media audience |
+| Local setting | Central business districts, urban complexes, pedestrian shopping areas | Attractions and commercial areas with local character |
+| Initial customer job | Discovery, customization, lifestyle participation | Regional discovery, gifting, a memorable travel purchase |
+| Question for a pilot | Will local customers return at sustainable contribution? | Will visitor conversion cover the format's seasonal costs? |
+
+:::
+
+The first three rows summarize the deck's logic. The pilot questions are my retrospective interpretation of how to make that logic testable. Existing coverage can provide awareness and logistical support, but it can also create cannibalization; a new store should add value beyond shifting revenue from a nearby outlet.
+
+## Connect the experience to the operating system
+
+The proposal paired front-of-store changes with upstream integration, specialist growing bases, planting support, and cold-chain coordination. That connection matters because a premium experience fails if product quality varies or waste becomes too expensive.
+
+The deck also proposed moving parts of the operating model toward direct ownership to improve control and support local innovation. The tradeoff is capital and management intensity. More control should be evaluated against the additional fixed costs and operating responsibility it brings.[^ecosystem]
+
+Membership was designed as another connection between physical and digital activity. The proposed **Fruit Collection Book** would color in regions on an in-app map when a customer bought regional fruit or visited a featured store. It was a way to turn a product's origin into a reason to explore—and to connect that exploration with the next visit.
+
+```{=html}
+<figure class="analysis-figure">
+<ol class="business-journey">
+<li><span>01 / Discover</span><strong>A local fruit or a featured store</strong><p>Give the customer a recognizable occasion to engage.</p></li>
+<li><span>02 / Participate</span><strong>A purchase, workshop, or visit</strong><p>Connect the physical experience to a membership account.</p></li>
+<li><span>03 / Continue</span><strong>A collection and a relevant next offer</strong><p>Use the proposed digital record to encourage another visit.</p></li>
+</ol>
+<figcaption>Figure 4. A conceptual version of the Fruit Collection Book journey from slide 17. Repeat visits and sales uplift are hypotheses to test, not observed outcomes.</figcaption>
+</figure>
+```
+
+## Turn the proposal into a learning sequence
+
+The original roadmap spanned 2021–2026, starting with pilots and extending to store design, sourcing, operating changes, and CRM. I would preserve the sequence but add explicit evidence gates before expansion.[^timeline]
+
+::: {.analysis-table}
+
+| Pilot question | Measure | Why it matters |
+|:--|:--|:--|
+| Does the experience attract useful demand? | Conversion, basket contribution, labor per order | Attention alone does not pay for the store |
+| Does the customer return? | Repeat visits and contribution by customer cohort | Distinguishes a durable habit from an opening promotion |
+| Is quality scalable? | Waste, stockouts, complaints, handling cost | Tests whether the sourcing promise survives operations |
+| Does the program add value? | Incremental contribution against a suitable comparison | Separates new demand from discounts and cannibalization |
+
+:::
+
+A compact way to express the gate is below. This is a new explanatory calculation for the article, not code or a quantified profit forecast from the competition submission.
+
+::: {.analysis-code}
+
+```python
+pilot_contribution = (
+    incremental_revenue * gross_margin
+    - incremental_waste_cost
+    - added_labor_and_occupancy
+    - membership_and_promotion_cost
+)
+```
+
+:::
+
+The definitions must be consistent: waste should only be deducted separately if the gross-margin input excludes it, and incremental revenue should account for displaced sales at existing stores. A phased pilot or credible comparison group would help test those effects before committing to a wider rollout.
+
+The project brought together the parts of strategy that I find most useful: a clear customer occasion, a differentiated offer, a location logic, and an operating model that can support the promise. The next step is to let pilot economics determine which ideas deserve scale.
+
+## Sources and scope
+
+The source is *Growth Strategy for Pagoda*, Team Lotso's 19-slide presentation for the **2021 Bain Cup Case Competition**. Charts and diagrams are redrawn for the website. Company comparisons and forecasts retain their historical context. The pilot metrics and contribution expression are retrospective extensions, identified separately from the original proposal.
+
+[Original presentation](https://docs.google.com/presentation/d/1yOPgsSEROXOUlwdcXOq_1ZTB3JNww-16/edit) · [Figure data](assets/results.json) · [Figure code](../../scripts/business/figures.py)
+
+[Explore business projects](../../business-projects.qmd)
+
+[^deck]: Team Lotso, *Growth Strategy for Pagoda*, 2021 Bain Cup Case Competition, slides 1–2 and 12. Slide numbers here count every slide, including covers and agendas.
+[^market]: Slide 4, market overview. The deck cites Euromonitor, CCFA, analyst reports, and team analysis; figures are approximate source-slide values. Slides 5–6 discuss channels and operating models.
+[^customer]: Slides 7–10, customer profiles and competition. Sample size and uncertainty are not documented sufficiently to treat the customer profiles as representative market estimates.
+[^formats]: Slides 13–15, city selection, two store concepts, and product experiences. Approximate expansion counts and dates describe the 2021 proposal.
+[^ecosystem]: Slides 16–17, sourcing, operating model, sales, CRM, and Fruit Collection Book.
+[^timeline]: Slide 19, original 2021–2026 implementation timeline. The evidence gates and evaluation metrics in this article are later analytical suggestions.

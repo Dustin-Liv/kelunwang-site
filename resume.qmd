@@ -14,7 +14,8 @@ format:
 <p class="resume-page-dek">Analytics work grounded in finance, built with technical rigor, and measured by the decision it improves.</p>
 <div class="resume-header-actions">
 <a class="primary-action" href="files/Kelun_Wang_Resume.pdf" download="Kelun_Wang_Resume.pdf">Download resume ↓</a>
-<a class="secondary-action" href="portfolio.html">Browse selected work ↗</a>
+<a class="secondary-action" href="business-projects.html">Business projects ↗</a>
+<a class="secondary-action" href="data-analysis.html">Data analysis projects ↗</a>
 </div>
 </header>
 

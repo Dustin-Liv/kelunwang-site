@@ -1,6 +1,6 @@
 ---
-title: "FiTech: Which credit card should we offer?"
-subtitle: "Combine response, customer value, and campaign costs before choosing the product."
+title: "Which credit card should we offer?"
+subtitle: "FiTech · Credit-card offer design and campaign optimization"
 author: "Kelun Wang"
 date: "2026-03-11"
 date-format: "MMMM YYYY"
@@ -143,4 +143,4 @@ The reproduction exports aggregate results only. The data files remain in the or
 
 [Aggregate results](assets/results.json) · [Reproduction code](../../scripts/analytics/reproduce.py) · [Figure code](../../scripts/analytics/figures.py) · [Environment requirements](../../scripts/analytics/requirements.txt)
 
-[Explore selected work](../../portfolio.qmd)
+[Explore data analysis projects](../../data-analysis.qmd)

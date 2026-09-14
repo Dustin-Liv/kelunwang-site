@@ -1,6 +1,6 @@
 ---
-title: "MaxDiff Analysis of MSBA Class Preferences"
-subtitle: "Counts, maximum likelihood, and Bayesian MNL estimates"
+title: "How students rank the MSBA core"
+subtitle: "MaxDiff · Best–worst choice analysis of course preferences"
 author: "Kelun Wang"
 date: "2026-05-26"
 description: "Estimating relative preferences for ten MSBA core classes using Best-Worst Scaling, MNL maximum likelihood, and a Metropolis-Hastings Bayesian model."
@@ -658,3 +658,5 @@ Substantively, the survey suggests that students have clearer enthusiasm for the
 For a non-technical audience, I would show the counts result first because it is intuitive: how often did each class win versus lose when shown? For a formal report, I would use the MLE MNL estimates because they match the structure of the MaxDiff task. For planning simulations or future model extensions, I would prefer the Bayesian version because posterior draws make uncertainty on any quantity easier to summarize.
 
 The biggest caveat is external validity. These results come from a self-selected sample of MSBA students, and preferences may depend on students' prior work experience, current quarter, instructors, and how the course names were presented. If I had more time, I would estimate individual-level preferences or segment students by background to see whether the overall ranking hides different taste groups.
+
+[Explore data analysis projects](../../data-analysis.qmd)

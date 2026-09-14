@@ -1,6 +1,6 @@
 ---
-title: "Modeling QuickBooks Upgrade Response at Intuit"
-subtitle: "Choosing whom to mail in a wave-2 upsell campaign"
+title: "Make the next mailing count"
+subtitle: "Intuit QuickBooks · Upgrade response and mailing economics"
 author: "Kelun Wang"
 categories: [Customer Analytics, Machine Learning, Profit Optimization]
 date: "2026-04-19"
@@ -195,3 +195,5 @@ The population results are projections for this historical case, conditional on 
 
 - Tools: `Python`, `Polars`, `pyrsm`
 - Methods: logistic regression, feature engineering, neural networks, threshold-based targeting, profit scaling
+
+[Explore data analysis projects](../../data-analysis.qmd)

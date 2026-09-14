@@ -1,0 +1,154 @@
+---
+title: "What must a growth story earn?"
+subtitle: "Qualcomm DCF Valuation · A 2023 study by Kelun Wang & team"
+author: "Kelun Wang"
+date: "2023-11-16"
+date-format: "YYYY"
+description: "Qualcomm DCF Valuation · A 2023 study by Kelun Wang & team"
+image: ../../files/project-art/qualcomm-cover.svg
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    css: [../../files/analytics-case.css, ../../files/business-case.css]
+---
+
+```{=html}
+<div class="analysis-hero">
+<div class="analysis-hero-art"><img src="../../files/project-art/qualcomm-cover.svg" alt="Qualcomm DCF Valuation · A 2023 study by Kelun Wang & team — conceptual project illustration" width="1200" height="700"></div>
+<div class="analysis-facts"><div><span>Project</span><strong>Team valuation study</strong></div><div><span>Setting</span><strong>Peking University · Guanghua</strong></div><div><span>Method</span><strong>Two-stage FCFF model</strong></div></div>
+</div>
+```
+
+A semiconductor company's growth story is easy to describe: better processors, new devices, and more applications for its intellectual property. Valuation asks a harder question: **how much cash can that growth produce after paying for the investment it requires?**
+
+In November 2023, our four-person team studied Qualcomm for a corporate valuation project at Peking University's Guanghua School of Management. We used a two-stage free-cash-flow-to-the-firm model, connecting operating adjustments, reinvestment, growth, and the cost of capital. This article revisits the submitted report, including the assumptions that need more scrutiny.[^report]
+
+The report's stated outcome was **$151.52 per share**. That is a historical model output, not a current price target. The more useful portfolio story is the path to that number—and how to distinguish a calculation that reconciles from assumptions that are economically justified.
+
+## Choose the cash flow that matches the question
+
+We chose FCFF to value operating assets before allocating value between debt and equity holders. That gives the analysis a view of the whole business rather than tying it directly to a particular year's dividend or financing decision.
+
+FCFF does not make financing irrelevant: capital structure still affects the discount rate, and debt must be handled correctly when moving from operating value to equity value. The basic relationship is:
+
+$$
+\mathrm{FCFF} = \mathrm{Adjusted\ EBIT}(1-t) - \mathrm{Net\ reinvestment}.
+$$
+
+The operating thesis in the report linked handset demand, on-device AI, and automotive applications to future growth. The model then had to translate that narrative into a return on capital and a reinvestment requirement. A promising product category alone does not determine either one.
+
+## Treat research as investment, then follow both sides
+
+Research spending can support products over several years. Our model therefore capitalized R&D over an assumed seven-year life rather than treating all current research expense as the cost of one year's sales. It also made an operating-lease adjustment.
+
+The important accounting discipline is symmetry: if research is added back to operating income, its investment cost and amortization also need to appear consistently in the capital and cash-flow calculations. Adding back the expense without recognizing reinvestment would inflate the value.
+
+The report's 2023 cash-flow bridge can be reconstructed as follows. All amounts below are **USD billions**, converted from the report's units of ten thousand dollars.[^cashflow]
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" role="region" tabindex="0" aria-label="Operating income of 7.788 billion plus lease and R&D adjustments, less assumed tax and reinvestment, yields FCFF of 6.476 billion.; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/cash-flow-bridge-light.svg" alt="Operating income of 7.788 billion plus lease and R&D adjustments, less assumed tax and reinvestment, yields FCFF of 6.476 billion." width="1000" height="580" loading="lazy">
+<img class="analysis-dark" src="assets/cash-flow-bridge-dark.svg" alt="Operating income of 7.788 billion plus lease and R&D adjustments, less assumed tax and reinvestment, yields FCFF of 6.476 billion." width="1000" height="580" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 1. The submitted model’s operating adjustments produce $6.476B of base-year FCFF. This reconstructs the report’s calculation, not an independently restated set of financial statements.</figcaption>
+</figure>
+```
+
+Adjusted operating income is approximately **$10.502B**. Applying the study's 21% tax assumption gives **$8.297B** after tax; subtracting **$1.821B** of reinvestment leaves **$6.476B** of FCFF. The original prose mixes adjusted and unadjusted EBIT in one line, so this reconstruction follows the amounts that reconcile.
+
+The following Python excerpt was written for this website to make the calculation inspectable. The submitted project was a valuation report; this is not presented as its original source code.
+
+::: {.analysis-code}
+
+```python
+# USD billions; assumptions and adjustments from the 2023 report.
+adjusted_ebit = 7.788 + 0.0397594 + 2.6745714
+nopat = adjusted_ebit * (1 - 0.21)
+fcff = nopat - 1.8205714  # approximately 6.47627
+```
+
+:::
+
+The difference between accounting earnings and distributable cash is the business point. A company can generate more adjusted operating income while committing a substantial portion of it to future products and working capital.
+
+## Make the transition to maturity explicit
+
+The report's numerical forecast uses **2024–2028** as five explicit forecast years after the 2023 base, with stable growth beginning in **2029**. This follows the actual tables; an earlier narrative paragraph describes the timing differently.
+
+::: {.analysis-table}
+
+| Model input | Explicit forecast | Stable phase |
+|:--|--:|--:|
+| Growth assumption | 15.02% | 5.33% |
+| Reported WACC | 6.44% | 8.65% |
+| Reinvestment rate | 21.94% | 61.63% |
+| Return on capital assumption | Transitions toward 20% | Set equal to WACC |
+
+:::
+
+These are inputs to the historical study, not verified future outcomes. The higher stable-phase reinvestment rate is especially important. If growth continues while returns on new capital fall, more of each dollar of operating profit must be reinvested to sustain that growth.
+
+## See where the valuation comes from
+
+The detailed table assigns approximately **$41.106B** to the five explicit cash flows and **$148.898B** to the present value of the terminal component. Together they produce **$190.005B** of operating value. This resolves a labeling inconsistency in the surrounding prose, which calls the terminal component the operating-asset total.[^value]
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" role="region" tabindex="0" aria-label="Explicit-period value and terminal value form operating value, then the report adds cash and subtracts its debt input to obtain equity value.; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/valuation-bridge-light.svg" alt="Explicit-period value and terminal value form operating value, then the report adds cash and subtracts its debt input to obtain equity value." width="1000" height="580" loading="lazy">
+<img class="analysis-dark" src="assets/valuation-bridge-dark.svg" alt="Explicit-period value and terminal value form operating value, then the report adds cash and subtracts its debt input to obtain equity value." width="1000" height="580" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 2. Redrawn from the detailed table on report page 11. The original debt input is retained to explain the submitted $151.52-per-share result; it should not be treated as a verified financial-debt measure.</figcaption>
+</figure>
+```
+
+About **78.4%** of reported operating value comes from the terminal component. That concentration shifts the analytical attention: long-run returns, reinvestment, and the discount rate deserve at least as much scrutiny as the first few forecast years.
+
+The original bridge adds $8.450B of cash and subtracts its $29.663B debt input to reach $168.792B of equity value. Dividing by 1.114 billion shares reproduces the stated result. Reproducing that arithmetic is different from validating the debt input or capital weights.
+
+## Growth needs a return on the capital behind it
+
+A useful extension is to write the stable-phase model so growth and reinvestment remain connected:
+
+$$
+\mathrm{Terminal\ value}
+= \frac{\mathrm{NOPAT}_{n+1}\left(1-g/\mathrm{ROC}\right)}{\mathrm{WACC}-g}.
+$$
+
+Here, $g/\mathrm{ROC}$ is the reinvestment rate required to sustain growth. The figure below varies growth and the return on new capital while holding next-year NOPAT fixed. It is a new sensitivity illustration, not an additional result from the submitted report.
+
+```{=html}
+<figure class="analysis-figure">
+<div class="analysis-chart" role="region" tabindex="0" aria-label="Sensitivity matrix: when return on new capital equals WACC, the terminal-value multiple remains 11.56 across the growth assumptions.; scroll horizontally on small screens">
+<img class="analysis-light" src="assets/growth-sensitivity-light.svg" alt="Sensitivity matrix: when return on new capital equals WACC, the terminal-value multiple remains 11.56 across the growth assumptions." width="1000" height="580" loading="lazy">
+<img class="analysis-dark" src="assets/growth-sensitivity-dark.svg" alt="Sensitivity matrix: when return on new capital equals WACC, the terminal-value multiple remains 11.56 across the growth assumptions." width="1000" height="580" loading="lazy">
+</div>
+<figcaption><span class="analysis-scroll-hint">Swipe horizontally to explore. </span>Figure 3. Terminal value expressed as a multiple of next-year NOPAT, at an assumed WACC of 8.65%. All cells are calculated scenarios; growth remains below WACC.</figcaption>
+</figure>
+```
+
+At **ROC = WACC = 8.65%**, the expression simplifies to $\mathrm{NOPAT}_{n+1}/\mathrm{WACC}$, or about **11.56 times next-year NOPAT**. In this controlled comparison, higher growth does not increase the multiple because it requires proportionately more reinvestment. When ROC exceeds WACC, growth increases value; when ROC falls below WACC, expansion can destroy value.
+
+That is the central commercial question I take from the model: what evidence supports an enduring return above the cost of capital? The answer must come from pricing power, technology, customer demand, and competitive durability—not just a faster growth assumption.
+
+## What I would tighten before using it for a decision
+
+Revisiting the report identifies a material balance-sheet issue. Its capital-weight table labels $51.040B as 2023 equity and $29.459B as debt. Qualcomm's filed statements identify those amounts as **total assets** and **total liabilities**; reported stockholders' equity was **$21.581B**. A refreshed model needs a reconciled financial-debt definition and appropriate capital weights before relying on its WACC or equity value. [Qualcomm FY2023 Form 10-K](https://www.sec.gov/Archives/edgar/data/804328/000080432823000055/qcom-20230924.htm).
+
+I would also re-estimate beta with aligned return intervals, match discount-rate assumptions to the cash-flow horizon, and test the research-asset life and sustainable growth rate. The original model provides a useful structure; these checks determine whether its result is ready to support an investment decision.
+
+This project shows how I connect a business narrative to financial mechanics: normalize the operating economics, make reinvestment visible, reconcile the valuation bridge, and identify the assumptions that carry the conclusion.
+
+## Sources and scope
+
+This is a retrospective account of a **November 2023 academic team project**, included in my business-project collection for its investment-research focus. It was not a commission from Qualcomm. The website figures are redrawn calculations and labeled scenarios; the underlying workbook was not supplied, so this is not a full model audit or a refreshed investment recommendation.
+
+[Original team report](https://drive.google.com/file/d/10aM0Ka0NJz0HbJdcmThrIY8Qivmyj3f8/view) · [Figure data](assets/results.json) · [Figure code](../../scripts/business/figures.py)
+
+[Explore business projects](../../business-projects.qmd)
+
+[^report]: *DCF Valuation: Qualcomm*, Peking University Guanghua School of Management, 16 November 2023. Team report by Kelun Wang, Junxi Han, Wenpeng Kong, and Penghao Li; project identity and date on pages 1–2.
+[^cashflow]: Original report, pages 6–8. Research and lease adjustments, tax assumption, working capital, and base-year FCFF. The after-tax calculation follows adjusted EBIT rather than the unadjusted amount printed in one sentence.
+[^value]: Original report, pages 9–11. Forecast chronology and reported inputs follow the numerical tables. The terminal-value share is calculated from those tables. Figure 3 is an explanatory extension holding next-year NOPAT fixed.

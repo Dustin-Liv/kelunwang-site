@@ -1,0 +1,64 @@
+---
+title: "Data Analysis"
+page-layout: full
+format:
+  html:
+    toc: false
+    css: files/work-sections.css
+---
+
+```{=html}
+<main class="work-canvas">
+<header class="work-page-header reveal">
+<div class="work-page-heading">
+<p class="kicker">Data Analysis</p>
+<h1>Evidence for <span>better decisions.</span></h1>
+<p class="work-page-dek">Course projects in customer analytics, experimentation, econometrics, and choice modeling. Each connects a business question to a method, result, and decision.</p>
+<div class="text-links work-collection-links"><a href="business-projects.html">Explore business projects <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="work-metrics" aria-label="Collection summary"><div><strong>10</strong><span>projects</span></div><div><strong>2026</strong><span>project years</span></div><div><strong>Models · Experiments</strong><span>focus</span></div></div>
+</header>
+<section class="work-index work-index-dense" aria-label="Data Analysis project index">
+<a class="work-card tone-sky reveal" href="projects/s-mobile-churn/index.html">
+<div class="work-card-visual"><span class="work-card-number">01</span><img src="files/project-art/smobile-cover.svg" alt="Phone, mobile network, and customer profile illustrating churn research"></div>
+<div class="work-card-body"><h2>Build a better retention shortlist</h2><p class="work-card-subtitle">S-Mobile · Churn prediction and probability calibration</p><p>Correct an oversampled churn model, then check risk concentration and calibration on an independent customer sample.</p><div class="work-card-footer"><span>S-Mobile · boosting · calibration</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-sand reveal" href="projects/fitech-offer-design/index.html">
+<div class="work-card-visual"><span class="work-card-number">02</span><img src="files/project-art/fitech-cover.svg" alt="Credit cards and an allocation ledger illustrating FiTech product economics"></div>
+<div class="work-card-body"><h2>Which credit card should we offer?</h2><p class="work-card-subtitle">FiTech · Credit-card offer design and campaign optimization</p><p>Combine response, customer lifetime value, and design costs to choose the right offer for each segment.</p><div class="work-card-footer"><span>FiTech · GLM · optimization</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-lilac reveal" href="projects/pentathlon-next-product/index.html">
+<div class="work-card-visual"><span class="work-card-number">03</span><img src="files/project-art/pentathlon-cover.svg" alt="Email branching into sporting departments illustrating next-product recommendations"></div>
+<div class="work-card-body"><h2>Choose the next product by value</h2><p class="work-card-subtitle">Pentathlon · Next-product recommendations using expected contribution</p><p>Model purchase probability and order size together to improve expected contribution across six department messages.</p><div class="work-card-footer"><span>Pentathlon · two-stage models</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-coral reveal" href="projects/creative-gaming-uplift/index.html">
+<div class="work-card-visual"><span class="work-card-number">04</span><img src="files/project-art/hero-uplift.svg" alt="Books, code, and customer paths illustrating uplift targeting"></div>
+<div class="work-card-body"><h2>Who should see the ad?</h2><p class="work-card-subtitle">Creative Gaming · Uplift modeling for the Zalon campaign</p><p>Separate persuadable players from people who would convert anyway, then optimize audience depth for incremental profit.</p><div class="work-card-footer"><span>Uplift · XGBoost · profit</span><b>Case study ↗</b></div></div>
+</a>
+<a class="work-card tone-blue reveal" href="posts/intuit/index.html">
+<div class="work-card-visual"><span class="work-card-number">05</span><img src="files/project-art/hero-intuit.svg" alt="QuickBooks customer messages and upgrade targeting scene"></div>
+<div class="work-card-body"><h2>Make the next mailing count</h2><p class="work-card-subtitle">Intuit QuickBooks · Upgrade response and mailing economics</p><p>Choose the model through campaign economics and expected profit, not AUC alone.</p><div class="work-card-footer"><span>Logistic · MLP · targeting</span><b>Open project ↗</b></div></div>
+</a>
+<a class="work-card tone-mint reveal" href="posts/tuango/index.html">
+<div class="work-card-visual"><span class="work-card-number">06</span><img src="files/project-art/tuango-cover.svg" alt="Tuango restaurant, entertainment, and mobile marketing scene"></div>
+<div class="work-card-body"><h2>Send fewer messages. Earn more.</h2><p class="work-card-subtitle">Tuango · Mobile offer targeting and campaign profitability</p><p>Turn the hidden cost of customer messaging into a profitable rollout policy.</p><div class="work-card-footer"><span>Response · economics · ROME</span><b>Open project ↗</b></div></div>
+</a>
+<a class="work-card tone-lilac reveal" href="posts/hw1/index.html">
+<div class="work-card-visual"><span class="work-card-number">07</span><img src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment groups"></div>
+<div class="work-card-body"><h2>Know when an experiment has an answer</h2><p class="work-card-subtitle">A/B Testing · Conversion estimates, uncertainty, and peeking risk</p><p>Build intuition for estimation, uncertainty, bootstrap inference, and peeking risk through simulation.</p><div class="work-card-footer"><span>Bootstrap · CLT · testing</span><b>Read explainer ↗</b></div></div>
+</a>
+<a class="work-card tone-sand reveal" href="posts/hw2/index.html">
+<div class="work-card-visual"><span class="work-card-number">08</span><img src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison"></div>
+<div class="work-card-body"><h2>What changes when the minimum wage rises?</h2><p class="work-card-subtitle">Card–Krueger Replication · Difference-in-differences in employment</p><p>Replicate Card and Krueger's natural experiment in fast-food restaurants.</p><div class="work-card-footer"><span>DiD · regression · replication</span><b>Read replication ↗</b></div></div>
+</a>
+<a class="work-card tone-sky reveal" href="posts/hw3/index.html">
+<div class="work-card-visual"><span class="work-card-number">09</span><img src="files/project-art/patent-cover.svg" alt="Blueprint, patent document, and software count modeling scene"></div>
+<div class="work-card-body"><h2>Look beyond the patent count</h2><p class="work-card-subtitle">Blueprinty · Poisson regression and adjusted customer associations</p><p>Estimate Blueprinty's association with patent outcomes using Poisson regression.</p><div class="work-card-footer"><span>MLE · Poisson GLM · interpretation</span><b>Open analysis ↗</b></div></div>
+</a>
+<a class="work-card tone-peach reveal" href="posts/hw4/index.html">
+<div class="work-card-visual"><span class="work-card-number">10</span><img src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked course choices"></div>
+<div class="work-card-body"><h2>How students rank the MSBA core</h2><p class="work-card-subtitle">MaxDiff · Best–worst choice analysis of course preferences</p><p>Turn Best-Worst choices into relative preference estimates across three modeling approaches.</p><div class="work-card-footer"><span>MaxDiff · MNL · Bayesian</span><b>Open analysis ↗</b></div></div>
+</a>
+</section>
+</main>
+```

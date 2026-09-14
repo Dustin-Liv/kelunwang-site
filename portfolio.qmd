@@ -1,84 +1,12 @@
 ---
 title: "Work"
-page-layout: full
+search: false
 format:
   html:
     toc: false
-    css: files/work-sections.css
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=business-projects.html">
 ---
 
-```{=html}
-<main class="work-canvas">
-<header class="work-page-header reveal">
-<div class="work-page-heading">
-<p class="kicker">Selected work · 2026</p>
-<h1>Evidence for <span>better decisions.</span></h1>
-<p class="work-page-dek">Personal research and software projects, followed by coursework in marketing analytics, experimentation, causal inference, and choice modeling. Each project connects a decision to a method, result, and next action.</p>
-</div>
-<div class="work-metrics" aria-label="Portfolio summary">
-<div><strong>12</strong><span>projects</span></div>
-<div><strong>02</strong><span>collections</span></div>
-<div><strong>Python · R · SQL · TypeScript</strong><span>core stack</span></div>
-</div>
-</header>
-<section class="work-collection" aria-labelledby="personal-projects">
-<header class="work-collection-heading"><div><p class="kicker">01 / Personal projects</p><h2 id="personal-projects">Research &amp; independent builds</h2></div><p>Selected research collaborations and software I build for my own questions.</p></header>
-<div class="work-index work-index-dense">
-<a class="work-card tone-blue reveal" href="projects/chessboard-sovereign-risk-index/index.html">
-<div class="work-card-visual"><span class="work-card-number">01</span><img src="files/project-art/csi-cover.svg" alt="Chessboard, globe, natural resources, and servers illustrating AI and sovereign risk"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Sovereign research</span><strong>6-country capstone</strong></div><h2>How does AI reshape sovereign risk?</h2><p>The Chessboard Sovereign Risk Index connects resources, compute, labor, and governance in a research framework for Gramercy Funds.</p><div class="work-card-footer"><span>CSI · Gramercy × UCSD</span><b>Case study ↗</b></div></div>
-</a>
-
-<a class="work-card tone-mint reveal" href="projects/finance-dashboard/index.html">
-<div class="work-card-visual"><span class="work-card-number">02</span><img src="files/project-art/finance-cover.svg" alt="Connected account card, financial dashboard, and mobile view"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Independent software</span><strong>From accounts to control</strong></div><h2>Build a clearer financial picture</h2><p>Connect accounts, spending, and investment holdings in a personal dashboard with inspectable data and a traceable version history.</p><div class="work-card-footer"><span>Kellen Finance · Next.js · TypeScript</span><b>Project story ↗</b></div></div>
-</a>
-</div>
-</section>
-<section class="work-collection" aria-labelledby="course-projects">
-<header class="work-collection-heading"><div><p class="kicker">02 / Course projects</p><h2 id="course-projects">Analytics in practice</h2></div><p>Business cases, model comparisons, and research replications from my MSBA coursework.</p></header>
-<div class="work-index work-index-dense">
-<a class="work-card tone-sky reveal" href="projects/s-mobile-churn/index.html">
-<div class="work-card-visual"><span class="work-card-number">03</span><img src="files/project-art/smobile-cover.svg" alt="Phone, mobile network, and customer profile illustrating churn research"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Customer retention</span><strong>4.13× risk concentration</strong></div><h2>Build a better retention shortlist</h2><p>Correct an oversampled churn model, then check risk concentration and calibration on an independent customer sample.</p><div class="work-card-footer"><span>S-Mobile · boosting · calibration</span><b>Case study ↗</b></div></div>
-</a>
-<a class="work-card tone-sand reveal" href="projects/fitech-offer-design/index.html">
-<div class="work-card-visual"><span class="work-card-number">04</span><img src="files/project-art/fitech-cover.svg" alt="Credit cards and an allocation ledger illustrating FiTech product economics"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Product &amp; offer design</span><strong>+$112K projected</strong></div><h2>Which credit card should we offer?</h2><p>Combine response, customer lifetime value, and design costs to choose the right offer for each segment.</p><div class="work-card-footer"><span>FiTech · GLM · optimization</span><b>Case study ↗</b></div></div>
-</a>
-<a class="work-card tone-lilac reveal" href="projects/pentathlon-next-product/index.html">
-<div class="work-card-visual"><span class="work-card-number">05</span><img src="files/project-art/pentathlon-cover.svg" alt="Email branching into sporting departments illustrating next-product recommendations"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Next-product recommendation</span><strong>+12.4% projected</strong></div><h2>Choose the next product by value</h2><p>Model purchase probability and order size together to improve expected contribution across six department messages.</p><div class="work-card-footer"><span>Pentathlon · two-stage models</span><b>Case study ↗</b></div></div>
-</a>
-<a class="work-card tone-coral reveal" href="projects/creative-gaming-uplift/index.html">
-<div class="work-card-visual"><span class="work-card-number">06</span><img src="files/project-art/hero-uplift.svg" alt="Books, code, and customer paths illustrating uplift targeting"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Causal targeting</span><strong>$59K projected</strong></div><h2>Who should see the ad?</h2><p>Separate persuadable players from people who would convert anyway, then optimize audience depth for incremental profit.</p><div class="work-card-footer"><span>Uplift · XGBoost · profit</span><b>Case study ↗</b></div></div>
-</a>
-<a class="work-card tone-blue reveal" href="posts/intuit/index.html">
-<div class="work-card-visual"><span class="work-card-number">07</span><img src="files/project-art/hero-intuit.svg" alt="QuickBooks customer messages and upgrade targeting scene"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Lifecycle marketing</span><strong>$377K projected</strong></div><h2>QuickBooks upgrade targeting</h2><p>Choose the model through campaign economics and expected profit, not AUC alone.</p><div class="work-card-footer"><span>Logistic · MLP · targeting</span><b>Open project ↗</b></div></div>
-</a>
-<a class="work-card tone-mint reveal" href="posts/tuango/index.html">
-<div class="work-card-visual"><span class="work-card-number">08</span><img src="files/project-art/tuango-cover.svg" alt="Tuango restaurant, entertainment, and mobile marketing scene"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Mobile targeting</span><strong>7.9× in case data</strong></div><h2>Send fewer messages. Earn more.</h2><p>Turn the hidden cost of customer messaging into a profitable rollout policy.</p><div class="work-card-footer"><span>Response · economics · ROME</span><b>Open project ↗</b></div></div>
-</a>
-<a class="work-card tone-lilac reveal" href="posts/hw1/index.html">
-<div class="work-card-visual"><span class="work-card-number">09</span><img src="files/project-art/ab-cover.svg" alt="Code window and balanced A/B experiment groups"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Experimentation</span><strong>False positives</strong></div><h2>A/B testing from first principles</h2><p>Build intuition for estimation, uncertainty, bootstrap inference, and peeking risk through simulation.</p><div class="work-card-footer"><span>Bootstrap · CLT · testing</span><b>Read explainer ↗</b></div></div>
-</a>
-<a class="work-card tone-sand reveal" href="posts/hw2/index.html">
-<div class="work-card-visual"><span class="work-card-number">10</span><img src="files/project-art/did-cover.svg" alt="New Jersey and Pennsylvania restaurant comparison"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Econometrics</span><strong>+2.75 FTE estimate</strong></div><h2>Minimum wage and employment</h2><p>Replicate Card and Krueger's natural experiment in fast-food restaurants.</p><div class="work-card-footer"><span>DiD · regression · replication</span><b>Read replication ↗</b></div></div>
-</a>
-<a class="work-card tone-sky reveal" href="posts/hw3/index.html">
-<div class="work-card-visual"><span class="work-card-number">11</span><img src="files/project-art/patent-cover.svg" alt="Blueprint, patent document, and software count modeling scene"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Count modeling</span><strong>Adjusted associations</strong></div><h2>Software and patent awards</h2><p>Estimate Blueprinty's association with patent outcomes using Poisson regression.</p><div class="work-card-footer"><span>MLE · Poisson GLM · interpretation</span><b>Open analysis ↗</b></div></div>
-</a>
-<a class="work-card tone-peach reveal" href="posts/hw4/index.html">
-<div class="work-card-visual"><span class="work-card-number">12</span><img src="files/project-art/maxdiff-cover.svg" alt="Preference survey cards and ranked course choices"></div>
-<div class="work-card-body"><div class="work-card-meta"><span>Choice modeling</span><strong>Stable preference leaders</strong></div><h2>How students rank the MSBA core</h2><p>Turn Best-Worst choices into relative preference estimates across three modeling approaches.</p><div class="work-card-footer"><span>MaxDiff · MNL · Bayesian</span><b>Open analysis ↗</b></div></div>
-</a>
-</div>
-</section>
-</main>
-```
+Work now has two collections: [Business Projects](business-projects.qmd) and [Data Analysis](data-analysis.qmd).

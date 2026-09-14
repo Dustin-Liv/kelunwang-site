@@ -1,6 +1,6 @@
 ---
-title: "S-Mobile: From churn scores to a retention shortlist"
-subtitle: "Correct the base rate before using a prediction to make a decision."
+title: "Build a better retention shortlist"
+subtitle: "S-Mobile · Churn prediction and probability calibration"
 author: "Kelun Wang"
 date: "2026-03-05"
 date-format: "MMMM YYYY"
@@ -133,4 +133,4 @@ The reproduction exports aggregate results only. The data files remain in the or
 
 [Aggregate results](assets/results.json) · [Reproduction code](../../scripts/analytics/reproduce.py) · [Figure code](../../scripts/analytics/figures.py) · [Environment requirements](../../scripts/analytics/requirements.txt)
 
-[Explore selected work](../../portfolio.qmd)
+[Explore data analysis projects](../../data-analysis.qmd)
