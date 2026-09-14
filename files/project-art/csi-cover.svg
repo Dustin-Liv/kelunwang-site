@@ -1,15 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" fill="none">
-  <rect x="66" y="25" width="428" height="192" rx="16" fill="#eff4f7" stroke="#879caa"/>
-  <path d="M90 62h380" stroke="#bac9d1"/>
-  <circle cx="91" cy="44" r="4" fill="#4f8fe8"/><circle cx="107" cy="44" r="4" fill="#54ad82"/>
-  <g fill="#fffefa" stroke="#91a6b4">
-    <rect x="92" y="81" width="48" height="87" rx="5"/><rect x="158" y="81" width="48" height="87" rx="5"/>
-    <rect x="224" y="81" width="48" height="87" rx="5"/><rect x="290" y="81" width="48" height="87" rx="5"/>
-    <rect x="356" y="81" width="48" height="87" rx="5"/><rect x="422" y="81" width="48" height="87" rx="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <title>Chessboard Sovereign Risk Index</title>
+  <desc>A globe, a chess knight, natural resources, and servers arranged around a chessboard. Conceptual illustration without country scores.</desc>
+  <defs>
+    <pattern id="board" width="112" height="112" patternUnits="userSpaceOnUse"><rect width="112" height="112" fill="#eee9dc"/><path d="M0 0h56v56H0Zm56 56h56v56H56Z" fill="#c2cccb"/></pattern>
+  </defs>
+  <g stroke="#b8b9b1" stroke-width="3" stroke-linecap="round">
+    <path d="M280 210c130-55 161-28 224 7M835 223c65-19 106-8 140 22M281 495c96 45 164 38 221-14M796 501c69 25 160 24 191-22" stroke-dasharray="6 12"/>
   </g>
-  <g stroke="#7f9bb0" stroke-width="3" stroke-linecap="round">
-    <path d="M103 102h25m-25 14h25m-25 14h25m-25 14h16M169 102h25m-25 14h25m-25 14h25m-25 14h16M235 102h25m-25 14h25m-25 14h25m-25 14h16M301 102h25m-25 14h25m-25 14h25m-25 14h16M367 102h25m-25 14h25m-25 14h25m-25 14h16M433 102h25m-25 14h25m-25 14h25m-25 14h16"/>
+  <g transform="translate(359 294) rotate(-10 235 160)">
+    <rect x="-10" y="-10" width="490" height="345" rx="18" fill="#ddd7c9" stroke="#b4b6ad" stroke-width="3"/>
+    <rect width="470" height="320" rx="9" fill="url(#board)"/>
   </g>
-  <path d="M116 175v17h330v-17m-264 0v17m66-17v17m66-17v17m66-17v17" stroke="#4f8fe8" stroke-width="2"/>
-  <circle cx="281" cy="192" r="6" fill="#4f8fe8"/>
+  <ellipse cx="610" cy="516" rx="104" ry="22" fill="#889e9c" opacity=".25"/>
+  <g stroke="#6d8185" stroke-width="4" stroke-linejoin="round">
+    <path d="M535 484h152l-10 32H542Z" fill="#c0cdd1"/>
+    <path d="M551 476c5-54 25-76 63-107l-38-31-42 16-20-33 49-65 5-36 37 25c74 7 101 84 78 150l-15 81Z" fill="#e4eceb"/>
+    <path d="m576 275-35 43 32-7 44 34M642 277c32 31 28 76 14 112"/>
+    <path d="m586 245 8 29"/>
+    <circle cx="578" cy="291" r="5" fill="#6d8185" stroke="none"/>
+  </g>
+  <g transform="translate(92 142) rotate(-8)">
+    <rect width="211" height="248" rx="13" fill="#eee9db" stroke="#c9bdab" stroke-width="3"/>
+    <path d="M28 42h88M28 60h134" stroke="#b1a998" stroke-width="5" stroke-linecap="round"/>
+    <path d="m65 99-30 58h32l-9 42 55-68H80l11-32Z" fill="#c7ab76"/>
+    <path d="M148 106s-27 34-27 54a27 27 0 0 0 54 0c0-20-27-54-27-54Z" fill="#9fb9be"/>
+    <path d="M28 223h151" stroke="#c9bdab" stroke-width="3"/>
+  </g>
+  <g transform="translate(889 293) rotate(7)">
+    <rect width="211" height="230" rx="14" fill="#e6ecee" stroke="#9eafb6" stroke-width="3"/>
+    <g fill="#f4f5ef" stroke="#a6b5b9" stroke-width="2"><rect x="22" y="23" width="167" height="47" rx="6"/><rect x="22" y="87" width="167" height="47" rx="6"/><rect x="22" y="151" width="167" height="47" rx="6"/></g>
+    <g fill="#85a792"><circle cx="43" cy="46" r="6"/><circle cx="43" cy="110" r="6"/><circle cx="43" cy="174" r="6"/></g>
+    <path d="M78 46h88m-88 64h88m-88 64h88" stroke="#a1aeb3" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(769 146) rotate(15)" stroke="#899fa4" stroke-width="3">
+    <circle r="91" fill="#e2ebea"/><ellipse rx="38" ry="91"/><path d="M-90 0H90M-77-46H77M-77 46H77"/>
+    <path d="m-67-24 20-21 20 8 14 25-14 23-20 2-6 27-18-12M30-61l22 17-3 26-22 5-7 21 20 28-7 29" fill="#a5b8a9" stroke="#8da798"/>
+    <circle cx="-30" cy="-21" r="6" fill="#b18479" stroke="none"/><circle cx="40" cy="21" r="6" fill="#b18479" stroke="none"/>
+  </g>
+  <g transform="translate(140 478) rotate(-12)">
+    <rect width="144" height="102" rx="10" fill="#ebe5ef" stroke="#b8acc2" stroke-width="3"/>
+    <path d="m25 42 47-26 47 26H25Zm0 43h94M37 52v24m23-24v24m24-24v24m23-24v24" stroke="#a38fac" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#9ca8a6"><circle cx="367" cy="189" r="7"/><circle cx="870" cy="587" r="7"/><circle cx="335" cy="595" r="5"/></g>
 </svg>

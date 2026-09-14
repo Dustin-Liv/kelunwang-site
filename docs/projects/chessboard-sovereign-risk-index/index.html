@@ -7,8 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kelun Wang">
-<meta name="dcterms.date" content="2026-06-01">
-<meta name="description" content="A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring.">
+<meta name="description" content="A Gramercy Funds × UC San Diego Rady capstone connecting physical resources, compute infrastructure, labor exposure, and governance in a six-country research pilot.">
 
 <title>Chessboard Sovereign Risk Index – Kelun Wang</title>
 <style>
@@ -25,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -79,8 +113,38 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="csi.css">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -320,13 +384,15 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#the-research-question" id="toc-the-research-question" class="nav-link active" data-scroll-target="#the-research-question">The research question</a></li>
-  <li><a href="#my-role" id="toc-my-role" class="nav-link" data-scroll-target="#my-role">My role</a></li>
-  <li><a href="#data-and-research-approach" id="toc-data-and-research-approach" class="nav-link" data-scroll-target="#data-and-research-approach">Data and research approach</a></li>
-  <li><a href="#reliability-and-validation" id="toc-reliability-and-validation" class="nav-link" data-scroll-target="#reliability-and-validation">Reliability and validation</a></li>
-  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">Output</a></li>
-  <li><a href="#public-scope" id="toc-public-scope" class="nav-link" data-scroll-target="#public-scope">Public scope</a></li>
+  <ul class="collapse">
+  <li><a href="#the-investment-question" id="toc-the-investment-question" class="nav-link active" data-scroll-target="#the-investment-question">The investment question</a></li>
+  <li><a href="#four-connected-research-dimensions" id="toc-four-connected-research-dimensions" class="nav-link" data-scroll-target="#four-connected-research-dimensions">Four connected research dimensions</a></li>
+  <li><a href="#what-the-six-country-pilot-revealed" id="toc-what-the-six-country-pilot-revealed" class="nav-link" data-scroll-target="#what-the-six-country-pilot-revealed">What the six-country pilot revealed</a></li>
+  <li><a href="#from-scattered-evidence-to-a-repeatable-process" id="toc-from-scattered-evidence-to-a-repeatable-process" class="nav-link" data-scroll-target="#from-scattered-evidence-to-a-repeatable-process">From scattered evidence to a repeatable process</a></li>
+  <li><a href="#what-the-project-delivered" id="toc-what-the-project-delivered" class="nav-link" data-scroll-target="#what-the-project-delivered">What the project delivered</a></li>
+  <li><a href="#putting-the-business-case-in-numbers" id="toc-putting-the-business-case-in-numbers" class="nav-link" data-scroll-target="#putting-the-business-case-in-numbers">Putting the business case in numbers</a></li>
+  <li><a href="#validation-and-interpretation" id="toc-validation-and-interpretation" class="nav-link" data-scroll-target="#validation-and-interpretation">Validation and interpretation</a></li>
+  <li><a href="#public-project-notes" id="toc-public-project-notes" class="nav-link" data-scroll-target="#public-project-notes">Public project notes</a></li>
   </ul>
 </nav>
     </div>
@@ -337,7 +403,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Chessboard Sovereign Risk Index</h1>
-<p class="subtitle lead">A six-country framework combining investment research, structured data, and AI-assisted research</p>
+<p class="subtitle lead">How does AI reshape a country’s investment outlook?</p>
   <div class="quarto-categories">
     <div class="quarto-category">Investment Research</div>
     <div class="quarto-category">Sovereign Risk</div>
@@ -347,7 +413,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    A sovereign-risk research framework covering six countries and 20+ indicators, combining investment research with repeatable data collection and quantitative scoring.
+    A Gramercy Funds × UC San Diego Rady capstone connecting physical resources, compute infrastructure, labor exposure, and governance in a six-country research pilot.
   </div>
 </div>
 
@@ -364,7 +430,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">June 1, 2026</p>
+      <p class="date">June 2026</p>
     </div>
   </div>
   
@@ -376,39 +442,215 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="the-research-question" class="level2">
-<h2 class="anchored" data-anchor-id="the-research-question">The research question</h2>
-<p>How can a broad question about sovereign competitiveness and risk become a consistent framework for comparing countries? The Chessboard Sovereign Risk Index (CSI), a Gramercy Funds × UC San Diego Rady project, brought together economic, infrastructure, resource, and governance signals in an investment-oriented research framework.</p>
-<p>The project ran from January to June 2026 and covered <strong>six countries and 20+ indicators</strong>. The aim was to make the evidence and assumptions behind a cross-country comparison more consistent and reviewable.</p>
+<div class="csi-intro">
+  <div class="csi-hero-art"><img src="../../files/project-art/csi-cover.svg" alt="A chessboard connects natural resources, computing infrastructure, and a globe, illustrating the changing geography of AI." width="1200" height="700"></div>
+  <div class="csi-facts" aria-label="Project at a glance">
+    <div><span>Sponsor &amp; program</span><strong>Gramercy Funds × UCSD Rady</strong></div>
+    <div><span>Research scope</span><strong>6 countries · 4 workstreams</strong></div>
+    <div><span>Project period</span><strong>January–June 2026</strong></div>
+  </div>
+</div>
+<p>AI changes more than the technology sector. It creates demand for electricity, water, minerals, and data centers, while changing the economics of knowledge work. For a sovereign investor, the question is how those forces change a country’s capacity to create and retain economic value.</p>
+<p>In this capstone with <strong>Gramercy Funds Management and UC San Diego’s Rady School of Management</strong>, our five-person team developed the Chessboard Sovereign Risk Index (CSI): a structured way to bring those forces into cross-country investment research.</p>
+<section id="the-investment-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-investment-question">The investment question</h2>
+<p>A country can have abundant resources without the infrastructure to turn them into computing capacity. Another can attract data centers while facing constraints on power, water, or skilled labor. An economy with a large services sector may have both opportunities for AI adoption and exposure to disruption.</p>
+<p>CSI was designed to make these differences easier to investigate through a consistent research framework. The pilot covered <strong>Brazil, India, the Philippines, Singapore, the United Arab Emirates, and the United States</strong>. The final presentation organized the research around <strong>64 indicators across four workstreams</strong>.</p>
+<p>The intended use was a recurring addition to sovereign research: identify the drivers of a country’s position, inspect the supporting evidence, and decide where deeper due diligence is warranted.</p>
 </section>
-<section id="my-role" class="level2">
-<h2 class="anchored" data-anchor-id="my-role">My role</h2>
-<p>As project lead, I coordinated framework design, workstream alignment, deliverable reviews, and client communication. I primarily owned the <strong>Substrate Demand</strong> and <strong>Compute Infrastructure</strong> workstreams, including indicator design, data processing, and interpretation, and reviewed the other workstreams.</p>
-<p>My work also included standardized scoring, model and code reviews, and the final client presentation.</p>
+<section id="four-connected-research-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="four-connected-research-dimensions">Four connected research dimensions</h2>
+<p>The framework brings together the supply of physical inputs, the ability to deploy compute, the exposure of cognitive work, and the institutions that shape economic outcomes.</p>
+<figure class="csi-framework figure" aria-labelledby="csi-framework-caption">
+  <div class="csi-dimension-grid">
+    <div class="csi-dimension csi-resource">
+      <span class="csi-dimension-label">01 · Substrate demand</span>
+      <svg viewbox="0 0 64 64" aria-hidden="true"><path d="M12 52h40M32 8 14 34h15l-5 18 27-30H35l5-14"></path></svg>
+      <h3 class="anchored">Physical inputs</h3><p>Energy, water, minerals, and food: the resources behind an expanding AI economy.</p>
+    </div>
+    <div class="csi-dimension csi-compute">
+      <span class="csi-dimension-label">02 · Compute infrastructure</span>
+      <svg viewbox="0 0 64 64" aria-hidden="true"><rect x="12" y="9" width="40" height="46" rx="5"></rect><path d="M12 25h40M12 40h40M21 17h2m-2 16h2m-2 14h2M34 17h10m-10 16h10m-10 14h10"></path></svg>
+      <h3 class="anchored">Productive capacity</h3><p>Data centers, available power, and investment: the capacity to support AI activity.</p>
+    </div>
+    <div class="csi-dimension csi-labor">
+      <span class="csi-dimension-label">03 · Cognitive labor</span>
+      <svg viewbox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="21" r="9"></circle><path d="M8 53v-7a16 16 0 0 1 32 0v7M43 13h13M43 23h13M47 33h9M49 43h7"></path></svg>
+      <h3 class="anchored">Workforce exposure</h3><p>Knowledge work and service-sector exposure to changes in automation and AI adoption.</p>
+    </div>
+    <div class="csi-dimension csi-governance">
+      <span class="csi-dimension-label">04 · Governance</span>
+      <svg viewbox="0 0 64 64" aria-hidden="true"><path d="m8 23 24-14 24 14H8Zm4 31h40M18 29v18m14-18v18m14-18v18M8 54h48"></path></svg>
+      <h3 class="anchored">Value capture</h3><p>Policy and institutional conditions that help translate investment into domestic economic value.</p>
+    </div>
+  </div>
+  <figcaption id="csi-framework-caption">The four research dimensions, shown conceptually. Each addresses a different part of the sovereign investment question.</figcaption>
+</figure>
+<p>Looking across the dimensions matters as much as looking within them. A resource advantage prompts a second question about infrastructure; an infrastructure expansion prompts questions about workforce exposure and governance. This makes the framework useful for explaining a country thesis, beyond simply reporting a composite result.</p>
 </section>
-<section id="data-and-research-approach" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-research-approach">Data and research approach</h2>
-<p>The framework drew on more than 10 public data sources and APIs. Python-based pipelines supported data collection and preparation, while standardized scoring and adjustable weights enabled consistent comparison across indicators.</p>
-<p>Structured APIs were the primary source. Where information was missing or unstructured, AI-assisted research supported evidence gathering, followed by human review and source verification before incorporation.</p>
+<section id="what-the-six-country-pilot-revealed" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-six-country-pilot-revealed">What the six-country pilot revealed</h2>
+<p>The final review showed that similar AI narratives can hide very different country profiles. The comparison below preserves the report’s qualitative categories, with countries arranged alphabetically rather than as a league table.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<figure class="csi-data-figure figure" aria-labelledby="csi-profiles-caption">
+  <div class="csi-chart-scroll" tabindex="0" role="region" aria-label="Six-country comparison chart; scroll horizontally on small screens">
+    <img class="csi-chart-light csi-wide-chart figure-img" src="assets/country-profiles-light.svg" alt="Six-country qualitative comparison across substrate, compute, labor exposure, and governance. Exact values appear in the table below." width="1000" height="640">
+    <img class="csi-chart-dark csi-wide-chart figure-img" src="assets/country-profiles-dark.svg" alt="Six-country qualitative comparison across substrate, compute, labor exposure, and governance. Exact values appear in the table below." width="1000" height="640">
+  </div>
+  <figcaption id="csi-profiles-caption"><span class="csi-scroll-hint">Swipe horizontally to explore the chart. </span>Figure 1. Redrawn from the final review, slide 9. Mod = moderate. Labels are ordinal categories, not numerical scores or equal intervals. Higher labor exposure has a different interpretation from stronger enabling conditions. <a href="assets/country-profiles-light.svg">Open full-size figure ↗</a></figcaption>
+</figure>
+<div class="csi-data-table">
+<details>
+<summary>
+View the country comparison as a table
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Country</th>
+<th style="text-align: left;">Substrate</th>
+<th style="text-align: left;">Compute</th>
+<th style="text-align: left;">Labor exposure</th>
+<th style="text-align: left;">Governance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Brazil</td>
+<td style="text-align: left;">Max</td>
+<td style="text-align: left;">Mod</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Low</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">India</td>
+<td style="text-align: left;">Mod</td>
+<td style="text-align: left;">Mod</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Mod</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Philippines</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Min</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Low</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Singapore</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Mod</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">United Arab Emirates</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Max</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">United States</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Max</td>
+<td style="text-align: left;">Mod</td>
+<td style="text-align: left;">Mod</td>
+</tr>
+</tbody>
+</table>
+</details>
+</div>
+<section id="brazil-and-singapore-two-different-constraints" class="level3">
+<h3 class="anchored" data-anchor-id="brazil-and-singapore-two-different-constraints">Brazil and Singapore: two different constraints</h3>
+<p>In the pilot, <strong>Brazil combined the highest substrate category with moderate compute and low governance</strong>. That combination points to a conversion problem: a strong resource base alone does not establish the ability to turn AI-related demand into domestic value. The research follow-up is to examine which infrastructure and institutional constraints stand between resource supply and productive investment.</p>
+<p><strong>Singapore showed the reverse resource–governance pattern: low substrate, high governance</strong>, alongside moderate compute and high labor exposure. Its profile makes institutional capacity relevant even where domestic resources are limited. The comparison suggests two distinct research questions: how a resource-rich economy converts its inputs into value, and how a resource-constrained economy sustains access to inputs while adapting its workforce. These are interpretations of the pilot profiles, not causal estimates of governance effects.</p>
 </section>
-<section id="reliability-and-validation" class="level2">
-<h2 class="anchored" data-anchor-id="reliability-and-validation">Reliability and validation</h2>
-<p>Cross-source checks helped assess the consistency of the evidence. I contributed to Cohen’s Kappa inter-rater reliability testing for subjective scoring, alongside framework and model reviews. These checks supported reproducibility and auditability; they did not remove the need for investment judgment.</p>
+<section id="similar-compute-positions-different-labor-exposure" class="level3">
+<h3 class="anchored" data-anchor-id="similar-compute-positions-different-labor-exposure">Similar compute positions, different labor exposure</h3>
+<p>The <strong>United States and UAE both appeared in the high substrate and maximum compute categories</strong>. Their other dimensions differed: the report assigned the UAE lower labor exposure and higher governance than the United States. Looking only at compute would miss those differences; a useful country thesis needs to explain the surrounding conditions as well.</p>
+<p><strong>India and the Philippines both showed high labor exposure</strong>, but India had moderate compute and governance while the Philippines had minimum compute and low governance. The resulting research question is how exposure to changes in knowledge work interacts with the capacity to adapt. A high exposure category does not by itself measure job losses, productivity gains, or future sovereign returns.</p>
+<p>The contribution of this comparison is the diagnosis: it identifies different questions for country research instead of treating all AI-related opportunity or risk as interchangeable.</p>
 </section>
-<section id="output" class="level2">
-<h2 class="anchored" data-anchor-id="output">Output</h2>
-<p>The project produced a composite scoring framework and an investment-oriented set of signals. I presented the methodology and findings to the client and led delivery of the model, code, and research package in June 2026 for the client’s deployment.</p>
 </section>
-<section id="public-scope" class="level2">
-<h2 class="anchored" data-anchor-id="public-scope">Public scope</h2>
-<p>This page is a high-level project overview. Source code and selected underlying materials are not public due to project confidentiality.</p>
-<!-- TODO: add sanitized CSI deck after owner approval -->
-<p><a href="../../portfolio.html">Explore selected work</a></p>
+<section id="from-scattered-evidence-to-a-repeatable-process" class="level2">
+<h2 class="anchored" data-anchor-id="from-scattered-evidence-to-a-repeatable-process">From scattered evidence to a repeatable process</h2>
+<p>The challenge was not just finding data. Sources differed in their units, reference dates, definitions, and coverage. An announced data center and a measured operating asset could describe very different levels of readiness, even when both appeared under the same country heading.</p>
+<p>We used Python and PostgreSQL to support a repeatable collection and preparation process. Structured sources formed the starting point; AI-assisted research helped locate evidence where coverage was incomplete or information was unstructured. Source references and confidence information made the resulting observations easier to inspect.</p>
+<figure class="csi-process figure" aria-labelledby="csi-process-caption">
+  <ol class="csi-process-steps">
+    <li><span>01</span><strong>Find evidence</strong><p>Public datasets, institutional reports, and documented research.</p></li>
+    <li><span>02</span><strong>Make it comparable</strong><p>Align definitions, countries, units, and observation dates.</p></li>
+    <li><span>03</span><strong>Check the basis</strong><p>Inspect coverage, source quality, and sensitivity to assumptions.</p></li>
+    <li><span>04</span><strong>Support a decision</strong><p>Connect country comparisons to questions for further research.</p></li>
+  </ol>
+  <figcaption id="csi-process-caption">A conceptual view of the research workflow. Traceable evidence connects collection to interpretation.</figcaption>
+</figure>
+<p>The workflow drew on public institutional sources such as the World Bank, FAOSTAT, energy agencies, and government publications. Automation reduced repeated data assembly, while provenance and review made it possible to examine the basis of an assessment.</p>
+<section id="a-small-code-example-checking-country-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="a-small-code-example-checking-country-coverage">A small code example: checking country coverage</h3>
+<p>A country comparison needs a complete set of country outputs before its differences can be interpreted. The compute workstream contains this three-line coverage check, quoted with indentation normalized:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="csi-code-example">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>scored <span class="op">=</span> {r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> cur.fetchall()}</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> <span class="bu">set</span>(COUNTRIES) <span class="op">-</span> scored</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> (<span class="kw">not</span> missing), <span class="ss">f"Countries not scored: </span><span class="sc">{</span>missing<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> missing <span class="cf">else</span> <span class="st">"OK"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The preceding query retrieves the countries represented in the latest completed compute run. The first line collects those identifiers; the second compares them with the expected country set; the third returns a pass/fail result and names any missing countries.</p>
+<p>For example, if the expected set contains six countries and one has no output, the check fails instead of silently presenting a five-country comparison. <strong>It checks presence, not correctness</strong>: six populated results can still contain weak evidence or unstable assumptions. That is why coverage checks sit alongside source review and sensitivity analysis. This excerpt concerns generic validation only; it does not reveal the index’s scoring rules.</p>
+</section>
+</section>
+<section id="what-the-project-delivered" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-project-delivered">What the project delivered</h2>
+<p>The team delivered a six-country research pilot, a repeatable analytical workflow, and a model and research package, presented to Gramercy in June 2026. The final report also demonstrated how a dashboard could connect a country-level summary to its underlying research dimensions and evidence.</p>
+<p>The business case had three parts:</p>
+<ul>
+<li><strong>Research efficiency:</strong> reduce repeated collection and preparation so analysts can spend more time developing and testing investment theses.</li>
+<li><strong>Clearer investment discussions:</strong> explain which resources, infrastructure conditions, labor exposures, and policy factors drive a country assessment.</li>
+<li><strong>A basis for recurring coverage:</strong> support refreshes and a consistent starting point for comparing changes across countries.</li>
+</ul>
+<p>The final presentation proposed quarterly use within the client’s research process. Its time-saving and capacity estimates were a business-case assessment; they do not establish realized savings or investment returns.</p>
+</section>
+<section id="putting-the-business-case-in-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="putting-the-business-case-in-numbers">Putting the business case in numbers</h2>
+<p>The final presentation estimated roughly <strong>$96.7K per year in analyst capacity value</strong>, using <strong>10 hours per week at an effective cost of $186 per hour</strong>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> With a 52-week annualization, that is:</p>
+<p><span class="math display">\[
+10\;\text{hours/week} \times \$186\;\text{/hour} \times 52\;\text{weeks} = \$96{,}720\;\text{/year}.
+\]</span></p>
+<figure class="csi-data-figure figure" aria-labelledby="csi-capacity-caption">
+  <div class="csi-chart-scroll" tabindex="0" role="region" aria-label="Annual analyst capacity scenario chart; scroll horizontally on small screens">
+    <img class="csi-chart-light csi-wide-chart figure-img" src="assets/capacity-scenarios-light.svg" alt="At $186 per hour and 52 weeks, redirecting 5, 10, 15, or 20 analyst hours per week corresponds to $48,360, $96,720, $145,080, or $193,440 per year. These are calculated scenarios, not observed savings." width="900" height="550">
+    <img class="csi-chart-dark csi-wide-chart figure-img" src="assets/capacity-scenarios-dark.svg" alt="At $186 per hour and 52 weeks, redirecting 5, 10, 15, or 20 analyst hours per week corresponds to $48,360, $96,720, $145,080, or $193,440 per year. These are calculated scenarios, not observed savings." width="900" height="550">
+  </div>
+  <figcaption id="csi-capacity-caption"><span class="csi-scroll-hint">Swipe horizontally to explore the chart. </span>Figure 2. Sensitivity of the business-case estimate to hours redirected. The highlighted point uses slide 10's assumption; the other points are calculated scenarios. This is gross capacity value before implementation and operating costs. <a href="assets/capacity-scenarios-light.svg">Open full-size figure ↗</a></figcaption>
+</figure>
+<p>Holding the hourly cost fixed, the estimate depends directly on how much time is actually recovered. At five hours per week, the same calculation yields <strong>$48,360</strong> annually; at fifteen hours, <strong>$145,080</strong>. Each additional hour redirected per week corresponds to <strong>$9,672 per year</strong> under these assumptions. The calculation values time available for other research; it does not imply a reduction in payroll or prove that the client realized those savings.</p>
+<p>The report also described <strong>approximately two hours for a multi-country analytical run</strong> and a <strong>three-week-to-one-day research turnaround</strong>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Those statements describe different scopes, so they should not be combined into a single speedup ratio. Runtime addresses processing; turnaround includes the broader research cycle. A practical follow-up would measure collection, exception handling, analyst review, and publication separately across repeated refreshes.</p>
+<p>The business implication is concrete: automation creates value when the recovered time improves thesis development and review. The cost model makes that proposition testable without treating a presentation estimate as a measured investment outcome.</p>
+</section>
+<section id="validation-and-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="validation-and-interpretation">Validation and interpretation</h2>
+<p>The final report characterized the results as <strong>pilot-scale and directionally assessed</strong>. The engineering work included checks on data coverage, score consistency, evidence provenance, and sensitivity to modeling assumptions. Inter-rater reliability testing addressed consistency in subjective assessments.</p>
+<p>These checks answer different questions. Complete coverage does not guarantee strong evidence, and agreement between assessments does not establish predictive accuracy. Similarly, exposure to automation should not be interpreted as a causal estimate of realized job losses.</p>
+<p>The central research lesson was that a framework needs to make uncertainty visible. A country comparison becomes more useful when an analyst can understand its drivers, trace the evidence, and identify what would change the conclusion.</p>
+</section>
+<section id="public-project-notes" class="level2">
+<h2 class="anchored" data-anchor-id="public-project-notes">Public project notes</h2>
+<p>This case study includes selected qualitative results and business-case assumptions from the June 2026 final review, redrawn for the website. Proprietary scoring rules, composite scores, trading recommendations, and the full codebase remain omitted. The short code excerpt is limited to a generic coverage check. Presentation findings, calculated scenarios, and interpretation are identified separately.</p>
+<p><strong>Tools and methods:</strong> Python, PostgreSQL, structured data collection, AI-assisted research, comparative analysis, sensitivity analysis, and inter-rater reliability assessment.</p>
+<p><a href="../../portfolio.html">Explore selected work</a> · <a href="../../resume.html">View my resume</a></p>
 
 
 </section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p><em>Chessboard Sovereign Index — Capstone Final Review</em>, June 2026, slide 9, “Results &amp; Validation.” The slide describes a pilot-scale, qualitative assessment. Its categories are reproduced here; the accompanying analysis interprets them. The illustrative dashboard values on slide 8 are not treated as measured results.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Compute Infrastructure workstream, <code>cii/cii_verify.py</code>, <code>check_scores_populated</code>. Three lines from the country-coverage check; database query and infrastructure configuration omitted. The excerpt is shown for explanation and is not executed by this page.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Chessboard Sovereign Index — Capstone Final Review</em>, June 2026, slide 10, “Business Impact.” Cost and timing figures are reported presentation assumptions and claims. The sensitivity scenarios and 52-week annualization shown here are calculations for this case study.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Chessboard Sovereign Index — Capstone Final Review</em>, June 2026, slide 10, “Business Impact.” Cost and timing figures are reported presentation assumptions and claims. The sensitivity scenarios and 52-week annualization shown here are calculations for this case study.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
