@@ -78,9 +78,11 @@ CSI 页面只包含已经审阅的报告重绘图、定性结果、情景估算�
 
 原始课程仓库和新增报告在网站目录外读取；网站保留聚合结果、来源链接与重绘图。地方政府债务研究页继续可访问，但未加入上述 14 个展示项目。
 
-## 更新 CITIC 实习博客
+## 更新 CITIC 实习看板
 
-`local/citic/posts.json` 是本地的正文文件，已被 Git 忽略。文件格式如下，文章按日期从新到旧展示，正文用 `\n\n` 分段。空数组 `[]` 会显示空博客。
+`local/citic/plan.json` 保存月份、进度基准日、时间进度、收尾日期、主线与支线任务和里程碑。两条任务线各自维护 `date`、`title`、`detail` 和 `progress`，里程碑维护 `date`、`title` 和 `detail`。主线的百分比取各事项的算术平均值。看板使用[中信证券香港官网标识](https://www.citics.com.hk/en/)。
+
+`local/citic/posts.json` 保存可选的更新日志，按日期从新到旧展示，正文用 `\n\n` 分段。空数组 `[]` 会隐藏更新日志。计划和正文均保存在 Git 忽略的 `local/` 下。
 
 ```json
 [
@@ -88,7 +90,7 @@ CSI 页面只包含已经审阅的报告重绘图、定性结果、情景估算�
 ]
 ```
 
-每次更新后，运行下列命令并在提示时输入当前博客密码。加密脚本需要 Node.js，GitHub Pages 发布 `citic/blog.enc.json` 的加密副本。首次更新时先创建 `local/citic/` 目录及 `posts.json` 文件。
+每次更新后，运行下列命令并在提示时输入当前看板密码。加密脚本需要 Node.js，GitHub Pages 发布 `citic/blog.enc.json` 的加密副本。更新源文件或更换密码后都需重新加密。
 
 ```sh
 python3 -c 'from getpass import getpass; print(getpass("CITIC password: "))' | node scripts/encrypt_citic.mjs

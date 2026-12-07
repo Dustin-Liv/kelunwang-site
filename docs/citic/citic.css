@@ -3,84 +3,477 @@ body:has(.citic-page) #title-block-header {
 }
 
 .citic-page {
-  width: min(100% - 2rem, 48rem);
-  margin: clamp(2.5rem, 7vw, 5rem) auto;
+  --citic-red: #ac1627;
+  --citic-main: #b02136;
+  --citic-side: #2261ae;
+  --citic-milestone: #976200;
+  --citic-pending: #986400;
+  --citic-complete: #22754e;
+  --citic-unstarted: #a72939;
+  --citic-font: "DM Sans", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  font-family: var(--citic-font);
 }
 
-.citic-page h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.7rem, 8vw, 4.75rem);
-  margin: 0 0 1.4rem;
+body.quarto-dark .citic-page {
+  --citic-main: #ff8998;
+  --citic-side: #8abafe;
+  --citic-milestone: #efbc62;
+  --citic-pending: #efbc62;
+  --citic-complete: #75cca1;
+  --citic-unstarted: #ff94a1;
+}
+
+.citic-page h1,
+.citic-page h2,
+.citic-page h3,
+.citic-page h4 {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.citic-page:has(.citic-panel:not([hidden])) {
+  min-height: min(70svh, 46rem);
+  display: grid;
+  align-items: center;
+  padding-block: 2rem;
+}
+
+.citic-panel,
+.citic-card,
+.citic-summary {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .citic-panel {
-  max-width: 28rem;
-  padding: clamp(1.2rem, 4vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: clamp(1.4rem, 5vw, 2.25rem);
+  box-shadow: 0 18px 48px -30px var(--shadow);
+  text-align: center;
 }
 
-.citic-panel h2,
-.citic-panel p,
-.citic-blog-heading h2 {
+.citic-logo {
+  display: inline-block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.citic-panel h1 {
+  margin: 1.55rem 0 0.4rem;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  line-height: 1.15;
+}
+
+.citic-access-note {
   margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.citic-panel .contact-submit {
-  justify-self: start;
-}
-
-.citic-panel button:disabled {
-  cursor: default;
-  opacity: 0.7;
-}
-
-.citic-status:empty {
-  margin-top: -1rem;
-}
-
-.citic-status {
   color: var(--muted);
+  font-size: 0.94rem;
+}
+
+#citic-unlock {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.55rem;
+  text-align: left;
+}
+
+#citic-unlock label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+#citic-unlock input,
+.citic-unlock-button,
+.citic-lock {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#citic-unlock input {
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.citic-unlock-button {
+  border: 1px solid transparent;
+  color: #fff;
+  background: var(--citic-red);
+  font-weight: 700;
+}
+
+.citic-unlock-button:hover:not(:disabled) {
+  background: #851122;
+}
+
+.citic-unlock-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#citic-status {
+  margin: 0;
   font-size: 0.85rem;
 }
 
-.citic-blog-heading {
+#citic-status:empty {
+  margin-top: -0.8rem;
+}
+
+.citic-page :is(input, button):focus-visible {
+  outline: 2px solid var(--citic-side);
+  outline-offset: 2px;
+}
+
+#citic-blog {
+  padding-block: clamp(1.75rem, 5vw, 3rem);
+}
+
+.citic-dashboard-header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
   margin-bottom: 1.25rem;
 }
 
+.citic-dashboard-header .citic-logo {
+  width: 152px;
+}
+
+.citic-dashboard-header h1 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.65rem, 5vw, 2.6rem);
+}
+
+.citic-dashboard-header h1:focus {
+  outline: none;
+}
+
 .citic-lock {
-  color: var(--ink);
+  width: auto;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
   background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.citic-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.citic-stat {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.2rem;
+  padding: 1rem clamp(0.6rem, 2.4vw, 1.35rem);
+}
+
+.citic-stat + .citic-stat {
+  border-left: 1px solid var(--line);
+}
+
+.citic-stat dt,
+.citic-stat span {
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.3;
+}
+
+.citic-stat dd {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.citic-stat strong {
+  color: var(--ink);
+  font-size: clamp(1.1rem, 4vw, 1.85rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.citic-stat:first-child strong {
+  color: var(--citic-main);
+}
+
+.citic-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.citic-card {
+  min-width: 0;
+  padding: clamp(0.85rem, 2.4vw, 1.4rem);
+}
+
+.citic-page .citic-section-title {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.35rem;
+}
+
+.citic-track + .citic-track {
+  margin-top: 1.4rem;
+}
+
+.citic-page .citic-track-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.93rem;
+}
+
+.main-track { --track-color: var(--citic-main); }
+.side-track { --track-color: var(--citic-side); }
+.milestone { --track-color: var(--citic-milestone); }
+.pending { --status-color: var(--citic-pending); }
+.complete { --status-color: var(--citic-complete); }
+.not-started { --status-color: var(--citic-unstarted); }
+
+.citic-track-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--track-color);
+  flex: none;
+}
+
+.citic-tasks,
+.citic-calendar-legend,
+.citic-day-details ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.citic-task {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.citic-task-top,
+.citic-task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.citic-task-top strong {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.citic-badge {
+  flex: none;
+  padding: 0.1rem 0.42rem;
+  border-radius: 20px;
+  color: var(--status-color);
+  background: color-mix(in srgb, var(--status-color) 10%, transparent);
+  font-size: 0.69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.citic-task-meta {
+  margin-top: 0.22rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.citic-meter {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.citic-meter::-webkit-progress-bar { background: var(--line); }
+.citic-meter::-webkit-progress-value { background: var(--status-color); }
+.citic-meter::-moz-progress-bar { background: var(--status-color); }
+
+.citic-page .citic-month {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.citic-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.citic-calendar-legend li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+
+.citic-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(2px, 0.5vw, 5px);
+  font-variant-numeric: tabular-nums;
+}
+
+.citic-weekday {
+  padding-block: 0.25rem;
+  color: var(--muted);
+  font-size: clamp(0.61rem, 2.4vw, 0.76rem);
+  text-align: center;
+}
+
+.citic-day {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 7px;
-  padding: 0.45rem 0.8rem;
+  background: var(--paper);
+  color: var(--muted);
   font: inherit;
+  font-size: 0.84rem;
+}
+
+button.citic-day {
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.citic-day.snapshot-day {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+
+.citic-day[aria-pressed="true"] {
+  border-color: var(--citic-main);
+  background: color-mix(in srgb, var(--citic-main) 10%, var(--paper));
+}
+
+.citic-day-markers {
+  display: flex;
+  gap: 3px;
+}
+
+.citic-day-markers .citic-track-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.citic-calendar-help {
+  margin: 0.65rem 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.citic-day-details {
+  min-height: 8.1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  scroll-margin: 5rem 0 1rem;
+}
+
+.citic-page .citic-day-details h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+}
+
+.citic-day-details li {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 0.55rem;
+  border-left: 2px solid var(--track-color);
+}
+
+.citic-day-details li + li {
+  margin-top: 0.65rem;
+}
+
+.citic-event-type {
+  color: var(--track-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.citic-day-details li strong {
+  color: var(--ink);
+  font-size: 0.87rem;
+}
+
+.citic-day-details p {
+  margin: 0;
+  color: var(--copy);
+  font-size: 0.82rem;
+}
+
+.citic-updates {
+  margin-top: 1rem;
 }
 
 .citic-post {
   border-top: 1px solid var(--line);
-  padding: 1.35rem 0;
+  padding-top: 1rem;
   overflow-wrap: anywhere;
 }
 
 .citic-post time {
   color: var(--muted);
-  font-family: var(--mono);
   font-size: 0.8rem;
 }
 
 .citic-post h3 {
-  margin: 0.45rem 0 0.7rem;
+  margin: 0.4rem 0 0.6rem;
 }
 
 .citic-post p {
   white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+  .citic-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

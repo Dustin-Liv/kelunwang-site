@@ -32,6 +32,7 @@ project:
     - files/Kelun_Wang_Resume.pdf
     - files/resume.pdf
     - citic/blog.enc.json
+    - citic/progress.js
 
 
 website:

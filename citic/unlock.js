@@ -1,3 +1,5 @@
+import { renderProgress } from './progress.js';
+
 (() => {
   const form = document.querySelector('#citic-unlock');
   const panel = form.closest('section');
@@ -5,11 +7,11 @@
   const submit = form.querySelector('button');
   const status = document.querySelector('#citic-status');
   const blog = document.querySelector('#citic-blog');
-  const posts = document.querySelector('#citic-posts');
+  const content = document.querySelector('#citic-content');
   let unlockRequest;
 
   if (!globalThis.crypto?.subtle) {
-    status.textContent = 'Open this page over HTTPS in a modern browser to unlock the blog.';
+    status.textContent = 'Open this page over HTTPS in a modern browser to unlock the dashboard.';
     return;
   }
 
@@ -27,7 +29,7 @@
 
     try {
       const response = await fetch('blog.enc.json', { cache: 'no-cache', signal });
-      if (!response.ok) throw new Error('Could not load the blog');
+      if (!response.ok) throw new Error('Could not load the dashboard');
       const { salt, iv, ciphertext } = await response.json();
       const material = await crypto.subtle.importKey(
         'raw', new TextEncoder().encode(enteredPassword), 'PBKDF2', false, ['deriveKey']
@@ -40,17 +42,16 @@
         { name: 'AES-GCM', iv: fromBase64(iv) }, key, fromBase64(ciphertext)
       );
       if (signal.aborted) return;
-      const entries = JSON.parse(new TextDecoder().decode(plaintext));
-      renderPosts(entries);
+      renderProgress(content, JSON.parse(new TextDecoder().decode(plaintext)));
       status.textContent = '';
       panel.hidden = true;
       blog.hidden = false;
-      document.querySelector('#citic-blog-heading').focus();
+      document.querySelector('#citic-dashboard-heading').focus();
     } catch (error) {
       if (signal.aborted) return;
       status.textContent = error.name === 'OperationError'
         ? 'Incorrect password. Please try again.'
-        : 'The blog could not load. Please try again.';
+        : 'The dashboard could not load. Please try again.';
     } finally {
       password.disabled = false;
       submit.disabled = false;
@@ -65,7 +66,7 @@
 
   function lockBlog(event) {
     unlockRequest?.abort();
-    posts.replaceChildren();
+    content.replaceChildren();
     blog.hidden = true;
     panel.hidden = false;
     form.reset();
@@ -73,29 +74,4 @@
     if (event.type === 'click') password.focus();
   }
 
-  function renderPosts(entries) {
-    if (entries.length === 0) {
-      const empty = document.createElement('p');
-      empty.textContent = 'No posts yet.';
-      posts.replaceChildren(empty);
-      return;
-    }
-
-    posts.replaceChildren(...entries.map(({ date, title, body }) => {
-      const article = document.createElement('article');
-      article.className = 'citic-post';
-      const time = document.createElement('time');
-      time.dateTime = date;
-      time.textContent = date;
-      const heading = document.createElement('h3');
-      heading.textContent = title;
-      const paragraphs = body.trim().split(/\r?\n\s*\r?\n/).map((text) => {
-        const paragraph = document.createElement('p');
-        paragraph.textContent = text;
-        return paragraph;
-      });
-      article.append(time, heading, ...paragraphs);
-      return article;
-    }));
-  }
 })();
