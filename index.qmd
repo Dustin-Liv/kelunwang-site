@@ -45,16 +45,18 @@ format:
 <span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" alt=""><span class="skill-fallback">R</span><span class="skill-tooltip">R</span></span>
 <span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt=""><span class="skill-fallback">MAT</span><span class="skill-tooltip">MATLAB</span></span>
 <span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt=""><span class="skill-fallback">DB</span><span class="skill-tooltip">SQLite</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-dark-ink" src="files/skill-logos/aws.svg" alt=""><span class="skill-fallback">AWS</span><span class="skill-tooltip">Amazon Web Services</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark skill-dark-ink" src="files/skill-logos/spark.svg" alt=""><span class="skill-fallback">SPK</span><span class="skill-tooltip">Apache Spark</span></span>
 </div>
 </section>
 <section class="skill-group" aria-labelledby="finance-skills-heading">
 <h3 id="finance-skills-heading">Analytics &amp; finance</h3>
 <div class="skill-logo-grid">
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt=""><span class="skill-tooltip">Microsoft Power BI</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/logos:tableau.svg" alt=""><span class="skill-tooltip">Tableau</span></span>
-<span class="skill-logo-item" tabindex="0"><img src="https://api.iconify.design/mdi:microsoft-excel.svg" alt=""><span class="skill-tooltip">Microsoft Excel</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="files/skill-logos/power-bi.svg" alt=""><span class="skill-fallback">BI</span><span class="skill-tooltip">Microsoft Power BI</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="files/skill-logos/tableau.svg" alt=""><span class="skill-fallback">TB</span><span class="skill-tooltip">Tableau</span></span>
+<span class="skill-logo-item" tabindex="0"><img src="files/skill-logos/excel.svg" alt=""><span class="skill-fallback">XL</span><span class="skill-tooltip">Microsoft Excel</span></span>
 <span class="skill-logo-item" tabindex="0"><img src="https://cdn.simpleicons.org/googleanalytics" alt=""><span class="skill-tooltip">Google Analytics</span></span>
-<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
+<span class="skill-logo-item" tabindex="0"><img class="skill-wordmark skill-dark-ink" src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Bloomberg_Logo.svg" alt=""><span class="skill-tooltip">Bloomberg Terminal</span></span>
 <span class="skill-logo-item" tabindex="0"><img class="skill-wordmark" src="https://commons.wikimedia.org/wiki/Special:FilePath/S%26P_Global_logo.svg" alt=""><span class="skill-tooltip">S&amp;P Capital IQ</span></span>
 <span class="skill-logo-item" tabindex="0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" alt=""><span class="skill-fallback">CRM</span><span class="skill-tooltip">Salesforce CRM</span></span>
 </div>

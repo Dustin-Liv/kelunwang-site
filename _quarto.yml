@@ -32,9 +32,13 @@ project:
     - .nojekyll
     - files/Kelun_Wang_Resume.pdf
     - files/resume.pdf
+    - files/skill-logos/*.svg
+    - files/maps/*.svg
     - citic/blog.enc.json
     - citic/progress.js
     - citic/tracker.css
+    - citic/citic-securities-hk.png
+    - citic/citic-securities-hk-dark.png
     - citic/unlock.js
 
 

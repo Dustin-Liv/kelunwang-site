@@ -11,7 +11,6 @@ const timestamp = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
   timeZone: 'Asia/Hong_Kong',
 });
-const INSPECTION_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
 
 const escape = value => String(value).replace(/[&<>"]/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
@@ -71,7 +70,7 @@ function progressOverview(tracker, tracks, today) {
       <div class="nm"><i class="dot"></i>${label}</div><div class="sub" lang="zh-Hans">主线 ${main} · 支线 ${side}</div></div>`;
   }).join('');
   return `<section class="top" aria-label="Overview">
-    <div class="card">
+    <div class="card board-card">
       <div class="ov-row"><div class="lbl">Progress</div>
         <div class="ov-meta">Day <b>${dayNumber}</b> of ${span + 1}<br><b>${daysLeft}</b> days to defense</div></div>
       <div class="bars"><div class="tickcol"><span class="tick${edge}" style="left:${elapsed}%"><span>Today · ${elapsed}% of time</span></span></div>
@@ -79,11 +78,11 @@ function progressOverview(tracker, tracks, today) {
           <span>${dateLabel(end)}<span class="yr"> · Defense</span></span></div></div>
       <p class="ov-note">Progress: Not started ${tracker.statusWeights.red}%, In progress ${tracker.statusWeights.amber}%, Done ${tracker.statusWeights.green}%, averaged within each track. Ahead/Behind compares it with the time elapsed.</p>
     </div>
-    <div class="card"><div class="lbl">Task status</div><div class="stat-grid">${stats}</div></div>
+    <div class="card board-card"><div class="lbl">Task status</div><div class="stat-grid">${stats}</div></div>
   </section>`;
 }
 
-function tasksHTML(tracks, today, comments) {
+function tasksHTML(tracks, today) {
   return tracks.map(({ entries, name, id }) => {
     const last = entries.reduce((max, task) => task.due > max ? task.due : max, '');
     const cards = entries.map(task => {
@@ -92,15 +91,14 @@ function tasksHTML(tracks, today, comments) {
         <div class="task-top"><div class="tmain"><span class="code">${task.code}</span>
           <time class="due${overdue ? ' over' : ''}" datetime="${task.due}">Due ${dateLabel(task.due)}${overdue ? ' · overdue' : ''}</time>
           <div class="t" lang="zh-Hans">${escape(task.title)}</div></div>
-          <div class="right"><span class="status s-${task.status}"><i class="dot"></i>${STATUS[task.status]}</span>
-            <button type="button" class="cbtn" data-comment="${escape(task.uid)}" aria-expanded="false" aria-label="Comments on ${task.code}">${INSPECTION_ICON}${comments(task.uid).length}</button></div></div>
+          <span class="status s-${task.status}"><i class="dot"></i>${STATUS[task.status]}</span></div>
           ${task.note ? `<div class="note-text" lang="zh-Hans">${escape(task.note)}</div>` : ''}
           ${task.noteTs ? `<p class="stamp">Updated ${timestamp.format(task.noteTs)}</p>` : ''}
         </article>`;
     }).join('');
-    return `<section class="group"><h2 class="group-h"><i class="sw" style="background:${trackStyle(id)}"></i>
+    return `<section class="group"><h3 class="group-h"><i class="sw" style="background:${trackStyle(id)}"></i>
       <span class="gt" lang="zh-Hans">${name}</span><small>${entries.length} task${entries.length === 1 ? '' : 's'}${last ? ' · wrap-up ' + dateLabel(last) : ''}</small>
-      </h2><div class="tasks">${cards || '<p class="empty">No tasks.</p>'}</div></section>`;
+      </h3><div class="tasks">${cards || '<p class="empty">No tasks.</p>'}</div></section>`;
   }).join('');
 }
 
@@ -125,7 +123,9 @@ function calendarHTML(month, today, events, tasks) {
       <span class="n"><b>${day}</b></span>${marks}${chips}</button>`;
   }).join('');
   const weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day => `<span class="dow">${day}</span>`).join('');
-  return `<section class="cal-col"><div class="card"><div class="cal-h"><h2 class="h2">${monthName.format(first)}</h2>
+  return `<section class="col cal-col" aria-labelledby="tracker-calendar-title">
+    <div class="section-h"><h2 class="h2" id="tracker-calendar-title">Calendar</h2></div>
+    <div class="card board-card cal-card"><div class="cal-h"><h3 class="h2">${monthName.format(first)}</h3>
     <div class="cal-legend"><span lang="zh-Hans"><i class="tr" style="background:var(--main)"></i>主线任务</span>
       <span lang="zh-Hans"><i class="tr" style="background:var(--side)"></i>支线任务</span><span><i class="ev"></i>Milestone</span></div></div>
     <div class="grid">${weekdays}</div><div class="grid" id="cal">${cells}</div>
@@ -133,28 +133,20 @@ function calendarHTML(month, today, events, tasks) {
   </div></section>`;
 }
 
-function dayDetails(date, tasks, events, comments) {
+function dayDetails(date, tasks, events) {
   const due = tasks.filter(task => task.due === date);
   const marks = events.filter(event => event.date === date).map(event =>
     `<p class="pev${milestoneClass(event)}" lang="zh-Hans">${escape(event.label)}</p>`).join('');
   const items = due.map(task => `<li style="--c:${trackStyle(task.track)}">
     <div class="h"><small>${task.code}</small><span lang="zh-Hans">${escape(task.title)}</span></div>
-    <span class="pill s-${task.status}">${STATUS[task.status]}</span> <span class="muted">${comments(task.uid).length} comments</span>
+    <span class="pill s-${task.status}">${STATUS[task.status]}</span>
     ${task.note ? `<div class="m" lang="zh-Hans">${escape(task.note)}</div>` : ''}</li>`).join('');
   return `<h3 id="detail-title">${fullDate.format(parse(date))}</h3>
     <p class="sub">${due.length ? `${due.length} task${due.length === 1 ? '' : 's'} due` : 'No task due'}</p>
     ${marks}${items ? `<ul class="plist">${items}</ul>` : ''}`;
 }
 
-function commentDetails(task, entries) {
-  const list = entries.map(entry => `<li><div class="who"><span>${timestamp.format(entry.ts)}${entry.edited ? ' · edited' : ''}</span></div>
-    <div class="txt">${escape(entry.text)}</div></li>`).join('');
-  return `<h3 id="detail-title">Comments · ${task.code}</h3><p class="sub" lang="zh-Hans">${escape(task.title)}</p>
-    ${list ? `<ul class="clist">${list}</ul>` : '<p class="muted">No comments yet.</p>'}
-    <p class="muted">Read-only snapshot.</p>`;
-}
-
-function wireDetails(root, tasks, events, comments, signal) {
+function wireDetails(root, tasks, events, signal) {
   const dialog = root.querySelector('dialog');
   const mobile = matchMedia('(max-width: 640px)');
   let active;
@@ -176,14 +168,11 @@ function wireDetails(root, tasks, events, comments, signal) {
     clearTimeout(timer);
     if (active === anchor && dialog.open && !pin) return;
     close();
-    const date = anchor.dataset.date;
-    const detail = date ? dayDetails(date, tasks, events, comments) :
-      commentDetails(tasks.find(task => task.uid === anchor.dataset.comment), comments(anchor.dataset.comment));
-    dialog.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>${detail}`;
+    dialog.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>${dayDetails(anchor.dataset.date, tasks, events)}`;
     active = anchor;
     pinned = pin;
     anchor.setAttribute('aria-expanded', 'true');
-    anchor.classList.toggle('sel', pin && Boolean(date));
+    anchor.classList.toggle('sel', pin);
     if (mobile.matches) {
       dialog.showModal();
       return;
@@ -198,11 +187,11 @@ function wireDetails(root, tasks, events, comments, signal) {
     if (pin) dialog.querySelector('button').focus({ preventScroll: true });
   }
 
-  for (const button of root.querySelectorAll('[data-date], [data-comment]')) {
+  for (const button of root.querySelectorAll('[data-date]')) {
     button.addEventListener('pointerenter', event => {
       clearTimeout(timer);
       if (mobile.matches || event.pointerType !== 'mouse' || pinned) return;
-      timer = setTimeout(() => open(button, false), button.dataset.comment ? 120 : 0);
+      open(button, false);
     });
     button.addEventListener('pointerleave', () => {
       clearTimeout(timer);
@@ -232,25 +221,44 @@ function wireDetails(root, tasks, events, comments, signal) {
   signal.addEventListener('abort', () => close(), { once: true });
 }
 
+/* Hide the "scroll for more" cue once the task list is scrolled to the end (or doesn't overflow). */
+function wireScrollCue(root, signal) {
+  const card = root.querySelector('.task-card');
+  const list = root.querySelector('.task-scroll');
+  const update = () => {
+    const overflow = list.scrollHeight - list.clientHeight > 4;
+    card.classList.toggle('scrollable', overflow);
+    card.classList.toggle('at-end', !overflow || list.scrollTop + list.clientHeight >= list.scrollHeight - 8);
+  };
+  list.addEventListener('scroll', update, { passive: true, signal });
+  const observer = new ResizeObserver(update);
+  observer.observe(list);
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  requestAnimationFrame(update);
+}
+
 export function renderProgress(container, { tracker, posts }, signal) {
   const today = currentDate();
   const tracks = trackInfo(tracker.tasks);
   const tasks = tracks.flatMap(track => track.entries);
-  const comments = uid => tracker.comments[uid] ?? [];
   const host = document.createElement('div');
   const view = host.attachShadow({ mode: 'open' });
-  const stylesheet = new URL('./tracker.css', import.meta.url);
+  const stylesheet = new URL('./tracker.css?v=dashboard-3', import.meta.url);
   const updates = posts.length ? `<section class="card updates"><h2 class="h2">Updates</h2>${posts.map(post =>
     `<article><time datetime="${post.date}">${dateLabel(post.date)}</time><h3>${escape(post.title)}</h3><p>${escape(post.body)}</p></article>`).join('')}</section>` : '';
-  view.innerHTML = `<link rel="stylesheet" href="${stylesheet.href}"><header>
-    <h1 tabindex="-1">Internship Tracker</h1>
-    <p>Hong Kong Cash PB research · ${dateLabel(tracker.period.start)} – ${dateLabel(tracker.period.end)}, ${tracker.month.year}</p>
-  </header>
+  view.innerHTML = `<link rel="stylesheet" href="${stylesheet.href}">
   ${progressOverview(tracker, tracks, today)}
-  <div class="main"><div id="list">${tasksHTML(tracks, iso(today), comments)}</div>
+  <div class="main"><section class="col tasks-col" aria-labelledby="tracker-tasks-title">
+    <div class="section-h"><h2 class="h2" id="tracker-tasks-title">Tasks</h2>
+      <span class="section-meta">${tasks.length} task${tasks.length === 1 ? '' : 's'}</span></div>
+    <div class="card board-card task-card">
+      <div class="task-scroll" id="list" tabindex="0" role="region" aria-label="Task list, scroll for more" aria-describedby="tracker-scroll-hint">${tasksHTML(tracks, iso(today))}</div>
+      <div class="scroll-cue" aria-hidden="true"><span id="tracker-scroll-hint">Scroll for more tasks <b>↓</b></span></div>
+    </div></section>
     ${calendarHTML(tracker.month, iso(today), tracker.events, tasks)}</div>
   ${updates}<dialog class="pop" aria-labelledby="detail-title"></dialog>`;
   container.replaceChildren(host);
-  wireDetails(view, tasks, tracker.events, comments, signal);
-  return view.querySelector('h1');
+  wireDetails(view, tasks, tracker.events, signal);
+  wireScrollCue(view, signal);
+  return `Hong Kong Cash PB research · ${dateLabel(tracker.period.start)} – ${dateLabel(tracker.period.end)}, ${tracker.month.year}`;
 }

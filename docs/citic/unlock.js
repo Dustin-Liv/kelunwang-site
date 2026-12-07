@@ -1,4 +1,4 @@
-import { renderProgress } from './progress.js?v=tracker';
+import { renderProgress } from './progress.js?v=dashboard-3';
 
 (() => {
   const form = document.querySelector('#citic-unlock');
@@ -8,6 +8,8 @@ import { renderProgress } from './progress.js?v=tracker';
   const status = document.querySelector('#citic-status');
   const blog = document.querySelector('#citic-blog');
   const content = document.querySelector('#citic-content');
+  const heading = document.querySelector('#citic-tracker-heading');
+  const subtitle = document.querySelector('#citic-tracker-subtitle');
   let unlockRequest;
 
   if (!globalThis.crypto?.subtle) {
@@ -42,7 +44,7 @@ import { renderProgress } from './progress.js?v=tracker';
         { name: 'AES-GCM', iv: fromBase64(iv) }, key, fromBase64(ciphertext)
       );
       if (signal.aborted) return;
-      const heading = renderProgress(content, JSON.parse(new TextDecoder().decode(plaintext)), signal);
+      subtitle.textContent = renderProgress(content, JSON.parse(new TextDecoder().decode(plaintext)), signal);
       status.textContent = '';
       panel.hidden = true;
       blog.hidden = false;
@@ -67,6 +69,7 @@ import { renderProgress } from './progress.js?v=tracker';
   function lockBlog(event) {
     unlockRequest?.abort();
     content.replaceChildren();
+    subtitle.textContent = '';
     blog.hidden = true;
     panel.hidden = false;
     form.reset();

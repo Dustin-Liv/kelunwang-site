@@ -19,8 +19,9 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
 /* ---------- layout ---------- */
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
-.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
-.cal-col{position:sticky;top:calc(4.5rem + 12px)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.col{display:flex;flex-direction:column;min-width:0}
+.col>.card{flex:1}
 
 /* ---------- progress ---------- */
 .ov-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -53,7 +54,7 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;background:var(--s)}
 
 /* ---------- tasks ---------- */
-.group-h{display:flex;align-items:center;gap:10px;margin:4px 2px 10px}
+.group-h{display:flex;align-items:center;gap:10px;margin:0 -2px 10px;padding:4px 2px 6px;position:sticky;top:-14px;z-index:2;background:var(--card)}
 .group-h .sw{width:12px;height:12px;border-radius:4px}
 .group-h .gt{font-size:18px;font-weight:700}
 .group-h small{font-size:13px;font-weight:400;color:var(--muted)}
@@ -67,10 +68,6 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .due.over{color:var(--red)}
 .t{font-size:16px;font-weight:650;line-height:1.35;margin-top:1px}
 .right{display:flex;align-items:center;gap:6px}
-/* comment button */
-.cbtn{position:relative;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;line-height:1.3}
-.cbtn:hover,.cbtn[aria-expanded="true"]{color:var(--fg);border-color:var(--fg)}
-.cbtn svg{width:14px;height:14px}
 /* notes */
 .note-text{font-size:13.5px;color:var(--fg);white-space:pre-wrap;opacity:.85}
 .empty{font-size:13px;color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--border);border-radius:12px}
@@ -83,7 +80,7 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .cal-help{font-size:12px;color:var(--muted);margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dow{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;padding:0 0 4px}
-.day{position:relative;min-height:78px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:5px 4px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;appearance:none;width:100%;min-width:0}
+.day{position:relative;min-height:90px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:5px 4px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;appearance:none;width:100%;min-width:0}
 .day.out{background:transparent;border-style:dashed;opacity:.4;cursor:default}
 .day:not(.out):hover,.day.sel{border-color:var(--fg)}
 .day.past{background:var(--soft)}
@@ -115,15 +112,11 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .pill{font-size:11px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--s-bg);color:var(--s);white-space:nowrap}
 .plist .m{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:pre-wrap}
 .muted{color:var(--muted)}
-.clist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-height:260px;overflow:auto}
-.clist li{background:var(--soft);border-radius:10px;padding:8px 10px}
-.clist .who{display:flex;gap:6px;align-items:baseline;font-size:12px}
-.clist .who span{color:var(--muted)}
-.clist .txt{font-size:13.5px;white-space:pre-wrap;margin-top:2px;word-break:break-word}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .main{grid-template-columns:1fr}
-  .cal-col{position:static;order:-1}
+  .cal-col{order:-1}
+  .task-card{flex:none;height:min(72vh,600px)}
 }
 @media (max-width:640px){
   .top{grid-template-columns:1fr}
@@ -171,7 +164,6 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .pace.behind, .due.over { --s: var(--red); }
 .pop { margin: 0; color: var(--fg); max-height: calc(100dvh - 16px); overflow: auto; z-index: 1060; }
 .pop::backdrop { background: rgb(0 0 0 / 28%); }
-.clist .txt { overflow-wrap: anywhere; }
 .updates { margin-top: 12px; }
 .updates article p { white-space: pre-line; }
 @media (max-width:640px) {
@@ -180,4 +172,36 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar>i, .tick { transition: none; }
+}
+
+/* ---------- section headings: "Tasks" and "Calendar" sit on the same line so both cards start level ---------- */
+.section-h{display:flex;align-items:baseline;gap:10px;min-height:30px;margin:2px 2px 10px}
+.section-h .h2{font-size:18px}
+.section-meta{font-size:13px;color:var(--muted)}
+
+/* ---------- task card: same height as the calendar card, inner list scrolls ---------- */
+.task-card{position:relative;padding:0;overflow:hidden;min-height:420px}
+.task-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 56px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 55%,transparent) transparent}
+.task-scroll:focus-visible{outline:2px solid var(--main);outline-offset:-2px;border-radius:16px}
+.task-scroll::-webkit-scrollbar{width:8px}
+.task-scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 45%,transparent);border-radius:99px;border:2px solid var(--card)}
+.scroll-cue{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--card) 75%);opacity:0;transition:opacity .25s ease}
+.scroll-cue span{font-size:12px;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:3px 12px;box-shadow:0 4px 14px rgb(0 0 0 / 8%)}
+.scroll-cue b{display:inline-block;margin-left:2px;animation:cue-bob 1.6s ease-in-out infinite}
+.task-card.scrollable:not(.at-end) .scroll-cue{opacity:1}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ---------- hover: same "lift" as the project cards on Data Analysis / Business Projects ---------- */
+.board-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.board-card:hover,.board-card:focus-within{border-color:var(--hover-border);box-shadow:var(--hover-shadow);transform:translateY(-4px)}
+@media (hover:none){.board-card:hover{transform:none;box-shadow:none;border-color:var(--border)}}
+@media (prefers-reduced-motion: reduce){
+  .board-card{transition:border-color .25s ease,box-shadow .25s ease}
+  .board-card:hover,.board-card:focus-within{transform:none}
+  .scroll-cue b{animation:none}
+}
+@media (max-width:640px){
+  .task-scroll{padding:12px 12px 52px}
+  .group-h{top:-12px}
 }

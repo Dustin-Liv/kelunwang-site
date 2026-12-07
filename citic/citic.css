@@ -49,10 +49,12 @@ body.quarto-dark .citic-page {
   display: inline-block;
   width: 200px;
   max-width: 100%;
-  height: auto;
-  background: #fff;
-  border-radius: 4px;
+  line-height: 0;
 }
+.citic-logo img { display: block; width: 100%; height: auto; }
+.citic-logo .logo-dark { display: none; }
+body.quarto-dark .citic-logo .logo-light { display: none; }
+body.quarto-dark .citic-logo .logo-dark { display: block; }
 
 .citic-panel h1 {
   margin: 1.55rem 0 0.4rem;
@@ -132,21 +134,58 @@ body.quarto-dark .citic-page {
   padding-block: clamp(1.75rem, 5vw, 3rem);
 }
 
+/* Logo left, title centred, lock button right — all on one row. */
 .citic-dashboard-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .citic-dashboard-header .citic-logo {
-  width: 152px;
+  width: 168px;
+  justify-self: start;
+}
+
+.citic-tracker-title {
+  text-align: center;
+}
+
+.citic-tracker-title h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.citic-tracker-title h1:focus { outline: none; }
+
+.citic-tracker-title p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.citic-dashboard-header .citic-lock {
+  justify-self: end;
+}
+
+@media (max-width: 720px) {
+  .citic-dashboard-header {
+    grid-template-columns: auto auto;
+    grid-template-areas: "logo lock" "title title";
+    justify-content: space-between;
+    row-gap: 0.9rem;
+  }
+  .citic-dashboard-header .citic-logo { grid-area: logo; width: 136px; }
+  .citic-dashboard-header .citic-lock { grid-area: lock; }
+  .citic-tracker-title { grid-area: title; text-align: left; }
 }
 
 .citic-lock {
   width: auto;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
   min-height: 40px;
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--line);
@@ -165,12 +204,16 @@ body.quarto-dark .citic-page {
   --main:#2c64d0;--side:#7448cf;
   --red:#d64545;--red-s:#fdeaea;--amber:#d99a00;--amber-s:#fdf3d8;--green:#1f9d6b;--green-s:#e2f5ec;
   --event:#1d2127;--today:#2c64d0;--shadow:0 12px 32px rgba(20,24,31,.16);
+  --hover-border:rgba(17,18,20,.3);--hover-shadow:0 18px 42px rgba(32,31,28,.12);
 }
 body.quarto-dark #citic-content {
   --bg:#15171b;--fg:#e8eaed;--muted:#9aa1ab;--card:#1f2329;--border:#343a43;--soft:#272c33;
   --main:#4f86ea;--side:#9270e3;
   --red:#ef6464;--red-s:#3a2224;--amber:#f2b630;--amber-s:#3a3020;--green:#3cc28c;--green-s:#1c3229;
-  --event:#e8eaed;--today:#4f86ea;--shadow:0 12px 32px rgba(0,0,0,.5)}
+  --event:#e8eaed;--today:#4f86ea;--shadow:0 12px 32px rgba(0,0,0,.5);
+  --hover-border:rgba(243,239,229,.38);--hover-shadow:0 20px 44px rgba(0,0,0,.3)}
 
 body:has(#citic-blog:not([hidden])) { background: #f6f6f4; }
 body.quarto-dark:has(#citic-blog:not([hidden])) { background: #15171b; }
+
+.citic-lock:hover { border-color: var(--citic-red); }

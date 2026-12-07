@@ -4219,3 +4219,30 @@ body.quarto-dark .contact-profile-photo {
 @media (max-width: 1100px) {
   .intro-copy .intro-greeting, .resume-page-header h1, .timeline-heading h2 { white-space: normal; }
 }
+
+/* Dark-ink logos (e.g. the AWS wordmark) need a light version on dark tiles. */
+body.quarto-dark .skill-logo-item img.skill-dark-ink { filter: invert(1) hue-rotate(180deg) saturate(0.8); }
+
+/* Static California map (replaces the blocked OpenStreetMap embed). */
+.contact-map-static { min-height: 0 !important; height: auto !important; line-height: 0;
+  --map-water: #e7eef5; --map-land: #f3f1ea; --map-border: #cfccc2; --map-ca: #fbfaf6; --map-ca-stroke: #8d98a6;
+  --map-label: #8a8f98; --map-pin: #d63a3a; --map-pin-ring: #fff; }
+body.quarto-dark .contact-map-static {
+  --map-water: #18202a; --map-land: #232830; --map-border: #3a414b; --map-ca: #2c323b; --map-ca-stroke: #7d8896;
+  --map-label: #8b929c; --map-pin: #ff5a5a; --map-pin-ring: #15171b; }
+.contact-map-svg { display: block; width: 100%; height: auto; }
+.contact-map-svg .m-water { fill: var(--map-water); }
+.contact-map-svg .m-land { fill: var(--map-land); stroke: var(--map-border); stroke-width: 0.8; }
+.contact-map-svg .m-state { fill: var(--map-land); stroke: var(--map-border); stroke-width: 1; }
+.contact-map-svg .m-ca { fill: var(--map-ca); stroke: var(--map-ca-stroke); stroke-width: 1.6; stroke-linejoin: round; }
+.contact-map-svg text { font-family: var(--mono, ui-monospace, monospace); fill: var(--map-label); }
+.contact-map-svg .m-name { font-size: 13px; letter-spacing: 0.18em; }
+.contact-map-svg .m-ca-name { font-size: 17px; letter-spacing: 0.24em; fill: color-mix(in srgb, var(--map-label) 70%, var(--ink, #222)); }
+.contact-map-svg .m-sea { font-size: 14px; letter-spacing: 0.3em; font-style: italic; opacity: 0.8; }
+.contact-map-svg .m-city { fill: var(--map-label); }
+.contact-map-svg .m-city-name { font-size: 13px; }
+.contact-map-svg .m-dot { fill: var(--map-pin); stroke: var(--map-pin-ring); stroke-width: 2.5; }
+.contact-map-svg .m-pulse { fill: var(--map-pin); opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: map-pulse 2.4s ease-out infinite; }
+.contact-map-svg .m-pin-name { font-family: var(--sans, system-ui, sans-serif); font-size: 18px; font-weight: 700; fill: var(--map-pin); paint-order: stroke; stroke: var(--map-water); stroke-width: 4px; }
+@keyframes map-pulse { from { transform: scale(1); opacity: 0.45; } to { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .contact-map-svg .m-pulse { animation: none; } }
