@@ -1,0 +1,37 @@
+---
+title: CITIC
+page-layout: full
+format:
+  html:
+    toc: false
+    css: citic.css
+---
+
+```{=html}
+<div class="citic-page">
+  <h1>CITIC</h1>
+
+  <section class="citic-panel" aria-labelledby="citic-locked-heading">
+    <form id="citic-unlock" class="contact-form">
+      <h2 id="citic-locked-heading">Internship blog</h2>
+      <p>Enter the password to read the blog.</p>
+      <label for="citic-password">
+        <span>Password</span>
+        <input id="citic-password" type="password" required disabled>
+      </label>
+      <button class="contact-submit" type="submit" disabled>Unlock blog</button>
+      <p id="citic-status" class="citic-status" role="status"></p>
+      <noscript>Enable JavaScript to unlock the blog.</noscript>
+    </form>
+  </section>
+
+  <section id="citic-blog" aria-labelledby="citic-blog-heading" hidden>
+    <div class="citic-blog-heading">
+      <h2 id="citic-blog-heading" tabindex="-1">Internship blog</h2>
+      <button class="citic-lock" type="button">Lock blog</button>
+    </div>
+    <div id="citic-posts"></div>
+  </section>
+</div>
+<script src="unlock.js" defer></script>
+```

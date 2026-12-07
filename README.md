@@ -18,12 +18,13 @@
 ```text
 kelunwang-site/
 ├── README.md                    # 当前维护说明
-├── _quarto.yml                  # 21 个发布页面、导航、主题与资源配置
+├── _quarto.yml                  # 22 个发布页面、导航、主题与资源配置
 ├── index.qmd                    # 首页与两个项目集合的快捷入口
 ├── business-projects.qmd        # 商业项目列表
 ├── data-analysis.qmd            # 数据分析项目列表
 ├── portfolio.qmd                # 旧 Work 地址兼容跳转
 ├── resume.qmd / contact.qmd     # 简历与联系页
+├── citic/                       # 实习博客页面、解锁脚本及加密内容
 ├── styles.css                   # 全站原有设计
 ├── files/                       # 共享的正式公开素材
 │   ├── Kelun_Wang_Resume.pdf    # 正式 Master Resume
@@ -76,6 +77,26 @@ python3 -m http.server 4201 --bind 127.0.0.1 --directory docs
 CSI 页面只包含已经审阅的报告重绘图、定性结果、情景估算与通用覆盖检查片段；不发布核心评分代码和原始客户报告。Finance Dashboard 的界面截图采用合成数据。高通和 Bain Cup 使用报告重绘图，明确区分历史研究、当年的预测及文章新增的解释性分析。Bain Cup 的公开署名统一为 **Kelun Wang & Team**。
 
 原始课程仓库和新增报告在网站目录外读取；网站保留聚合结果、来源链接与重绘图。地方政府债务研究页继续可访问，但未加入上述 14 个展示项目。
+
+## 更新 CITIC 实习博客
+
+`local/citic/posts.json` 是本地的正文文件，已被 Git 忽略。文件格式如下，文章按日期从新到旧展示，正文用 `\n\n` 分段。空数组 `[]` 会显示空博客。
+
+```json
+[
+  { "date": "2026-12-07", "title": "文章标题", "body": "第一段\n\n第二段" }
+]
+```
+
+每次更新后，运行下列命令并在提示时输入当前博客密码。加密脚本需要 Node.js，GitHub Pages 发布 `citic/blog.enc.json` 的加密副本。首次更新时先创建 `local/citic/` 目录及 `posts.json` 文件。
+
+```sh
+python3 -c 'from getpass import getpass; print(getpass("CITIC password: "))' | node scripts/encrypt_citic.mjs
+quarto render
+python3 scripts/check_site.py
+```
+
+提交加密文件和生成的 `docs/`，GitHub Pages 会发布到 `https://kelunwang.com/citic/`。浏览器在本地解密，密码强度决定了公开密文抵抗离线猜测的能力。实习内容涉及公司内部资料时，应使用公司批准的分享渠道。
 
 ## 图表与分析复现
 

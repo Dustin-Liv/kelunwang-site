@@ -8,6 +8,7 @@ project:
     - data-analysis.qmd
     - business-projects.qmd
     - contact.qmd
+    - citic/index.qmd
     - projects/chessboard-sovereign-risk-index/index.qmd
     - projects/finance-dashboard/index.qmd
     - projects/qualcomm-valuation/index.qmd
@@ -30,6 +31,7 @@ project:
     - .nojekyll
     - files/Kelun_Wang_Resume.pdf
     - files/resume.pdf
+    - citic/blog.enc.json
 
 
 website:
@@ -48,6 +50,8 @@ website:
         text: Data Analysis
       - href: business-projects.qmd
         text: Business Projects
+      - href: citic/index.qmd
+        text: CITIC
       - href: contact.qmd
         text: Contact
     right:
