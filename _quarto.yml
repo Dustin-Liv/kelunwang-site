@@ -27,12 +27,15 @@ project:
   resources:
     - "!local/**"
     - "!documentation/**"
+    - "!_design/**"
     - CNAME
     - .nojekyll
     - files/Kelun_Wang_Resume.pdf
     - files/resume.pdf
     - citic/blog.enc.json
     - citic/progress.js
+    - citic/tracker.css
+    - citic/unlock.js
 
 
 website:

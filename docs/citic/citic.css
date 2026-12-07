@@ -4,12 +4,7 @@ body:has(.citic-page) #title-block-header {
 
 .citic-page {
   --citic-red: #ac1627;
-  --citic-main: #b02136;
   --citic-side: #2261ae;
-  --citic-milestone: #976200;
-  --citic-pending: #986400;
-  --citic-complete: #22754e;
-  --citic-unstarted: #a72939;
   --citic-font: "DM Sans", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   width: min(100% - 2rem, 70rem);
   margin-inline: auto;
@@ -17,12 +12,7 @@ body:has(.citic-page) #title-block-header {
 }
 
 body.quarto-dark .citic-page {
-  --citic-main: #ff8998;
   --citic-side: #8abafe;
-  --citic-milestone: #efbc62;
-  --citic-pending: #efbc62;
-  --citic-complete: #75cca1;
-  --citic-unstarted: #ff94a1;
 }
 
 .citic-page h1,
@@ -41,9 +31,7 @@ body.quarto-dark .citic-page {
   padding-block: 2rem;
 }
 
-.citic-panel,
-.citic-card,
-.citic-summary {
+.citic-panel {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
@@ -147,23 +135,14 @@ body.quarto-dark .citic-page {
 .citic-dashboard-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .citic-dashboard-header .citic-logo {
   width: 152px;
-}
-
-.citic-dashboard-header h1 {
-  margin: 0.75rem 0 0;
-  font-size: clamp(1.65rem, 5vw, 2.6rem);
-}
-
-.citic-dashboard-header h1:focus {
-  outline: none;
 }
 
 .citic-lock {
@@ -177,303 +156,21 @@ body.quarto-dark .citic-page {
   font-weight: 600;
 }
 
-.citic-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 1rem;
+.citic-page:has(#citic-blog:not([hidden])) {
+  width: min(100%, 77.5rem);
 }
 
-.citic-stat {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0.2rem;
-  padding: 1rem clamp(0.6rem, 2.4vw, 1.35rem);
+#citic-content {
+  --bg:#f6f6f4;--fg:#1d2127;--muted:#6b7280;--card:#fff;--border:#e1e3e8;--soft:#f1f2f4;
+  --main:#2c64d0;--side:#7448cf;
+  --red:#d64545;--red-s:#fdeaea;--amber:#d99a00;--amber-s:#fdf3d8;--green:#1f9d6b;--green-s:#e2f5ec;
+  --event:#1d2127;--today:#2c64d0;--shadow:0 12px 32px rgba(20,24,31,.16);
 }
+body.quarto-dark #citic-content {
+  --bg:#15171b;--fg:#e8eaed;--muted:#9aa1ab;--card:#1f2329;--border:#343a43;--soft:#272c33;
+  --main:#4f86ea;--side:#9270e3;
+  --red:#ef6464;--red-s:#3a2224;--amber:#f2b630;--amber-s:#3a3020;--green:#3cc28c;--green-s:#1c3229;
+  --event:#e8eaed;--today:#4f86ea;--shadow:0 12px 32px rgba(0,0,0,.5)}
 
-.citic-stat + .citic-stat {
-  border-left: 1px solid var(--line);
-}
-
-.citic-stat dt,
-.citic-stat span {
-  color: var(--muted);
-  font-size: 0.77rem;
-  line-height: 1.3;
-}
-
-.citic-stat dd {
-  display: grid;
-  align-content: start;
-  gap: 0.15rem;
-  margin: 0;
-}
-
-.citic-stat strong {
-  color: var(--ink);
-  font-size: clamp(1.1rem, 4vw, 1.85rem);
-  font-variant-numeric: tabular-nums;
-}
-
-.citic-stat:first-child strong {
-  color: var(--citic-main);
-}
-
-.citic-dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
-  gap: 1rem;
-  align-items: start;
-}
-
-.citic-card {
-  min-width: 0;
-  padding: clamp(0.85rem, 2.4vw, 1.4rem);
-}
-
-.citic-page .citic-section-title {
-  margin: 0 0 1rem;
-  padding: 0;
-  border: 0;
-  font-size: 1.35rem;
-}
-
-.citic-track + .citic-track {
-  margin-top: 1.4rem;
-}
-
-.citic-page .citic-track-heading {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.35rem;
-  font-size: 0.93rem;
-}
-
-.main-track { --track-color: var(--citic-main); }
-.side-track { --track-color: var(--citic-side); }
-.milestone { --track-color: var(--citic-milestone); }
-.pending { --status-color: var(--citic-pending); }
-.complete { --status-color: var(--citic-complete); }
-.not-started { --status-color: var(--citic-unstarted); }
-
-.citic-track-dot {
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--track-color);
-  flex: none;
-}
-
-.citic-tasks,
-.citic-calendar-legend,
-.citic-day-details ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.citic-task {
-  padding: 0.65rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.citic-task-top,
-.citic-task-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.citic-task-top strong {
-  font-size: 0.9rem;
-  color: var(--ink);
-}
-
-.citic-badge {
-  flex: none;
-  padding: 0.1rem 0.42rem;
-  border-radius: 20px;
-  color: var(--status-color);
-  background: color-mix(in srgb, var(--status-color) 10%, transparent);
-  font-size: 0.69rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.citic-task-meta {
-  margin-top: 0.22rem;
-  color: var(--muted);
-  font-size: 0.73rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.citic-meter {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 5px;
-  margin-top: 0.45rem;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--line);
-}
-
-.citic-meter::-webkit-progress-bar { background: var(--line); }
-.citic-meter::-webkit-progress-value { background: var(--status-color); }
-.citic-meter::-moz-progress-bar { background: var(--status-color); }
-
-.citic-page .citic-month {
-  margin: 0 0 0.6rem;
-  font-size: 1.15rem;
-}
-
-.citic-calendar-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.85rem;
-  margin-bottom: 0.7rem;
-}
-
-.citic-calendar-legend li {
-  display: flex;
-  gap: 0.35rem;
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.73rem;
-}
-
-.citic-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(2px, 0.5vw, 5px);
-  font-variant-numeric: tabular-nums;
-}
-
-.citic-weekday {
-  padding-block: 0.25rem;
-  color: var(--muted);
-  font-size: clamp(0.61rem, 2.4vw, 0.76rem);
-  text-align: center;
-}
-
-.citic-day {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 3px;
-  min-height: 44px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--paper);
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.84rem;
-}
-
-button.citic-day {
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.citic-day.snapshot-day {
-  border-style: dashed;
-  border-color: var(--muted);
-}
-
-.citic-day[aria-pressed="true"] {
-  border-color: var(--citic-main);
-  background: color-mix(in srgb, var(--citic-main) 10%, var(--paper));
-}
-
-.citic-day-markers {
-  display: flex;
-  gap: 3px;
-}
-
-.citic-day-markers .citic-track-dot {
-  width: 5px;
-  height: 5px;
-}
-
-.citic-calendar-help {
-  margin: 0.65rem 0 0.85rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.citic-day-details {
-  min-height: 8.1rem;
-  padding: 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  scroll-margin: 5rem 0 1rem;
-}
-
-.citic-page .citic-day-details h4 {
-  margin: 0 0 0.55rem;
-  font-size: 0.92rem;
-}
-
-.citic-day-details li {
-  display: grid;
-  gap: 0.2rem;
-  padding-left: 0.55rem;
-  border-left: 2px solid var(--track-color);
-}
-
-.citic-day-details li + li {
-  margin-top: 0.65rem;
-}
-
-.citic-event-type {
-  color: var(--track-color);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.citic-day-details li strong {
-  color: var(--ink);
-  font-size: 0.87rem;
-}
-
-.citic-day-details p {
-  margin: 0;
-  color: var(--copy);
-  font-size: 0.82rem;
-}
-
-.citic-updates {
-  margin-top: 1rem;
-}
-
-.citic-post {
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
-  overflow-wrap: anywhere;
-}
-
-.citic-post time {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.citic-post h3 {
-  margin: 0.4rem 0 0.6rem;
-}
-
-.citic-post p {
-  white-space: pre-line;
-}
-
-@media (max-width: 760px) {
-  .citic-dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+body:has(#citic-blog:not([hidden])) { background: #f6f6f4; }
+body.quarto-dark:has(#citic-blog:not([hidden])) { background: #15171b; }

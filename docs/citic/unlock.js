@@ -1,4 +1,4 @@
-import { renderProgress } from './progress.js';
+import { renderProgress } from './progress.js?v=tracker';
 
 (() => {
   const form = document.querySelector('#citic-unlock');
@@ -42,11 +42,11 @@ import { renderProgress } from './progress.js';
         { name: 'AES-GCM', iv: fromBase64(iv) }, key, fromBase64(ciphertext)
       );
       if (signal.aborted) return;
-      renderProgress(content, JSON.parse(new TextDecoder().decode(plaintext)));
+      const heading = renderProgress(content, JSON.parse(new TextDecoder().decode(plaintext)), signal);
       status.textContent = '';
       panel.hidden = true;
       blog.hidden = false;
-      document.querySelector('#citic-dashboard-heading').focus();
+      heading.focus();
     } catch (error) {
       if (signal.aborted) return;
       status.textContent = error.name === 'OperationError'

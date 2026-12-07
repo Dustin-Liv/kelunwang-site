@@ -31,7 +31,7 @@ references = 0
 if not pages:
     errors.append("No HTML pages found; run quarto render first.")
 
-for local_only in ("local", "documentation", "CODEX_WEBSITE_REFRESH_PLAN_v2.md"):
+for local_only in ("local", "_design", "documentation", "CODEX_WEBSITE_REFRESH_PLAN_v2.md"):
     if (docs / local_only).exists():
         errors.append(f"Non-site material included in publish output: {local_only}")
 

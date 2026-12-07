@@ -80,7 +80,7 @@ CSI 页面只包含已经审阅的报告重绘图、定性结果、情景估算�
 
 ## 更新 CITIC 实习看板
 
-`local/citic/plan.json` 保存月份、进度基准日、时间进度、收尾日期、主线与支线任务和里程碑。两条任务线各自维护 `date`、`title`、`detail` 和 `progress`，里程碑维护 `date`、`title` 和 `detail`。主线的百分比取各事项的算术平均值。看板使用[中信证券香港官网标识](https://www.citics.com.hk/en/)。
+`local/citic/tracker.json` 保存交接稿里的实习起止日期、月历、里程碑、任务和评论快照。任务在 `tasks` 数组中按顺序生成 M/S 编号，进度按 `red`、`amber`、`green` 分别记 0%、70%、100%，每线取平均值。日期按浏览器本地日期计算，可用 `?today=2026-12-07` 对照交接稿。线上看板为静态只读版，修改任务或评论快照须更新本地数据并重新发布。`_design/` 是本地设计交接目录。看板使用[中信证券香港官网标识](https://www.citics.com.hk/en/)。
 
 `local/citic/posts.json` 保存可选的更新日志，按日期从新到旧展示，正文用 `\n\n` 分段。空数组 `[]` 会隐藏更新日志。计划和正文均保存在 Git 忽略的 `local/` 下。
 
