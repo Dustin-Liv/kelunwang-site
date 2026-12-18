@@ -49,6 +49,10 @@ function progressOverview(tracker, tracks, today) {
   const dayNumber = Math.max(0, Math.min(span + 1, elapsedDays + 1));
   const daysLeft = Math.max(0, span - elapsedDays);
   const edge = elapsed < 12 ? ' edge-l' : elapsed > 88 ? ' edge-r' : '';
+  const taskCount = tracker.tasks.length;
+  const overall = taskCount
+    ? Math.round(tracker.tasks.reduce((sum, task) => sum + tracker.statusWeights[task.status], 0) / taskCount) + '%'
+    : '–';
   const bars = tracks.map(({ id, name, entries }, index) => {
     const value = entries.length
       ? Math.round(entries.reduce((sum, task) => sum + tracker.statusWeights[task.status], 0) / entries.length)
@@ -71,7 +75,8 @@ function progressOverview(tracker, tracks, today) {
   }).join('');
   return `<section class="top" aria-label="Overview">
     <div class="card board-card">
-      <div class="ov-row"><div class="lbl">Progress</div>
+      <div class="ov-row"><div><div class="lbl">Progress</div>
+        <div class="ov-total"><strong>${overall}</strong> overall${tracker.asOf ? ` · as of ${dateLabel(tracker.asOf)}` : ''}</div></div>
         <div class="ov-meta">Day <b>${dayNumber}</b> of ${span + 1}<br><b>${daysLeft}</b> days to defense</div></div>
       <div class="bars"><div class="tickcol"><span class="tick${edge}" style="left:${elapsed}%"><span>Today · ${elapsed}% of time</span></span></div>
         ${bars}<div class="ov-foot"><span>${dateLabel(start)}<span class="yr"> · Start</span></span>
@@ -243,7 +248,7 @@ export function renderProgress(container, { tracker, posts }, signal) {
   const tasks = tracks.flatMap(track => track.entries);
   const host = document.createElement('div');
   const view = host.attachShadow({ mode: 'open' });
-  const stylesheet = new URL('./tracker.css?v=dashboard-3', import.meta.url);
+  const stylesheet = new URL('./tracker.css?v=dashboard-4', import.meta.url);
   const updates = posts.length ? `<section class="card updates"><h2 class="h2">Updates</h2>${posts.map(post =>
     `<article><time datetime="${post.date}">${dateLabel(post.date)}</time><h3>${escape(post.title)}</h3><p>${escape(post.body)}</p></article>`).join('')}</section>` : '';
   view.innerHTML = `<link rel="stylesheet" href="${stylesheet.href}">

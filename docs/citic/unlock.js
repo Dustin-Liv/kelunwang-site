@@ -1,4 +1,4 @@
-import { renderProgress } from './progress.js?v=dashboard-3';
+import { renderProgress } from './progress.js?v=dashboard-4';
 
 (() => {
   const form = document.querySelector('#citic-unlock');

@@ -25,7 +25,7 @@ function isDate(value) {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-const { period, month, statusWeights, events, tasks, comments } = tracker;
+const { period, month, statusWeights, events, tasks, comments, asOf } = tracker;
 const monthPrefix = `${month?.year}-${String(month?.month).padStart(2, '0')}-`;
 const inMonth = value => isDate(value) && value.startsWith(monthPrefix);
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
@@ -39,6 +39,7 @@ const isComment = comment => comment && hasText(comment.text) && comment.text.le
   validStamp(comment.ts) && typeof comment.edited === 'boolean';
 
 if (!isDate(`${monthPrefix}01`) || !inMonth(period?.start) || !inMonth(period?.end) ||
+  (asOf !== undefined && !inMonth(asOf)) ||
   period.end <= period.start || statusWeights?.red !== 0 || statusWeights?.amber !== 70 || statusWeights?.green !== 100 ||
   !Array.isArray(tasks) || !tasks.every(isTask) || new Set(tasks.map(task => task.uid)).size !== tasks.length ||
   !Array.isArray(events) || !events.every(event =>

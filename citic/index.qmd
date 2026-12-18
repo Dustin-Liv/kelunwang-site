@@ -36,5 +36,5 @@ format:
     <div id="citic-content"></div>
   </section>
 </div>
-<script src="unlock.js?v=dashboard-3" type="module"></script>
+<script src="unlock.js?v=dashboard-4" type="module"></script>
 ```
